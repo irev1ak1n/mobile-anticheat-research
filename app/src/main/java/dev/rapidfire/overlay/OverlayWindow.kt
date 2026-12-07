@@ -1,0 +1,63 @@
+package dev.rapidfire.overlay
+
+import android.annotation.SuppressLint
+import android.graphics.PixelFormat
+import android.view.Gravity
+import android.view.View
+import android.view.WindowManager
+import android.view.WindowManager.LayoutParams
+import kotlin.math.roundToInt
+
+/** An accessibility overlay window positioned by its centre. */
+class OverlayWindow(private val windowManager: WindowManager, private val view: View) {
+
+    private val params = createLayoutParams()
+    val left: Int get() = params.x
+    val top: Int get() = params.y
+    val width: Int get() = params.width
+    val height: Int get() = params.height
+
+    var alpha: Float
+        get() = params.alpha
+        set(value) {
+            params.alpha = value
+        }
+
+    fun setBounds(centerX: Float, centerY: Float, width: Int, height: Int) {
+        params.width = width
+        params.height = height
+        params.x = (centerX - width / 2f).roundToInt()
+        params.y = (centerY - height / 2f).roundToInt()
+    }
+
+    fun show() {
+        if (view.parent == null) windowManager.addView(view, params) else windowManager.updateViewLayout(view, params)
+    }
+
+    fun hide() {
+        if (view.parent != null) windowManager.removeView(view)
+    }
+
+    fun removeImmediately() {
+        if (view.parent != null) windowManager.removeViewImmediate(view)
+    }
+
+    // Positions are absolute screen coordinates, so they must not be mirrored in RTL locales.
+    @SuppressLint("RtlHardcoded")
+    private fun createLayoutParams() = LayoutParams(
+        0,
+        0,
+        LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+        LayoutParams.FLAG_NOT_FOCUSABLE or
+            LayoutParams.FLAG_NOT_TOUCH_MODAL or
+            LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+            LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+            LayoutParams.FLAG_SPLIT_TOUCH,
+        PixelFormat.TRANSLUCENT,
+    ).apply {
+        gravity = Gravity.TOP or Gravity.LEFT
+        layoutInDisplayCutoutMode = LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+        fitInsetsTypes = 0
+        windowAnimations = 0
+    }
+}
