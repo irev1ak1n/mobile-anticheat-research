@@ -26,7 +26,7 @@ from pathlib import Path
 
 from adb import APKS, DETECTOR, INJECTORS, RAPIDFIRE, REPOSITORY, SERVICES, Device, long_path
 from phases import RECEIVERS, record, windows
-from run_experiments import GUARDS, Session, metadata
+from run_experiments import GUARDS, Session, merge_meta, metadata
 
 MODEL = "SM-S928U1"
 BACKUP = Path(tempfile.gettempdir()) / "touchorigin-accessibility-backup.json"
@@ -376,9 +376,9 @@ def main():
     info["one_ui"] = device.property("ro.build.version.oneui")
     info["security_patch"] = device.property("ro.build.version.security_patch")
     info["sent"] = {"windows": HAND_TAPS, "residual": HAND_TAPS}
-    info["failures"] = {}
     previous = folder / "meta.json"
-    sections = json.loads(previous.read_text(encoding="utf-8")).get("sections", []) if previous.exists() else []
+    old = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {}
+    sections, finished, failures = old.get("sections", []), [], {}
 
     accessibility.save()
     try:
@@ -386,15 +386,19 @@ def main():
             person.say(f"Section: {name}")
             try:
                 SECTIONS[name](device, session, person, accessibility)
-                sections.append(name)
+                finished.append(name)
             except Exception as error:  # keep the other sections and report this one
-                info["failures"][name] = repr(error)
+                failures[name] = repr(error)
                 print(f"    FAILED {name}: {error}", flush=True)
                 device.home()
     finally:
-        info["sections"] = sections
         accessibility.restore()
-        (folder / "meta.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n")
+        for name in arguments.only:
+            if name not in finished and name not in failures:
+                failures[name] = "interrupted"
+        info = merge_meta(old, info, arguments.only, failures, {})
+        info["sections"] = sections + finished
+        previous.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n")
         if person.confirm("Remove Touch Origin and the test services from the phone?"):
             for package in APKS:
                 if package == RAPIDFIRE and keep_rapidfire:
