@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 import analyze
+import check
 import stats
 from run_experiments import merge_meta
 from adb import Device, long_path
@@ -101,6 +102,30 @@ class MetaTest(unittest.TestCase):
         self.assertEqual([i["source_commit"] for i in second["invocations"]], ["a", "b"])
         rerun = merge_meta(second, {"source_commit": "c"}, ["origins"], {}, {})
         self.assertEqual(rerun["failures"], {})
+
+
+class CheckTest(unittest.TestCase):
+    def folder(self, meta, **files):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        folder = Path(directory.name)
+        (folder / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        for name, content in files.items():
+            (folder / name.replace("__", ".")).write_text(content, encoding="utf-8")
+        return folder
+
+    def test_clean_folder_has_no_problems(self):
+        folder = self.folder({"failures": {}}, a__csv="kind\n", a__json="{}")
+        self.assertEqual(check.problems(folder), [])
+
+    def test_error_text_stored_as_a_log_is_found(self):
+        folder = self.folder({"failures": {}}, a__csv="cat: files/a.csv: No such file or directory\n",
+                             b__json="{", c__csv="")
+        self.assertEqual(len(check.problems(folder)), 3)
+
+    def test_failures_and_uncommitted_code_are_found(self):
+        folder = self.folder({"failures": {"origins": "x"}, "invocations": [{"uncommitted_changes": True}]})
+        self.assertEqual(len(check.problems(folder)), 2)
 
 
 class AnalysisTest(unittest.TestCase):
