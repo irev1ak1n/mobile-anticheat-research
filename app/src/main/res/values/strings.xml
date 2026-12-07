@@ -55,4 +55,7 @@
     <string name="pill_off">OFF</string>
     <string name="pill_edit">EDIT</string>
     <string name="pill_done">DONE</string>
+
+    <string name="pad_hint">Test pad: put the tap point here and hold</string>
+    <string name="pad_received_taps">Taps received last session: %d</string>
 </resources>
