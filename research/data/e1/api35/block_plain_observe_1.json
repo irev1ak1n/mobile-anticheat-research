@@ -1,0 +1,21 @@
+{
+  "label": "block_plain_observe_1",
+  "sdk": 35,
+  "release": "15",
+  "model": "sdk_gphone64_x86_64",
+  "build": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+  "refreshRate": 60.000003814697266,
+  "mode": "OBSERVE",
+  "gestureServices": [
+    {
+      "id": "dev.touchorigin.injector.plain\/dev.touchorigin.injector.InjectorService",
+      "tool": false
+    }
+  ],
+  "activations": 27,
+  "timingTaps": 30,
+  "intervalModeShare": 0.9655172413793104,
+  "pressModeShare": 1,
+  "positionModeShare": 1,
+  "timingVerdict": "MACHINE_REGULAR"
+}
