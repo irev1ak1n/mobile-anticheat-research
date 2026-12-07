@@ -50,6 +50,7 @@ class FireService : AccessibilityService() {
         inputHandler = handler
         handler.post {
             val engine = TapEngine(this, handler)
+            engine.onSessionEnd = { mainHandler.post { onSessionEnded?.invoke() } }
             overlay = TriggerOverlay(this, engine).also { it.refresh() }
             instance = this
             notifyStateChanged()
@@ -126,8 +127,9 @@ class FireService : AccessibilityService() {
         var instance: FireService? = null
             private set
 
-        /** Invoked on the main thread. */
+        /** Both listeners are invoked on the main thread. */
         @Volatile var onStateChanged: (() -> Unit)? = null
+        @Volatile var onSessionEnded: (() -> Unit)? = null
 
         fun notifyStateChanged() {
             mainHandler.post { onStateChanged?.invoke() }

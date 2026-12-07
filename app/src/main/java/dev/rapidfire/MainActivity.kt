@@ -16,6 +16,7 @@ import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
+import dev.rapidfire.diagnostics.DiagnosticsActivity
 import dev.rapidfire.settings.FireMode
 import dev.rapidfire.settings.TriggerSettings
 import dev.rapidfire.ui.applySystemBarPadding
@@ -49,6 +50,7 @@ class MainActivity : Activity() {
         addAppearanceSection()
         addSpeedSection()
         addPositionSection()
+        addDiagnosticsSection()
         addLimitsSection()
     }
 
@@ -130,6 +132,13 @@ class MainActivity : Activity() {
         addHeader(R.string.section_position)
         content.addView(editButton)
         addNote(R.string.position_note)
+    }
+
+    private fun addDiagnosticsSection() {
+        addHeader(R.string.section_diagnostics)
+        content.addView(
+            createButton(R.string.open_diagnostics) { startActivity(Intent(this, DiagnosticsActivity::class.java)) },
+        )
     }
 
     private fun addLimitsSection() {

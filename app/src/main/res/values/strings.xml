@@ -56,6 +56,13 @@
     <string name="pill_edit">EDIT</string>
     <string name="pill_done">DONE</string>
 
+    <string name="section_diagnostics">Diagnostics</string>
+    <string name="open_diagnostics">Open diagnostics</string>
+    <string name="diagnostics_label">RapidFire diagnostics</string>
+    <string name="diagnostics_service_off">Accessibility service is OFF.\n\n%s</string>
+    <string name="reset">Reset</string>
+    <string name="copy_report">Copy report</string>
+    <string name="copied">Copied</string>
     <string name="pad_hint">Test pad: put the tap point here and hold</string>
     <string name="pad_received_taps">Taps received last session: %d</string>
 </resources>
