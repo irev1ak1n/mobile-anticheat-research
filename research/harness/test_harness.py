@@ -13,7 +13,7 @@ from pathlib import Path
 
 import analyze
 import stats
-from adb import long_path
+from adb import Device, long_path
 from touchscreen import EVENT, Touchscreen
 
 COLUMNS = ["kind", "origin", "blocked", "deliveredNs", "eventNs", "action", "pointerCount", "pointerId",
@@ -65,6 +65,30 @@ class LongPathTest(unittest.TestCase):
             (deep / "a.csv").write_text("ok", encoding="utf-8")
             self.assertEqual([path.name for path in deep.glob("*.csv")], ["a.csv"])
             shutil.rmtree(long_path(Path(directory) / ("x" * 100)))
+
+
+class MissingFileTest(unittest.TestCase):
+    """A log that was never written must stop the run, not be saved as data."""
+
+    def device(self, *answers):
+        device = Device("emulator-0000")
+        replies = iter(answers)
+        device.call = lambda *args, **kwargs: next(replies)
+        return device
+
+    def test_cat_error_is_not_content(self):
+        device = self.device("cat: files/a.json: No such file or directory\n", "run-as: unknown package: x\n")
+        self.assertEqual(device.app_file("x", "a.json"), "")
+        self.assertEqual(device.app_file("x", "a.json"), "")
+
+    def test_waits_for_a_file_written_late(self):
+        device = self.device("cat: files/a.csv: No such file or directory\n", "kind,origin\n")
+        self.assertEqual(device.wait_for_app_file("x", "a.csv", lambda text: True), "kind,origin\n")
+
+    def test_gives_up_on_a_file_that_never_appears(self):
+        device = self.device("cat: files/a.csv: No such file or directory\n")
+        with self.assertRaises(RuntimeError):
+            device.wait_for_app_file("x", "a.csv", lambda text: True, timeout=0)
 
 
 class AnalysisTest(unittest.TestCase):

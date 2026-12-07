@@ -30,9 +30,8 @@ def record(session, receiver, label, body):
         raise RuntimeError("the native receiver's window was not marked sensitive")
     device.home()
     time.sleep(1.5)
-    content = device.app_file(DETECTOR, stored)
-    if not content.startswith("consumer,"):
-        raise RuntimeError(f"no log for {label}")
+    content = device.wait_for_app_file(DETECTOR, stored,
+                                       lambda text: text.startswith("consumer,") and text.endswith("\n"))
     (session.folder / f"{label}.csv").write_text(content, encoding="utf-8", newline="\n")
     print("   ", label, flush=True)
 
@@ -91,7 +90,8 @@ def windows(session, services=(None, "plain", "tool"), enable=None, touch=None, 
                     if load == "injecting":
                         time.sleep(max(0.0, injections * 0.1 + 1 - (time.time() - started)))
                     if window != "activity":
-                        content = device.app_file(INJECTORS[overlay_owner], "overlay.csv")
+                        content = device.wait_for_app_file(INJECTORS[overlay_owner], "overlay.csv",
+                                                           lambda text: text.startswith("action,"))
                         (session.folder / f"{label}.overlay.csv").write_text(content, encoding="utf-8", newline="\n")
                         device.command(overlay_owner, "hide" if window == "a11y-overlay" else "hideapp")
 

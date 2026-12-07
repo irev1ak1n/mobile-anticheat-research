@@ -222,7 +222,7 @@ def baseline(device, session, person, accessibility):
     if device.command("plain", "overlay", y=top, height=500) == "shown":
         person.act("A tinted strip is on screen. Tap on the strip 20 times.",
                    (lambda: screen.taps(20, (100, top + 150, 980, top + 400), 6, 0)) if screen else None)
-        content = device.app_file(INJECTORS["plain"], "overlay.csv")
+        content = device.wait_for_app_file(INJECTORS["plain"], "overlay.csv", lambda text: text.startswith("action,"))
         (session.folder / "overlay_plain.csv").write_text(content, encoding="utf-8", newline="\n")
         device.command("plain", "hide")
 

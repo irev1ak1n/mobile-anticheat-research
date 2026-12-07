@@ -28,6 +28,14 @@ PRESETS = {"120hz": (8, 17), "60hz": (17, 34)}
 FIRE_MODES = {"hold": 0, "toggle": 1}
 
 
+def is_json(text):
+    try:
+        json.loads(text)
+    except ValueError:
+        return False
+    return True
+
+
 class Session:
     def __init__(self, device, folder, scripted=True):
         self.device = device
@@ -54,11 +62,10 @@ class Session:
         body(bounds)
         time.sleep(1.0)
         device.home()
-        time.sleep(1.5)
-        for extension in ("csv", "json"):
-            content = device.app_file(DETECTOR, f"{label}.{extension}")
-            if not content.strip():
-                raise RuntimeError(f"no {extension} for {label}")
+        # The app writes the summary after the event log, so a readable summary means both are complete.
+        summary = device.wait_for_app_file(DETECTOR, f"{label}.json", is_json)
+        events = device.wait_for_app_file(DETECTOR, f"{label}.csv", lambda text: text.startswith("kind,"))
+        for extension, content in (("csv", events), ("json", summary)):
             (self.folder / f"{label}.{extension}").write_text(content, encoding="utf-8", newline="\n")
         print("   ", label, flush=True)
 
@@ -185,7 +192,7 @@ class Session:
             time.sleep(1.5)
             self.screen.taps(30, (100, top + 150, self.screen.width - 100, top + 400), seed=7, drag_every=0)
             time.sleep(1)
-            content = self.device.app_file(package, "overlay.csv")
+            content = self.device.wait_for_app_file(package, "overlay.csv", lambda text: text.startswith("action,"))
             self.device.command(variant, "hide")
             (self.folder / f"overlay_{variant}.csv").write_text(content, encoding="utf-8", newline="\n")
             print("    overlay", variant, flush=True)

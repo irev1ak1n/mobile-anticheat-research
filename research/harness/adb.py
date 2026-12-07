@@ -67,8 +67,26 @@ class Device:
         return int(width), int(height)
 
     def app_file(self, package, name):
-        """Reads a file from a debuggable app's private directory; works without root."""
-        return self.call("exec-out", "run-as", package, "cat", f"files/{name}", check=False)
+        """Reads a file from a debuggable app's private directory; works without root.
+
+        A file that does not exist reads as empty: `exec-out` would otherwise return cat's error as content.
+        """
+        content = self.call("exec-out", "run-as", package, "cat", f"files/{name}", check=False)
+        return "" if content.startswith(("cat: ", "run-as: ")) else content
+
+    def wait_for_app_file(self, package, name, complete, timeout=45):
+        """Waits until the app has written a file in full.
+
+        Android may stop an activity, and so let it save, many seconds after Home is pressed.
+        """
+        deadline = time.time() + timeout
+        while True:
+            content = self.app_file(package, name)
+            if content and complete(content):
+                return content
+            if time.time() >= deadline:
+                raise RuntimeError(f"{name} was not written within {timeout} s")
+            time.sleep(1)
 
     def remove_app_file(self, package, name):
         self.shell(f"run-as {package} rm -f files/{name}", check=False)
