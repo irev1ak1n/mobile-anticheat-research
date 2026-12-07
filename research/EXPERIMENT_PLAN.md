@@ -128,7 +128,7 @@ Details are in `ANTI_CHEAT_RESEARCH.md`, `results/e1/summary.md` and `results/s2
 | P7, Unity, Unreal | Not built |
 | Safety check: scripted touchscreen input still arrives | Arrived with and without protection; some contacts on 34 and 37 never reached the window, unprotected control included |
 | Phase 2a on emulators | Done. Real-touch marking on 34-35 only |
-| Phase 2a on the S24 Ultra (run `s24u-1`) | Done, one person; no real touch was marked |
+| Phase 2a on the S24 Ultra (run `s24u-1`) | Run by one person; no real touch was marked. The non-tool injecting activity condition did not overlap, and overlap on overlays is unknown |
 | Phases 2b and 2c | Not done; the assistive tools were skipped in the phone run |
 | Phase 3 | Done |
 | Phase 4 | Deferred |
