@@ -1,4 +1,4 @@
-package dev.inputguard.core
+package dev.touchorigin.core
 
 import kotlin.math.roundToLong
 

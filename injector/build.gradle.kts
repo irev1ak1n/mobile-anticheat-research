@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "dev.inputguard.injector"
+    namespace = "dev.touchorigin.injector"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.inputguard.injector"
+        applicationId = "dev.touchorigin.injector"
         minSdk = 34
         targetSdk = 35
         versionCode = 1

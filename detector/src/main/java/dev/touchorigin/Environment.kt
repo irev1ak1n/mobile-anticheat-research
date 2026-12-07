@@ -1,9 +1,9 @@
-package dev.inputguard
+package dev.touchorigin
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityManager
-import dev.inputguard.core.GestureService
+import dev.touchorigin.core.GestureService
 
 object Environment {
     /** Needs no permission. Being enabled shows that a service can inject, not that it does. */

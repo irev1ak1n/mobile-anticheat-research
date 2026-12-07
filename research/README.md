@@ -9,15 +9,18 @@ other third-party service.
 |---|---|
 | `harness/` | Scripts that create emulators, run the experiments, analyse the logs, and guide a phone test |
 | `data/<run>/api<level>/` | Raw logs, one CSV and one JSON per session, and `meta.json` |
+| `EXPERIMENT_PLAN.md`, `PRIOR_ART_REVIEW.md` | Questions, predictions and related work |
 | `data/baseline-api37/` | The earlier Android 17 measurements, with the probe app and scripts that made them |
 | `results/<run>/` | `summary.md` and `summary.json`, generated from `data/<run>/` |
 
-The apps under test are the modules `detector` (InputGuard), `injector` (test fixture) and `app` (RapidFire).
+The apps under test are the modules `detector` (Touch Origin), `injector` (test fixture) and `app` (RapidFire).
+Touch Origin was called InputGuard until after the first emulator run, so that run's logs use the old package names. It
+was renamed because an unrelated, older repository already uses that name.
 
 ## Reproduce
 
-Needs Windows, the Android SDK with the emulator and hardware virtualisation, JDK 17 or later, and Python 3.10
-or later. No Python packages.
+Needs Windows, the Android SDK with the emulator and hardware virtualisation, NDK 27.2 with CMake 3.22.1, JDK 17 or
+later, and Python 3.10 or later. No Python packages.
 
 1. Build and test:
 
@@ -49,13 +52,25 @@ or later. No Python packages.
 | `interference` | What happens to a finger and an injected tap that overlap? |
 | `performance` | How long does classification take, and how much memory does the app use? |
 
+The experiments of `EXPERIMENT_PLAN.md` are separate and are run by name:
+
+```
+python research/harness/run_experiments.py --run <name> --only coverage windows residual
+```
+
+| Name | Question |
+|---|---|
+| `coverage` | Which ways of reading touches does the sensitive-view protection cover? |
+| `windows` | How are touchscreen touches marked, by window, enabled service and concurrent injection? |
+| `residual` | Does a finger on a protected control survive injection? |
+
 ## Reading the data
 
 - **Touchscreen input on emulators is scripted.** It is written to the kernel touch device, so Android treats it
   as a panel, but its timing and placement say nothing about people. False-alarm figures from emulators therefore
   cover event metadata only, not the timing analyser.
 - **Events are not independent.** Intervals are computed over events; the number of sessions is shown beside them.
-- Log columns are defined in `detector/src/main/java/dev/inputguard/EventLog.kt`.
+- Log columns are defined in `detector/src/main/java/dev/touchorigin/EventLog.kt`.
 - `meta.json` records the system build and the source commit of the apps. It holds no device serial number.
 
 ## Galaxy S24 Ultra (SM-S928U1)

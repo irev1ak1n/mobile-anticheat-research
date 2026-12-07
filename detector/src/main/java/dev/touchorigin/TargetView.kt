@@ -1,4 +1,4 @@
-package dev.inputguard
+package dev.touchorigin
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -46,6 +46,6 @@ class TargetView(context: Context, private val log: EventLog) : Button(context) 
 
     companion object {
         const val ID = 0x00FACADE
-        const val DESCRIPTION = "inputguard-target"
+        const val DESCRIPTION = "touchorigin-target"
     }
 }

@@ -1,12 +1,12 @@
-package dev.inputguard
+package dev.touchorigin
 
 import android.content.Context
 import android.hardware.input.InputManager
 import android.view.MotionEvent
 import android.view.VerifiedMotionEvent
-import dev.inputguard.core.Action
-import dev.inputguard.core.OriginClassifier
-import dev.inputguard.core.TouchRecord
+import dev.touchorigin.core.Action
+import dev.touchorigin.core.OriginClassifier
+import dev.touchorigin.core.TouchRecord
 
 /** Converts framework events into the values the classifier and the log use. */
 class InputInspector(context: Context) {

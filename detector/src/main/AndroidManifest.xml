@@ -13,5 +13,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Experiment screens, started from adb. -->
+        <activity
+            android:name=".coverage.CoverageActivity"
+            android:exported="true" />
+        <activity
+            android:name=".coverage.NativeProbeActivity"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="nativeprobe" />
+        </activity>
     </application>
 </manifest>

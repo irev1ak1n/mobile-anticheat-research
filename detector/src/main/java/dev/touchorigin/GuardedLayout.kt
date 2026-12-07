@@ -1,14 +1,14 @@
-package dev.inputguard
+package dev.touchorigin
 
 import android.content.Context
 import android.view.MotionEvent
 import android.widget.FrameLayout
-import dev.inputguard.core.BlockPolicy
-import dev.inputguard.core.GestureService
-import dev.inputguard.core.GuardMode
-import dev.inputguard.core.Origin
-import dev.inputguard.core.OriginClassifier
-import dev.inputguard.core.TouchRecord
+import dev.touchorigin.core.BlockPolicy
+import dev.touchorigin.core.GestureService
+import dev.touchorigin.core.GuardMode
+import dev.touchorigin.core.Origin
+import dev.touchorigin.core.OriginClassifier
+import dev.touchorigin.core.TouchRecord
 
 /**
  * Classifies every event before the protected control can receive it, and withholds the whole

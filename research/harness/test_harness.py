@@ -6,12 +6,14 @@
 import csv
 import json
 import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 import analyze
 import stats
+from adb import long_path
 from touchscreen import EVENT, Touchscreen
 
 COLUMNS = ["kind", "origin", "blocked", "deliveredNs", "eventNs", "action", "pointerCount", "pointerId",
@@ -53,6 +55,16 @@ class StatisticsTest(unittest.TestCase):
         self.assertEqual(stats.percentile([1, 2, 3, 4], 0.5), 2.5)
         self.assertEqual(stats.percentile([7], 0.99), 7)
         self.assertIsNone(stats.percentile([], 0.5))
+
+
+class LongPathTest(unittest.TestCase):
+    def test_a_file_past_the_windows_limit_can_be_written_and_read(self):
+        with tempfile.TemporaryDirectory() as directory:
+            deep = long_path(Path(directory) / ("x" * 100) / ("y" * 100) / ("z" * 60))
+            deep.mkdir(parents=True)
+            (deep / "a.csv").write_text("ok", encoding="utf-8")
+            self.assertEqual([path.name for path in deep.glob("*.csv")], ["a.csv"])
+            shutil.rmtree(long_path(Path(directory) / ("x" * 100)))
 
 
 class AnalysisTest(unittest.TestCase):
@@ -97,6 +109,42 @@ class AnalysisTest(unittest.TestCase):
         streams = analyze.interference(self.folder)["finger-first"]
         self.assertEqual(dict(streams["finger"]), {"DOWN": 1, "CANCEL": 1})
         self.assertEqual(dict(streams["injected"]), {"DOWN": 1})
+
+    def raw(self, name, header, lines):
+        (self.folder / f"{name}.csv").write_text("\n".join([header, *lines]) + "\n", encoding="utf-8")
+
+    def consumers(self, name, *events):
+        self.raw(name, "consumer,action,toolType,deviceId,flags,x,y,eventNs",
+                 [f"{consumer},{action},{tool},4,{flag},1,1,1" for consumer, action, tool, flag in events])
+
+    def test_coverage_verdict_follows_the_final_consumer(self):
+        self.consumers("cov_P5_plain_1", ("window", "DOWN", "0", "0x800"), ("parent", "DOWN", "0", "0x800"))
+        self.consumers("cov_P2_plain_1", *[("listener", "DOWN", "0", "0x800")] * 30)
+        cells = analyze.coverage(self.folder)
+        self.assertEqual(cells["P5/plain"]["verdict"], "blocked")
+        self.assertEqual(cells["P5/plain"]["others"]["parent"], 1)
+        self.assertEqual(cells["P2/plain"]["verdict"], "delivered")
+
+    def test_marked_touches_are_read_from_the_window_that_was_touched(self):
+        self.consumers("win_app-overlay_plain_idle", ("window", "DOWN", "0", "0x800"))
+        self.raw("win_app-overlay_plain_idle.overlay", "action,toolType,deviceId,flags",
+                 ["ACTION_DOWN,1,4,0x800", "ACTION_UP,1,4,0x800"])
+        cell = analyze.marked_touches(self.folder)["app-overlay_plain_idle"]
+        self.assertEqual((cell["downs"], cell["marked_0x800"], cell["device_minus_one"]), (1, 1, 0))
+
+    def test_residual_counts_how_each_finger_gesture_ended(self):
+        self.consumers("residual_finger-first_control",
+                       ("control", "DOWN", "1", "0x0"), ("control", "CANCEL", "1", "0x0"),
+                       ("control", "DOWN", "1", "0x0"), ("control", "MOVE", "1", "0x0"),
+                       ("control", "UP", "1", "0x0"), ("window", "DOWN", "0", "0x800"))
+        cell = analyze.residual(self.folder)["finger-first/control"]
+        self.assertEqual((cell["ended_up"], cell["ended_cancel"], cell["move_arrived"]), (1, 1, 1))
+        self.assertEqual((cell["injected_downs_at_window"], cell["injected_downs_at_control"]), (1, 0))
+
+    def test_injected_cancels_report_the_tool_flag(self):
+        self.consumers("cov_P1_plain_1", ("window", "CANCEL", "0", "0x1820"), ("window", "CANCEL", "1", "0x20"))
+        self.assertEqual(analyze.injected_cancels(self.folder),
+                         [{"experiment": "cov", "flags": "0x1820", "tool_flag": True, "events": 1}])
 
     def test_report_is_written_for_a_device_folder(self):
         device = self.folder / "api34"

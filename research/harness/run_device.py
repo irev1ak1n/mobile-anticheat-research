@@ -18,11 +18,11 @@ import tempfile
 import time
 from pathlib import Path
 
-from adb import APKS, DETECTOR, INJECTORS, RAPIDFIRE, REPOSITORY, SERVICES, Device
+from adb import APKS, DETECTOR, INJECTORS, RAPIDFIRE, REPOSITORY, SERVICES, Device, long_path
 from run_experiments import Session, metadata
 
 MODEL = "SM-S928U1"
-BACKUP = Path(tempfile.gettempdir()) / "inputguard-accessibility-backup.json"
+BACKUP = Path(tempfile.gettempdir()) / "touchorigin-accessibility-backup.json"
 SETTINGS = ("enabled_accessibility_services", "accessibility_enabled")
 
 
@@ -250,14 +250,15 @@ def main():
     if not arguments.run:
         parser.error("--run is required")
 
-    folder = REPOSITORY / "research" / "data" / arguments.run / f"api{device.property('ro.build.version.sdk')}"
+    data = f"research/data/{arguments.run}/api{device.property('ro.build.version.sdk')}"
+    folder = long_path(REPOSITORY / data)
     session = Session(device, folder, scripted=False)
     person = Rehearsal(session) if arguments.dry_run else Phone()
     keep_rapidfire = installed(device, RAPIDFIRE)
-    person.say("This installs InputGuard and two test services"
+    person.say("This installs Touch Origin and two test services"
                + ("" if keep_rapidfire else " and RapidFire")
                + ", temporarily changes which accessibility services are enabled, and records the touches "
-                 "made on InputGuard's screen into this repository.")
+                 "made on Touch Origin's screen into this repository.")
     if not person.confirm("Continue?"):
         raise SystemExit("Nothing was changed.")
 
@@ -282,12 +283,12 @@ def main():
     finally:
         accessibility.restore()
         (folder / "meta.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n")
-        if person.confirm("Remove InputGuard and the test services from the phone?"):
+        if person.confirm("Remove Touch Origin and the test services from the phone?"):
             for package in APKS:
                 if package == RAPIDFIRE and keep_rapidfire:
                     continue
                 device.call("uninstall", package, check=False)
-    print(f"\nData is in {folder.relative_to(REPOSITORY)}. Analyse it with:")
+    print(f"\nData is in {data}. Analyse it with:")
     print(f"  python research/harness/analyze.py research/data/{arguments.run} research/results/{arguments.run}")
 
 

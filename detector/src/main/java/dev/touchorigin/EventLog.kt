@@ -1,4 +1,4 @@
-package dev.inputguard
+package dev.touchorigin
 
 import android.content.Context
 import java.io.File

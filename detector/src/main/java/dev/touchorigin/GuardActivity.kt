@@ -1,4 +1,4 @@
-package dev.inputguard
+package dev.touchorigin
 
 import android.app.Activity
 import android.content.Intent
@@ -13,12 +13,12 @@ import android.widget.RadioGroup
 import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
-import dev.inputguard.core.Action
-import dev.inputguard.core.GuardMode
-import dev.inputguard.core.Origin
-import dev.inputguard.core.Tap
-import dev.inputguard.core.TimingAnalyzer
-import dev.inputguard.core.TouchRecord
+import dev.touchorigin.core.Action
+import dev.touchorigin.core.GuardMode
+import dev.touchorigin.core.Origin
+import dev.touchorigin.core.Tap
+import dev.touchorigin.core.TimingAnalyzer
+import dev.touchorigin.core.TouchRecord
 import java.io.File
 
 /**

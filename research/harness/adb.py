@@ -3,16 +3,17 @@
 import os
 import re
 import subprocess
+import sys
 import time
 from pathlib import Path
 
-DETECTOR = "dev.inputguard"
+DETECTOR = "dev.touchorigin"
 RAPIDFIRE = "dev.rapidfire"
-INJECTORS = {"plain": "dev.inputguard.injector.plain", "tool": "dev.inputguard.injector.tool"}
+INJECTORS = {"plain": "dev.touchorigin.injector.plain", "tool": "dev.touchorigin.injector.tool"}
 SERVICES = {
     "rapidfire": "dev.rapidfire/dev.rapidfire.FireService",
-    "plain": "dev.inputguard.injector.plain/dev.inputguard.injector.InjectorService",
-    "tool": "dev.inputguard.injector.tool/dev.inputguard.injector.InjectorService",
+    "plain": "dev.touchorigin.injector.plain/dev.touchorigin.injector.InjectorService",
+    "tool": "dev.touchorigin.injector.tool/dev.touchorigin.injector.InjectorService",
 }
 APKS = {
     DETECTOR: "detector/build/outputs/apk/debug/detector-debug.apk",
@@ -21,6 +22,14 @@ APKS = {
     INJECTORS["tool"]: "injector/build/outputs/apk/tool/debug/injector-tool-debug.apk",
 }
 REPOSITORY = Path(__file__).resolve().parents[2]
+
+
+def long_path(path):
+    """Lets Windows open a file whose full path exceeds 260 characters."""
+    full = os.path.abspath(path)
+    if sys.platform != "win32" or full.startswith("\\\\"):
+        return Path(full)
+    return Path("\\\\?\\" + full)
 
 
 def sdk_home():
@@ -92,7 +101,7 @@ class Device:
 
     def command(self, variant, name, **extras):
         """Sends a command to a test injector and returns its answer."""
-        parts = [f"am broadcast -n {INJECTORS[variant]}/dev.inputguard.injector.CommandReceiver --es cmd {name}"]
+        parts = [f"am broadcast -n {INJECTORS[variant]}/dev.touchorigin.injector.CommandReceiver --es cmd {name}"]
         for key, value in extras.items():
             parts.append(f"--ei {key} {value}" if isinstance(value, int) else f"--es {key} {value}")
         output = self.shell(" ".join(parts))

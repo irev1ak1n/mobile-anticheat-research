@@ -98,3 +98,17 @@ A human timing study (report section 7.3) only if a behavioural claim is wanted.
 
 - S24 Ultra connected and USB debugging allowed (Phase 2a-2b).
 - A yes or no on installing the NDK if it is not present (P7, P8), and on Unity or Unreal builds.
+
+## Changes made before running Phase 1 (6 December 2026)
+
+These were written before any coverage run.
+
+- **P8 prediction changed from unknown to delivered.** Further source reading: `ViewRootImpl` sends an event to the
+  window's input queue (`NativePostImeInputStage`) before the view hierarchy (`ViewPostImeInputStage`), and
+  `NativeActivity` takes that queue. The view filter therefore runs only for events native code leaves unhandled
+  (`android16-release` and `android17-release`; not yet run).
+- **P7 is not built.** It needs the Jetpack `games-activity` library, which has not been downloaded.
+- **NDK 27.2 was already installed**, so P8 needed no installation.
+- **Inputs:** a fourth input, touchscreen touches with a gesture service enabled but idle, was added to the safety check.
+- **Phase 2a:** the "activity, no service" and idle cells are repeated with the new receivers so that all cells share one
+  method.

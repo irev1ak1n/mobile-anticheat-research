@@ -16,8 +16,8 @@ BTN_TOUCH = 330
 SLOT, TRACKING_ID, POSITION_X, POSITION_Y, PRESSURE, TOUCH_MAJOR = 47, 57, 53, 54, 58, 48
 # struct input_event on a 64-bit kernel: time (ignored when writing), type, code, value.
 EVENT = struct.Struct("<qqHHi")
-SCRIPT = "/data/local/tmp/inputguard_touch.sh"
-FRAMES = "/data/local/tmp/inputguard_touch.bin"
+SCRIPT = "/data/local/tmp/touchorigin_touch.sh"
+FRAMES = "/data/local/tmp/touchorigin_touch.bin"
 
 
 class Touchscreen:

@@ -1,16 +1,16 @@
-package dev.inputguard
+package dev.touchorigin
 
 import android.content.Context
 import android.os.Build
-import dev.inputguard.core.TimingAnalyzer
-import dev.inputguard.core.TimingFeatures
+import dev.touchorigin.core.TimingAnalyzer
+import dev.touchorigin.core.TimingFeatures
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
 /** What was true during a run, stored next to its event log. */
 object RunSummary {
-    private val TEST_PACKAGES = listOf("dev.inputguard", "dev.rapidfire")
+    private val TEST_PACKAGES = listOf("dev.touchorigin", "dev.rapidfire")
 
     fun write(context: Context, label: String, guarded: GuardedLayout, timing: TimingFeatures, activations: Int) {
         val services = guarded.gestureServices.map {

@@ -1,4 +1,4 @@
-package dev.inputguard.core
+package dev.touchorigin.core
 
 enum class GuardMode { OBSERVE, BLOCK_UNTRUSTED_ACCESSIBILITY, BLOCK_ALL_SYNTHETIC }
 

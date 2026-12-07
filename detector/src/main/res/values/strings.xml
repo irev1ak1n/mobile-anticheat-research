@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">InputGuard</string>
+    <string name="app_name">Touch Origin</string>
     <string name="target_label">Test target</string>
     <string name="mode_observe">Observe</string>
     <string name="mode_block_untrusted">Block non-tool accessibility</string>

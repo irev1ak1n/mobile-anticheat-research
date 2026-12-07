@@ -1,4 +1,4 @@
-package dev.inputguard.core
+package dev.touchorigin.core
 
 enum class Origin {
     /** No marker of synthetic input. */

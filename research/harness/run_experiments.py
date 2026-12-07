@@ -13,7 +13,8 @@ import time
 from pathlib import Path
 
 import lab
-from adb import APKS, DETECTOR, INJECTORS, RAPIDFIRE, REPOSITORY
+from adb import APKS, DETECTOR, INJECTORS, RAPIDFIRE, REPOSITORY, long_path
+from phases import PHASES
 from touchscreen import Touchscreen
 
 GUARDS = {
@@ -165,7 +166,7 @@ class Session:
 
                 def click(_bounds):
                     for _ in range(5):
-                        answers.append(self.device.command(variant, "click", target="inputguard-target"))
+                        answers.append(self.device.command(variant, "click", target="touchorigin-target"))
                         time.sleep(0.3)
 
                 self.run(f"action_{variant}_{guard}", click, mode, platform)
@@ -265,12 +266,12 @@ def metadata(device):
 
 
 def run_on(device, run, chosen):
-    folder = REPOSITORY / "research" / "data" / run / f"api{device.property('ro.build.version.sdk')}"
+    folder = long_path(REPOSITORY / "research" / "data" / run / f"api{device.property('ro.build.version.sdk')}")
     folder.mkdir(parents=True, exist_ok=True)
     for package in APKS:
         device.install(package)
     # A touch script left over from an interrupted run would add touches to this one.
-    device.shell("su 0 pkill -f inputguard_touch", check=False)
+    device.shell("su 0 pkill -f touchorigin_touch", check=False)
     info = metadata(device)
     session = Session(device, folder)
     info["touch_device"] = [session.screen.path, session.screen.max_x, session.screen.max_y]
@@ -280,7 +281,7 @@ def run_on(device, run, chosen):
         for name in chosen:
             print("  ", name, flush=True)
             try:
-                getattr(session, name)()
+                PHASES[name](session) if name in PHASES else getattr(session, name)()
             except Exception as error:  # keep the other experiments' data and report this one
                 failures[name] = repr(error)
                 print("    FAILED", error, flush=True)
@@ -300,7 +301,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", required=True, help="name of the data folder")
     parser.add_argument("--api", type=int, nargs="+", default=[34, 35, 36, 37], choices=sorted(lab.IMAGES))
-    parser.add_argument("--only", nargs="+", default=list(EXPERIMENTS), choices=EXPERIMENTS)
+    parser.add_argument("--only", nargs="+", default=list(EXPERIMENTS), choices=[*EXPERIMENTS, *PHASES],
+                        help="default: the baseline experiments; coverage, windows and residual are separate")
     arguments = parser.parse_args()
     failed = {}
     for api in arguments.api:

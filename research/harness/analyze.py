@@ -14,6 +14,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from adb import long_path
 from stats import distribution, proportion
 
 FLAG_ACCESSIBILITY = 0x800
@@ -251,6 +252,117 @@ def performance(folder):
     return result
 
 
+# --- coverage, windows, residual harm (research/EXPERIMENT_PLAN.md) -------------------------
+
+# The consumer whose input counts for each receiver.
+FINAL = {"P1": "view", "P2": "listener", "P3": "listener", "P4": "listener", "P5": "child", "P6": "window",
+         "P8": "native", "P9": "view"}
+INPUTS = ("hardware", "hardware-idle", "plain", "tool")
+
+
+def consumer_downs(rows, consumer, injected):
+    """Downs one consumer received from the injector (unknown tool type) or from the touchscreen."""
+    return sum(1 for row in rows if row["consumer"] == consumer and row["action"] == "DOWN"
+               and (row["toolType"] == "0") == injected)
+
+
+def coverage(folder, sent=30):
+    """Per receiver and input: what the final consumer got, session by session."""
+    result = {}
+    for receiver, final in FINAL.items():
+        for source in INPUTS:
+            injected = not source.startswith("hardware")
+            cell = {"final": [], "others": Counter(), "flags": Counter()}
+            for label, rows in sessions(folder, f"cov_{receiver}_{source}_"):
+                cell["final"].append(consumer_downs(rows, final, injected))
+                for consumer in sorted({row["consumer"] for row in rows} - {final}):
+                    cell["others"][consumer] += consumer_downs(rows, consumer, injected)
+                cell["flags"].update(f"{row['flags']}/tool {row['toolType']}/device {row['deviceId']}"
+                                     for row in rows if row["consumer"] == final and row["action"] == "DOWN")
+            if not cell["final"]:
+                continue
+            if all(count == 0 for count in cell["final"]):
+                cell["verdict"] = "blocked"
+            elif all(count >= sent for count in cell["final"]):
+                cell["verdict"] = "delivered"
+            else:
+                cell["verdict"] = "partial"
+            result[f"{receiver}/{source}"] = cell
+    return result
+
+
+def marked_touches(folder, sent=30):
+    """Markers on touchscreen touches by window, service and load, and what each rule would drop."""
+    result = {}
+    for path in sorted(folder.glob("win_*.csv")):
+        if path.name.endswith(".overlay.csv"):
+            continue
+        label = path.stem
+        _, window_type, service, load = label.split("_")
+        if window_type == "activity":
+            events = [row for row in read_rows(path) if row["consumer"] == "listener"]
+        else:
+            events = read_rows(folder / f"{label}.overlay.csv")
+        names = [row["action"].replace("ACTION_", "") for row in events]
+        touches = [row for row, name in zip(events, names) if name == "DOWN"]
+        marked = [row for row in touches if flags(row) & FLAG_ACCESSIBILITY]
+        result[label[4:]] = {
+            "window": window_type, "service": service, "load": load, "sent": sent,
+            "downs": len(touches),
+            "cancels": names.count("CANCEL"),
+            "marked_0x800": len(marked),
+            "marked_without_tool_flag": sum(1 for row in marked if not flags(row) & FLAG_TOOL),
+            "device_minus_one": sum(1 for row in touches if row["deviceId"] == "-1"),
+            "tool_type_unknown": sum(1 for row in touches if row["toolType"] == "0"),
+        }
+    return result
+
+
+def residual(folder, trials=30):
+    """What happened to the finger on the protected control while a non-tool service injected."""
+    result = {}
+    for label, rows in sessions(folder, "residual_"):
+        gestures, current = [], None
+        for row in rows:
+            if row["consumer"] != "control" or row["toolType"] == "0":
+                continue
+            if row["action"] == "DOWN":
+                current = {"moved": False, "end": "none"}
+                gestures.append(current)
+            elif current and row["action"] == "MOVE":
+                current["moved"] = True
+            elif current and row["action"] in ("UP", "CANCEL"):
+                current["end"] = row["action"]
+                current = None
+        _, order, place = label.split("_")
+        result[f"{order}/{place}"] = {
+            "trials": trials,
+            "finger_downs": len(gestures),
+            "ended_up": sum(1 for g in gestures if g["end"] == "UP"),
+            "ended_cancel": sum(1 for g in gestures if g["end"] == "CANCEL"),
+            "no_end": sum(1 for g in gestures if g["end"] == "none"),
+            "move_arrived": sum(1 for g in gestures if g["moved"]),
+            "injected_downs_at_window": consumer_downs(rows, "window", True),
+            "injected_downs_at_control": consumer_downs(rows, "control", True),
+        }
+    return result
+
+
+def injected_cancels(folder):
+    """Flags on injected ACTION_CANCEL events, which a classifier reading the tool flag would mislabel."""
+    seen = Counter()
+    for path in sorted(folder.glob("*.csv")):
+        if path.name.startswith("overlay") or path.name.endswith(".overlay.csv"):
+            continue
+        for row in read_rows(path):
+            raw = row.get("consumer") == "window" or row.get("kind") == "window"
+            if raw and row["action"] == "CANCEL" and row["toolType"] == "0":
+                owner = path.stem.split("_")
+                seen[(owner[0], row["flags"], bool(flags(row) & FLAG_TOOL))] += 1
+    return [{"experiment": experiment, "flags": value, "tool_flag": tool, "events": count}
+            for (experiment, value, tool), count in sorted(seen.items())]
+
+
 # --- report ---------------------------------------------------------------------------------
 
 
@@ -270,6 +382,10 @@ def analyze_device(folder):
         "interference": interference(folder),
         "timing": timing(folder),
         "performance": performance(folder),
+        "coverage": coverage(folder),
+        "marked_touches": marked_touches(folder),
+        "residual": residual(folder),
+        "injected_cancels": injected_cancels(folder),
     }
 
 
@@ -281,6 +397,8 @@ def percent(value):
 
 
 def table(header, rows):
+    if not rows:
+        return "No data in this run.\n"
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     lines += ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows]
     return "\n".join(lines) + "\n"
@@ -332,7 +450,7 @@ def markdown(results):
         ["API", "Verified", "Flag agrees", "Device agrees", "Median µs", "p99 µs"],
         [[api, percent(v["verified"]), percent(v["flag_agrees"]), percent(v["device_agrees"]),
           number(v["microseconds"]["p50"], 0), number(v["microseconds"]["p99"], 0)]
-         for api, v in ((a, results[a]["verification"]) for a in apis)])]
+         for api, v in ((a, results[a]["verification"]) for a in apis) if v["verified"]["total"]])]
 
     out += ["## Prevention", "",
             "`platform` is Android's `setAccessibilityDataSensitive`; `filter` and `strict` are the app's modes.",
@@ -367,7 +485,34 @@ def markdown(results):
           number(p["later_events_microseconds"]["p95"]), number(p["later_events_microseconds"]["p99"]),
           number(p["first_event_microseconds"]["p50"], 0), number(p["delivery_lag_milliseconds"]["p50"]),
           number(p["total_pss_kb"] / 1024 if p.get("total_pss_kb") else None)]
-         for api, p in ((a, results[a]["performance"]) for a in apis)])]
+         for api, p in ((a, results[a]["performance"]) for a in apis) if p["later_events_microseconds"]["n"]])]
+
+    out += ["## Protection coverage (30 downs sent per session)", "",
+            "The final consumer's downs, one number per session. Receivers are defined in "
+            "`research/EXPERIMENT_PLAN.md`.", "", table(
+                ["API", "Receiver/input", "Verdict", "Final consumer", "Other consumers (all sessions)",
+                 "Markers at final consumer"],
+                [[api, name, cell["verdict"], ", ".join(map(str, cell["final"])), counts(cell["others"]),
+                  counts(cell["flags"])] for api in apis for name, cell in results[api]["coverage"].items()])]
+
+    out += ["## Touchscreen touches by window, service and load (30 sent per session)", "", table(
+        ["API", "Window", "Service", "Load", "Downs", "Cancels", "Marked 0x800", "Marked, no tool flag",
+         "Device -1", "Tool unknown"],
+        [[api, v["window"], v["service"], v["load"], v["downs"], v["cancels"], v["marked_0x800"],
+          v["marked_without_tool_flag"], v["device_minus_one"], v["tool_type_unknown"]]
+         for api in apis for v in results[api]["marked_touches"].values()])]
+
+    out += ["## Finger on a protected control during injection (30 trials)", "", table(
+        ["API", "Order/injection at", "Finger downs", "Ended UP", "Ended CANCEL", "No end", "Move arrived",
+         "Injected downs at window", "Injected downs at control"],
+        [[api, name, v["finger_downs"], v["ended_up"], v["ended_cancel"], v["no_end"], v["move_arrived"],
+          v["injected_downs_at_window"], v["injected_downs_at_control"]]
+         for api in apis for name, v in results[api]["residual"].items()])]
+
+    out += ["## Injected ACTION_CANCEL events", "", table(
+        ["API", "Experiment", "Flags", "Carries tool flag", "Events"],
+        [[api, v["experiment"], v["flags"], "yes" if v["tool_flag"] else "no", v["events"]]
+         for api in apis for v in results[api]["injected_cancels"]])]
     return "\n".join(out)
 
 
@@ -381,13 +526,14 @@ def main():
     parser.add_argument("data", type=Path)
     parser.add_argument("results", type=Path)
     arguments = parser.parse_args()
-    results = analyze(arguments.data)
+    results = analyze(long_path(arguments.data))
     if not results:
         raise SystemExit(f"no device folders with meta.json under {arguments.data}")
-    arguments.results.mkdir(parents=True, exist_ok=True)
-    (arguments.results / "summary.json").write_text(
+    output = long_path(arguments.results)
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "summary.json").write_text(
         json.dumps(results, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    (arguments.results / "summary.md").write_text(markdown(results), encoding="utf-8", newline="\n")
+    (output / "summary.md").write_text(markdown(results), encoding="utf-8", newline="\n")
     print(f"wrote {arguments.results} for API {', '.join(map(str, sorted(results)))}")
 
 

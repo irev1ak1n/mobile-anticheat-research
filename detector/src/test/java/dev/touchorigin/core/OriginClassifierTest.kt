@@ -1,4 +1,4 @@
-package dev.inputguard.core
+package dev.touchorigin.core
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
