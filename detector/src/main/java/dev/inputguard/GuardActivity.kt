@@ -19,12 +19,13 @@ import dev.inputguard.core.Origin
 import dev.inputguard.core.Tap
 import dev.inputguard.core.TimingAnalyzer
 import dev.inputguard.core.TouchRecord
+import java.io.File
 
 /**
  * Offline test screen: a protected target, the input origins seen on it and the guard settings.
  *
- * A run can be scripted with the extras `mode`, `platform`, `verify` and `label`; the log is written
- * to the app's files directory when the screen stops.
+ * A run can be scripted with the extras `mode`, `platform`, `verify` and `label`; the event log and a
+ * summary are written to the app's files directory when the screen stops.
  */
 class GuardActivity : Activity() {
 
@@ -89,10 +90,26 @@ class GuardActivity : Activity() {
         showStatus()
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) target.post(::writeTargetBounds)
+    }
+
     override fun onStop() {
         super.onStop()
         log.writeTo(this, label)
+        RunSummary.write(this, label, guarded, currentTiming(), target.activations)
     }
+
+    /** Lets a script aim at the target without a UI dump, which would suspend accessibility services. */
+    private fun writeTargetBounds() {
+        val location = IntArray(2)
+        target.getLocationOnScreen(location)
+        val (left, top) = location
+        File(filesDir, "target.txt").writeText("$left $top ${left + target.width} ${top + target.height}\n")
+    }
+
+    private fun currentTiming() = TimingAnalyzer.features(taps.takeLast(TIMING_WINDOW))
 
     private fun configure(intent: Intent) {
         label = intent.getStringExtra("label") ?: label
@@ -120,7 +137,7 @@ class GuardActivity : Activity() {
     }
 
     private fun showStatus() {
-        val features = TimingAnalyzer.features(taps.takeLast(TIMING_WINDOW))
+        val features = currentTiming()
         val services = guarded.gestureServices.joinToString("\n") {
             "  ${it.id} (${if (it.isAccessibilityTool) "tool" else "not a tool"})"
         }.ifEmpty { "  none" }
