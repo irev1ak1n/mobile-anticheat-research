@@ -81,8 +81,8 @@ class Rehearsal(Phone):
             script()
 
     def optional(self, instruction):
-        self.say(f"[dry run, skipped] {instruction}")
-        return False
+        self.say(f"[dry run] {instruction}")
+        return True
 
 
 class Accessibility:
