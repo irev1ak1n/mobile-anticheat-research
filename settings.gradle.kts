@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "RapidFire"
-include(":app", ":detector")
+include(":app", ":detector", ":injector")
