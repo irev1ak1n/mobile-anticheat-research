@@ -2,9 +2,9 @@
 
     python research/harness/analyze.py research/data/<run> research/results/<run>
 
-Writes summary.json (everything) and summary.md (tables). Nothing is edited by hand. Intervals are
-Wilson 95% intervals over events. Events from one session are not independent, so the number of
-sessions is reported beside them and the intervals are narrower than real uncertainty.
+Writes summary.json (everything) and summary.md (tables). Nothing is edited by hand. The tables give
+counts of events. Events from one session are not independent, so summary.md shows no confidence
+intervals; summary.json keeps Wilson intervals over events, which are narrower than real uncertainty.
 """
 
 import argparse
@@ -60,7 +60,8 @@ def sessions(folder, prefix):
 # --- detection ------------------------------------------------------------------------------
 
 RULES = {
-    "detector (flag, tool type, device)": lambda row: row["origin"] in SYNTHETIC,
+    "detector's origin classes": lambda row: row["origin"] in SYNTHETIC,
+    "flag 0x800 and unknown tool type": lambda row: bool(flags(row) & FLAG_ACCESSIBILITY) and row["toolType"] == "0",
     "flag 0x800 alone": lambda row: bool(flags(row) & FLAG_ACCESSIBILITY),
     "device ID -1 alone": lambda row: row["deviceId"] == "-1",
     "tool type unknown alone": lambda row: row["toolType"] == "0",
@@ -486,8 +487,7 @@ def analyze_device(folder):
 def percent(value):
     if value["total"] == 0:
         return "no data"
-    low, high = value["ci95"]
-    return f"{value['count']}/{value['total']} ({value['share']:.1%}; {low:.1%}–{high:.1%})"
+    return f"{value['count']}/{value['total']} ({value['share']:.1%})"
 
 
 def table(header, rows):
@@ -517,10 +517,10 @@ def headline_rows(r):
 
     rules = r["detection"]["rules"]
     rows = {
-        "Synthetic downs detected by the combined rule": share(
-            rules["detector (flag, tool type, device)"]["detected_synthetic"]),
-        "Touchscreen downs wrongly flagged by the combined rule": share(
-            rules["detector (flag, tool type, device)"]["false_alarms_on_touchscreen"]),
+        "Synthetic downs matched by the detector's origin classes": share(
+            rules["detector's origin classes"]["detected_synthetic"]),
+        "Touchscreen downs matched by the detector's origin classes": share(
+            rules["detector's origin classes"]["false_alarms_on_touchscreen"]),
         "Touchscreen downs wrongly flagged by flag 0x800 alone": share(
             rules["flag 0x800 alone"]["false_alarms_on_touchscreen"]),
         "Touchscreen events carrying 0x800, non-tool service idle": share(r["idle_marking"].get("plain")),

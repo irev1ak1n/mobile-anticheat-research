@@ -710,7 +710,7 @@
       },
       "physical_sessions": 4,
       "rules": {
-        "detector (flag, tool type, device)": {
+        "detector's origin classes": {
           "detected_synthetic": {
             "ci95": [
               0.9975,
@@ -767,6 +767,26 @@
             ],
             "count": 300,
             "share": 0.75,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9571,
+              0.9751
+            ],
+            "count": 1476,
+            "share": 0.9672346002621232,
+            "total": 1526
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
             "total": 400
           }
         },
@@ -2201,7 +2221,7 @@
       },
       "physical_sessions": 4,
       "rules": {
-        "detector (flag, tool type, device)": {
+        "detector's origin classes": {
           "detected_synthetic": {
             "ci95": [
               0.9987,
@@ -2258,6 +2278,26 @@
             ],
             "count": 300,
             "share": 0.75,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9771,
+              0.9868
+            ],
+            "count": 2821,
+            "share": 0.9825844653430861,
+            "total": 2871
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
             "total": 400
           }
         },
@@ -3675,7 +3715,7 @@
       },
       "physical_sessions": 4,
       "rules": {
-        "detector (flag, tool type, device)": {
+        "detector's origin classes": {
           "detected_synthetic": {
             "ci95": [
               0.9986,
@@ -3716,6 +3756,26 @@
           }
         },
         "flag 0x800 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9766,
+              0.9865
+            ],
+            "count": 2763,
+            "share": 0.9822253821542837,
+            "total": 2813
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
           "detected_synthetic": {
             "ci95": [
               0.9766,
@@ -5159,7 +5219,7 @@
       },
       "physical_sessions": 4,
       "rules": {
-        "detector (flag, tool type, device)": {
+        "detector's origin classes": {
           "detected_synthetic": {
             "ci95": [
               0.9986,
@@ -5200,6 +5260,26 @@
           }
         },
         "flag 0x800 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9765,
+              0.9864
+            ],
+            "count": 2743,
+            "share": 0.9820981023988543,
+            "total": 2793
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
           "detected_synthetic": {
             "ci95": [
               0.9765,

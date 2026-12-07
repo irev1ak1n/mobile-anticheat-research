@@ -159,7 +159,7 @@ class AnalysisTest(unittest.TestCase):
         write(self.folder, "origin_plain", [event("ACCESSIBILITY_SERVICE") for _ in range(2)])
         rules = analyze.detection(self.folder)["rules"]
         flag = rules["flag 0x800 alone"]
-        full = rules["detector (flag, tool type, device)"]
+        full = rules["detector's origin classes"]
         self.assertEqual(flag["false_alarms_on_touchscreen"]["count"], 3)
         self.assertEqual(full["false_alarms_on_touchscreen"]["count"], 0)
         self.assertEqual(full["detected_synthetic"]["count"], 2)

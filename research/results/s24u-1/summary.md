@@ -8,8 +8,8 @@ Touchscreen input here was made by a person on a physical device.
 
 | Measure | API 36 |
 |---|---|
-| Synthetic downs detected by the combined rule | 4742/4742 |
-| Touchscreen downs wrongly flagged by the combined rule | 0/256 |
+| Synthetic downs matched by the detector's origin classes | 4742/4742 |
+| Touchscreen downs matched by the detector's origin classes | 0/256 |
 | Touchscreen downs wrongly flagged by flag 0x800 alone | 0/256 |
 | Touchscreen events carrying 0x800, non-tool service idle | 0/587 |
 | Non-tool downs reaching a control with Android's protection | 0/30 |
@@ -68,10 +68,11 @@ Touchscreen input here was made by a person on a physical device.
 
 | API | Rule | Synthetic detected | False alarms on touchscreen touches |
 |---|---|---|---|
-| 36 | detector (flag, tool type, device) | 4742/4742 (100.0%; 99.9%–100.0%) | 0/256 (0.0%; 0.0%–1.5%) |
-| 36 | flag 0x800 alone | 4712/4742 (99.4%; 99.1%–99.6%) | 0/256 (0.0%; 0.0%–1.5%) |
-| 36 | device ID -1 alone | 4742/4742 (100.0%; 99.9%–100.0%) | 0/256 (0.0%; 0.0%–1.5%) |
-| 36 | tool type unknown alone | 4712/4742 (99.4%; 99.1%–99.6%) | 0/256 (0.0%; 0.0%–1.5%) |
+| 36 | detector's origin classes | 4742/4742 (100.0%) | 0/256 (0.0%) |
+| 36 | flag 0x800 and unknown tool type | 4712/4742 (99.4%) | 0/256 (0.0%) |
+| 36 | flag 0x800 alone | 4712/4742 (99.4%) | 0/256 (0.0%) |
+| 36 | device ID -1 alone | 4742/4742 (100.0%) | 0/256 (0.0%) |
+| 36 | tool type unknown alone | 4712/4742 (99.4%) | 0/256 (0.0%) |
 
 ## Classification by source
 
@@ -87,10 +88,10 @@ Touchscreen input here was made by a person on a physical device.
 
 | API | Idle service | Marked events |
 |---|---|---|
-| 36 | none-fast | 0/868 (0.0%; 0.0%–0.4%) |
-| 36 | none | 0/416 (0.0%; 0.0%–0.9%) |
-| 36 | plain | 0/587 (0.0%; 0.0%–0.7%) |
-| 36 | rapidfire | 0/554 (0.0%; 0.0%–0.7%) |
+| 36 | none-fast | 0/868 (0.0%) |
+| 36 | none | 0/416 (0.0%) |
+| 36 | plain | 0/587 (0.0%) |
+| 36 | rapidfire | 0/554 (0.0%) |
 
 ## Event properties
 
@@ -106,7 +107,7 @@ Touchscreen input here was made by a person on a physical device.
 
 | API | Verified | Flag agrees | Device agrees | Median µs | p99 µs |
 |---|---|---|---|---|---|
-| 36 | 9995/9995 (100.0%; 100.0%–100.0%) | 9995/9995 (100.0%; 100.0%–100.0%) | 9995/9995 (100.0%; 100.0%–100.0%) | 190 | 960 |
+| 36 | 9995/9995 (100.0%) | 9995/9995 (100.0%) | 9995/9995 (100.0%) | 190 | 960 |
 
 ## Prevention
 
@@ -132,7 +133,7 @@ No data in this run.
 
 | API | Overlay owner | Marked 0x800 | Tool type | Device ID |
 |---|---|---|---|---|
-| 36 | plain | 0/201 (0.0%; 0.0%–1.9%) | 1 ×201 | 6 ×201 |
+| 36 | plain | 0/201 (0.0%) | 1 ×201 | 6 ×201 |
 
 ## Finger and injection together
 

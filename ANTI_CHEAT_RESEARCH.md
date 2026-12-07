@@ -4,8 +4,8 @@ A case study of RapidFire, an overlay trigger that injects repeated taps through
 
 ## 1. Executive summary
 
-- **Android labels injected taps, and the label held on all four versions.** A rule using the accessibility flag, device ID and tool type caught every synthetic touch-down (1,526 to 2,871 per version) and flagged none of 400 scripted touchscreen touch-downs per version. These markers are set by the platform, so this shows consistent platform behaviour on these images, not detector skill against an adversary.
-- **The flag alone is unsafe on Android 14 and 15.** While any gesture-capable service was enabled, even idle, every recorded touchscreen event carried the accessibility flag. 300 of 400 touch-downs would have been wrongly flagged. On Android 16 and 17 none were.
+- **Android labels injected taps, and the label held on all four versions.** The accessibility flag together with an unknown tool type matched every accessibility-injected touch-down (1,476 to 2,821 per version) and none of 400 scripted touchscreen touch-downs per version. These markers are set by the platform, so this shows consistent platform behaviour on these images, not detector skill against an adversary.
+- **The flag alone is unsafe on Android 14 and 15.** While any gesture-capable service was enabled, even idle, every recorded touchscreen event carried the accessibility flag: all 300 touch-downs recorded with a service enabled, and none of the 100 recorded without one. On Android 16 and 17 none were.
 - **Android's own protection works from Android 16, with gaps.** Marking a view as accessibility-data-sensitive stopped non-tool injected taps on 16 and 17 and did nothing to injected touches on 14 and 15. Taps still reached an `Activity.dispatchTouchEvent` override, parent and Activity fallback handlers, and native code reading the input queue.
 - **Blocking a tap does not undo its side effect.** On Android 16 and 17 a blocked injected tap still cancelled the player's own finger on the same window, in most or all trials.
 - **Touch checks do not see everything.** A service can activate a control without any touch event. The app's touch filter did not stop that; Android's protection stopped it for non-tool services on all four versions.
@@ -101,16 +101,20 @@ Android hard-codes the unknown tool type, pressure and size of 1.0 and precision
 
 ### F2. How well each rule separates them **[Measured]**
 
-| Version | Synthetic detected, combined rule | Touchscreen wrongly flagged, combined rule | Touchscreen wrongly flagged, `0x800` alone |
-|---|---|---|---|
-| 14 | 1526/1526 | 0/400 | 300/400 |
-| 15 | 2871/2871 | 0/400 | 300/400 |
-| 16 | 2813/2813 | 0/400 | 0/400 |
-| 17 | 2793/2793 | 0/400 | 0/400 |
+| Version | Accessibility-injected matched, flag and unknown tool | `adb` matched by the same | Synthetic matched, detector's rule | Touchscreen matched, detector's rule | Touchscreen matched, `0x800` alone |
+|---|---|---|---|---|---|
+| 14 | 1476/1476 | 0/50 | 1526/1526 | 0/400 | 300/400 |
+| 15 | 2821/2821 | 0/50 | 2871/2871 | 0/400 | 300/400 |
+| 16 | 2763/2763 | 0/50 | 2813/2813 | 0/400 | 0/400 |
+| 17 | 2743/2743 | 0/50 | 2793/2793 | 0/400 | 0/400 |
 
-The combined rule is flag, tool type and device ID together. Device ID `-1` alone gave the same result on these emulators; phones may have other virtual devices, so this is not a recommendation to use it alone. The synthetic touches are the two test injectors, RapidFire in two modes at two settings, and `adb`.
+- The detector's rule is: (`0x800` and unknown tool type) **or** (no `0x800` and device ID `-1`). The second half is what matches `adb`, which carries no flag and reports a finger.
+- Requiring flag, unknown tool type and device ID `-1` all at once matched the same accessibility-injected touches and none from `adb`.
+- Device ID `-1` alone matched everything synthetic here. Phones may have other virtual devices, so this is not a recommendation to use it alone.
+- The accessibility-injected touches are the two test injectors and RapidFire in two modes at two settings.
+- The 300 of 400 figure follows from the design: three of the four touchscreen sessions had a gesture service enabled. Read it as 300 of 300 with a service and 0 of 100 without.
 
-With 0 of 400 independent trials the 95% upper bound would be about 0.9%. These trials are not independent and not human, so the real bound is wider and unknown.
+No confidence bound is given. The touches are scripted and come in a few sessions, so they are not independent trials and say nothing about people.
 
 ### F3. Real touches are marked on Android 14 and 15 **[Measured]**
 
@@ -143,6 +147,7 @@ Touch Origin has no permissions and no `<queries>` entry, and on all four versio
 | P8 | `NativeActivity` input queue (NDK) | window decor view | delivered | delivered | **delivered** | **delivered** |
 | P9 | `filterTouchesWhenObscured` only | the view | delivered | delivered | blocked | blocked |
 
+- P6 reads the same point that every receiver's activity logs, so it is not a separate trial. It is still the internal control for P1 to P3 and P9: on 16 and 17 that point recorded all 90 taps while the protected view received none.
 - Taps from the tool fixture reached every consumer on every version.
 - Scripted touchscreen touches reached every consumer, with and without an idle service, so the protection blocked no real input here.
 - On the 14 and 17 images, 35 and 56 of 1,260 scripted contacts per image never reached the window of the view-based receivers. The unprotected control lost them too. The cause was not identified.
@@ -165,6 +170,10 @@ Injected downs reaching the protected control, of those that reached its window.
 | Tool, app block mode | 90/90 | 90/90 | 90/90 | 90/90 |
 | Tool with a non-tool service also enabled, app block mode | 0/30 | 0/30 | 30/30 | 30/30 |
 | Touchscreen, any guard | 90/90 | 90/90 | 90/90 | 90/90 |
+| `adb`, no guard, Android's protection or app block mode | 90/90 | 90/90 | 90/90 | 90/90 |
+| `adb`, app strict mode | 0/90 | 0/90 | 0/90 | 0/90 |
+
+Android's protection is aimed at accessibility services; it did not affect `adb` input. These counts are touch-downs, not completed clicks.
 
 "App block mode" is "block untrusted accessibility". On 14 and 15 it cannot tell which service injected, so enabling any non-tool service also blocks the user's assistive tool. The stricter "block all synthetic" mode blocked every injected and `adb` touch, including the tool's.
 
@@ -193,7 +202,15 @@ On 14, holding RapidFire's own trigger produced one tap per hold, while it tappe
 
 ### F10. Cancel events of injected gestures are mislabelled on 16 and 17 **[Measured]**
 
-On 16 and 17, some `ACTION_CANCEL` events of gestures from non-tool services, RapidFire included, carried the tool flag (`0x1820`). On 14 and 15 none did (`0x820`). Source marks an injector's cancellation as tool-originated whoever injected it. **[AOSP]** A rule that trusts any event with `0x1000` would misread these; Touch Origin ignores the flag on cancel events.
+There are two kinds of injected `ACTION_CANCEL`, and on 16 and 17 they were labelled differently:
+
+| Cancel | 14 and 15 | 16 and 17, and the phone |
+|---|---|---|
+| RapidFire ends its own pending taps (non-tool) | `0x820` | `0x1820` every time (8 on 16, 5 on 17, 1 on the phone) |
+| A finger cancels the non-tool fixture's injection | `0x820` | `0x820` every time |
+| A finger cancels the tool fixture's injection | not recorded | `0x1820` |
+
+So on 16 and 17 a cancel sent by a non-tool service's own injector carried the tool flag (`0x1000`). Source marks an injector's cancellation as tool-originated whoever injected it. **[AOSP]** A rule that trusts any event with `0x1000` would misread these; Touch Origin ignores the flag on cancel events.
 
 ### F11. Timing and position are machine-regular
 
@@ -220,8 +237,9 @@ One SM-S928U1 (One UI 8.5, security patch 5 September 2026), used by one person 
 
 | Check | Result |
 |---|---|
-| Synthetic touches caught by the combined rule (F2) | 4742/4742: both test injectors, `adb` and three RapidFire rounds |
-| Real touches wrongly flagged, by the combined rule or `0x800` alone (F2) | 0/256 |
+| Accessibility-injected touches matched by flag and unknown tool (F2) | 4712/4712: both test injectors and three RapidFire rounds |
+| Synthetic touches matched by the detector's rule (F2) | 4742/4742: the above and 30 from `adb` |
+| Real touches matched, by the detector's rule or `0x800` alone (F2) | 0/256 |
 | Real events marked `0x800` while a service was idle (F3) | 0/587 with the non-tool fixture, 0/554 with RapidFire |
 | `verifyInputEvent` agreed on flag and device ID (F4) | 9995/9995; median 190 µs, 99th percentile 960 µs |
 | Enabled gesture service listed without permissions (F5) | RapidFire and both fixtures, each with its tool declaration |
@@ -267,7 +285,7 @@ Set `ACCESSIBILITY_DATA_SENSITIVE_YES` on the fire control, then test the path y
 Needed for older versions and for the paths the platform does not cover. For taps on the fire control only:
 
 1. Record tool type, device ID, flags and event time.
-2. Treat a tap as injected only if it has flag `0x800`, a virtual device ID **and** an unknown tool type.
+2. Treat a tap as accessibility-injected only if it has flag `0x800` **and** an unknown tool type. Record a virtual device ID without the flag separately: it marks other software input, such as `adb`.
 3. On 16 and later, treat `0x1000` as marking a declared tool, except on cancel events.
 4. Verify a sample of downs with `verifyInputEvent()`, away from latency-critical code.
 5. Send per-match counts to the server, not raw touch logs.
@@ -288,8 +306,9 @@ Ratings are engineering judgements from the evidence above, not field accuracy.
 
 | Signal | Shows injection? | False-positive risk | Suitable use |
 |---|---|---|---|
-| Flag, virtual device and unknown tool together | High | Legitimate accessibility input | Block or neutralise; corroborate before enforcement |
-| Same, verified by the system | Very high | Legitimate accessibility input | Strongest single item of evidence |
+| Flag `0x800` and unknown tool type together | High | Legitimate accessibility input | Block or neutralise; corroborate before enforcement |
+| Same, with flag and device ID verified by the system | Very high | Legitimate accessibility input | Strongest single item of evidence |
+| Virtual device ID without the flag | Software input, not through accessibility | Unknown virtual devices on phones | Context; corroborate |
 | Flag `0x800` alone | Unsafe on 14 and 15 | Every touch of anyone with a gesture service enabled there | Never alone |
 | Enabled gesture service | Low; capability only | High | Context |
 | Whole-millisecond timestamps | Medium | Unknown across touch hardware; none in real touches on the one phone | Corroboration |
@@ -502,7 +521,7 @@ This is **not a vulnerability in PUBG Mobile**. RapidFire uses a documented Andr
 
 1. **Block first.** Ignore non-tool injected taps on the fire control before considering any penalty.
 2. **Use the platform protection, then test your own input path.** Do not rely on it if input is read in `dispatchTouchEvent`, in a parent or Activity fallback, or from a native queue; check the flags there instead.
-3. **Do not use the flag alone**, above all on Android 14 and 15. Require flag, virtual device and unknown tool type together.
+3. **Do not use the flag alone**, above all on Android 14 and 15. Require flag and unknown tool type together.
 4. **Keep the metadata.** Make sure the engine preserves flags, device ID, tool type and event time.
 5. **Handle action-based activation.** Set the sensitive property on the control even if you also filter touches.
 6. **Expect cancelled touches.** Treat a cancel followed by a virtual-device tap as a sign of injection, not as the player releasing; do not read `0x1000` on a cancel.

@@ -388,7 +388,7 @@
       },
       "physical_sessions": 4,
       "rules": {
-        "detector (flag, tool type, device)": {
+        "detector's origin classes": {
           "detected_synthetic": {
             "ci95": [
               0.9992,
@@ -429,6 +429,26 @@
           }
         },
         "flag 0x800 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.991,
+              0.9956
+            ],
+            "count": 4712,
+            "share": 0.9936735554618304,
+            "total": 4742
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0148
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 256
+          }
+        },
+        "flag 0x800 and unknown tool type": {
           "detected_synthetic": {
             "ci95": [
               0.991,
