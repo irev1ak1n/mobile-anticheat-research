@@ -168,6 +168,21 @@ class AnalysisTest(unittest.TestCase):
         result = analyze.accessibility_actions(self.folder, meta)["plain_observe"]
         self.assertEqual((result["activations"], result["without_touch"], result["touch_events"]), (1, 1, 0))
 
+    def test_a_click_overtaken_by_the_next_touch_still_counts_as_touched(self):
+        def control(action, at):
+            return event("", action=action, kind="control", deliveredNs=str(at))
+
+        def click(at):
+            return event("", action="", kind="click", deliveredNs=str(at), touchBacked="false")
+
+        rows = [control("ACTION_UP", 100), control("ACTION_DOWN", 110), click(120), click(5_000_000_000)]
+        self.assertEqual(analyze.untouched(rows), 1)
+
+    def test_a_receiver_without_a_window_log_is_judged_against_the_touches_asked_for(self):
+        self.consumers("cov_P8_hardware_1", *[("native", "DOWN", "1", "0x0")] * 10)
+        self.assertEqual(analyze.coverage(self.folder, touches=10)["P8/hardware"]["verdict"], "delivered")
+        self.assertEqual(analyze.coverage(self.folder)["P8/hardware"]["verdict"], "partial")
+
     def test_interference_splits_the_two_streams(self):
         write(self.folder, "interference_finger-first",
               [event("HARDWARE", tool="1", device="4"), event("HARDWARE", "CANCEL", tool="1", device="4"),

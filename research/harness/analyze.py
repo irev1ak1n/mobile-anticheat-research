@@ -172,6 +172,26 @@ def prevention(folder):
     return matrix
 
 
+def untouched(rows):
+    """Activations that no finger release on the control explains.
+
+    The app's own `touchBacked` column is wrong when the next touch overtakes the posted click, so this pairs
+    each click with an unused UP that reached the control in the second before it.
+    """
+    releases, count = [], 0
+    for row in rows:
+        if row["kind"] == "control" and row["action"] == "ACTION_UP":
+            releases.append(int(row["deliveredNs"] or 0))
+        elif row["kind"] == "click":
+            clicked = int(row["deliveredNs"] or 0)
+            releases = [at for at in releases if clicked - at <= 1_000_000_000]
+            if releases:
+                releases.pop(0)
+            else:
+                count += 1
+    return count
+
+
 def accessibility_actions(folder, meta):
     answers = meta.get("notes", {}).get("accessibility_actions", {})
     result = {}
@@ -181,7 +201,7 @@ def accessibility_actions(folder, meta):
         result[key] = {
             "answers": dict(Counter(answers.get(key, []))),
             "activations": len(clicks),
-            "without_touch": sum(1 for row in clicks if row["touchBacked"] == "false"),
+            "without_touch": untouched(rows),
             "touch_events": len(window(rows)),
         }
     return result
@@ -266,7 +286,7 @@ def consumer_downs(rows, consumer, injected):
                and (row["toolType"] == "0") == injected)
 
 
-def coverage(folder, sent=30, by_hand=False):
+def coverage(folder, sent=30, by_hand=False, touches=30):
     """Per receiver and input: what the window and the final consumer got, session by session.
 
     The window logs a touch before Android's view filter runs. A touchscreen contact that never reached
@@ -288,7 +308,7 @@ def coverage(folder, sent=30, by_hand=False):
                 elif seen:
                     expected.append(seen)
                 else:  # the native receiver has no window log
-                    expected.append(1 if by_hand else sent)
+                    expected.append(1 if by_hand else touches)
                 for consumer in sorted({row["consumer"] for row in rows} - {final}):
                     cell["others"][consumer] += consumer_downs(rows, consumer, injected)
                 cell["flags"].update(f"{row['flags']}/tool {row['toolType']}/device {row['deviceId']}"
@@ -374,7 +394,7 @@ def assistive(folder):
             "window_downs": len(downs(rows)),
             "control_downs": len(downs(rows, "control")),
             "activations": len(clicks),
-            "without_touch": sum(1 for row in clicks if row["touchBacked"] == "false"),
+            "without_touch": untouched(rows),
             "markers": Counter(f"{row['flags']}/tool {row['toolType']}/device {row['deviceId']}"
                                for row in downs(rows)),
         }
@@ -417,7 +437,7 @@ def analyze_device(folder):
         "interference": interference(folder),
         "timing": timing(folder),
         "performance": performance(folder),
-        "coverage": coverage(folder, by_hand=by_hand),
+        "coverage": coverage(folder, by_hand=by_hand, touches=sent.get("coverage", 30)),
         "marked_touches": marked_touches(folder, sent.get("windows", 30)),
         "residual": residual(folder, sent.get("residual", 30)),
         "assistive": assistive(folder),

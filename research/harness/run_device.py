@@ -375,7 +375,7 @@ def main():
     info["rapidfire_already_installed"] = keep_rapidfire
     info["one_ui"] = device.property("ro.build.version.oneui")
     info["security_patch"] = device.property("ro.build.version.security_patch")
-    info["sent"] = {"windows": HAND_TAPS, "residual": HAND_TAPS}
+    info["sent"] = {"coverage": HAND_TAPS, "windows": HAND_TAPS, "residual": HAND_TAPS}
     previous = folder / "meta.json"
     old = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {}
     sections, finished, failures = old.get("sections", []), [], {}
