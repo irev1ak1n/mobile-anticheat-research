@@ -29,6 +29,8 @@ class FireService : AccessibilityService() {
     private var inputHandler: Handler? = null
     @Volatile private var overlay: TriggerOverlay? = null
 
+    val isEditing: Boolean get() = overlay?.isEditing == true
+
     private val screenOffReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = withOverlay { stopFiring("screen off") }
     }
@@ -90,6 +92,8 @@ class FireService : AccessibilityService() {
     fun applySettings() = withOverlay { refresh() }
 
     fun setEnabled(enabled: Boolean) = withOverlay { setEnabled(enabled) }
+
+    fun setEditing(editing: Boolean) = withOverlay { setEditing(editing) }
 
     private fun withOverlay(action: TriggerOverlay.() -> Unit) {
         inputHandler?.post { overlay?.action() }

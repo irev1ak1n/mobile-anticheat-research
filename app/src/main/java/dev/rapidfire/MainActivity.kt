@@ -26,6 +26,7 @@ class MainActivity : Activity() {
     private lateinit var content: LinearLayout
     private lateinit var statusText: TextView
     private lateinit var enabledSwitch: Switch
+    private lateinit var editButton: Button
     private val controlUpdaters = mutableListOf<() -> Unit>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +48,8 @@ class MainActivity : Activity() {
         addBehaviourSection()
         addAppearanceSection()
         addSpeedSection()
+        addPositionSection()
+        addLimitsSection()
     }
 
     override fun onResume() {
@@ -120,10 +123,26 @@ class MainActivity : Activity() {
         addNote(R.string.speed_note)
     }
 
+    private fun addPositionSection() {
+        editButton = createButton(R.string.edit_positions) {
+            FireService.instance?.let { it.setEditing(!it.isEditing) }
+        }
+        addHeader(R.string.section_position)
+        content.addView(editButton)
+        addNote(R.string.position_note)
+    }
+
+    private fun addLimitsSection() {
+        addHeader(R.string.section_limits)
+        addNote(R.string.limits_note)
+    }
+
     private fun refresh() {
         val service = FireService.instance
         statusText.setText(if (service != null) R.string.service_running else R.string.service_off)
         enabledSwitch.isChecked = TriggerSettings.enabled
+        editButton.isEnabled = service != null
+        editButton.setText(if (service?.isEditing == true) R.string.finish_editing else R.string.edit_positions)
         controlUpdaters.forEach { it() }
     }
 

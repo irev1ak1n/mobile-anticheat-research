@@ -43,6 +43,14 @@
     <string name="value_minimum_ms">minimum (%d ms)</string>
     <string name="value_auto">auto</string>
 
+    <string name="section_position">Position</string>
+    <string name="edit_positions">Edit positions</string>
+    <string name="finish_editing">Finish editing</string>
+    <string name="position_note">In edit mode, drag the circle onto the game\'s fire button (and the yellow target, if used). Tap DONE on the floating pill when finished. Portrait and landscape positions are saved separately.</string>
+
+    <string name="section_limits">Limits set by Android</string>
+    <string name="limits_note">• Injected taps are a second touch device. Android 15/16 allows only one touch device per window, so while it fires, your own finger inside the game window (joystick, aim) can get cancelled. Touches on the overlay or on other windows are not affected.\n• Up to Android 15, every movement of a real finger cancels injected taps that have not been sent yet; the engine re-sends within 2 ms and switches to one tap per gesture when that happens.\n• Android 13 and early 14 builds cancel your held finger on the first injected tap; there, use tap-to-start / tap-to-stop.\n• Some games ignore injected taps entirely, and many games\' rules forbid auto-fire tools.</string>
+
     <string name="pill_on">ON</string>
     <string name="pill_off">OFF</string>
     <string name="pill_edit">EDIT</string>
