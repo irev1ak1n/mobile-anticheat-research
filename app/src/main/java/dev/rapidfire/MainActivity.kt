@@ -46,6 +46,7 @@ class MainActivity : Activity() {
         addServiceSection()
         addBehaviourSection()
         addAppearanceSection()
+        addSpeedSection()
     }
 
     override fun onResume() {
@@ -97,6 +98,28 @@ class MainActivity : Activity() {
         addSlider(R.string.opacity, 5..100, TriggerSettings::opacityPercent) { getString(R.string.value_percent, it) }
     }
 
+    private fun addSpeedSection() {
+        val presets = LinearLayout(this).apply {
+            addView(createButton(R.string.preset_max) { applyPreset(pressMs = 1, intervalMs = 0) })
+            addView(createButton(R.string.preset_120_hz) { applyPreset(pressMs = 8, intervalMs = 17) })
+            addView(createButton(R.string.preset_60_hz) { applyPreset(pressMs = 17, intervalMs = 34) })
+        }
+        addHeader(R.string.section_speed)
+        content.addView(presets)
+        addSlider(R.string.press_duration, 1..100, TriggerSettings::pressMs) { getString(R.string.value_ms, it) }
+        addSlider(R.string.interval, 0..500, TriggerSettings::intervalMs) {
+            if (it <= TriggerSettings.pressMs) {
+                getString(R.string.value_minimum_ms, TriggerSettings.pressMs + 1)
+            } else {
+                getString(R.string.value_ms, it)
+            }
+        }
+        addSlider(R.string.taps_per_gesture, 0..20, TriggerSettings::tapsPerGesture) {
+            if (it == TriggerSettings.AUTO_BATCH) getString(R.string.value_auto) else it.toString()
+        }
+        addNote(R.string.speed_note)
+    }
+
     private fun refresh() {
         val service = FireService.instance
         statusText.setText(if (service != null) R.string.service_running else R.string.service_off)
@@ -113,6 +136,13 @@ class MainActivity : Activity() {
             TriggerSettings.enabled = enabled
             TriggerSettings.save()
         }
+    }
+
+    private fun applyPreset(pressMs: Int, intervalMs: Int) {
+        TriggerSettings.pressMs = pressMs
+        TriggerSettings.intervalMs = intervalMs
+        applySettings()
+        refresh()
     }
 
     private fun applySettings() {
@@ -137,6 +167,10 @@ class MainActivity : Activity() {
 
     private fun addHeader(text: Int) {
         content.addView(createText(text, textSize = 18f).apply { setPadding(0, dp(20), 0, dp(4)) })
+    }
+
+    private fun addNote(text: Int) {
+        content.addView(createText(text, textSize = 13f).apply { alpha = 0.75f })
     }
 
     private fun addRadioGroup(options: List<Int>, selectedIndex: () -> Int, onSelected: (Int) -> Unit) {

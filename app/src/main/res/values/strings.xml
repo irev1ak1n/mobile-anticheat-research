@@ -27,9 +27,21 @@
     <string name="trigger_radius">Trigger radius</string>
     <string name="opacity">Opacity</string>
 
+    <string name="section_speed">Speed</string>
+    <string name="preset_max">Max</string>
+    <string name="preset_120_hz">Game 120 Hz</string>
+    <string name="preset_60_hz">Game 60 Hz</string>
+    <string name="press_duration">Press duration</string>
+    <string name="interval">Interval (tap start to tap start)</string>
+    <string name="taps_per_gesture">Taps per gesture</string>
+    <string name="speed_note">Press 1 ms is the fastest the system allows, but many games read touches once per frame and miss taps shorter than a frame. If shots are missed, use a game preset. Check the real numbers in Diagnostics.</string>
+
     <string name="slider_label">%1$s: %2$s</string>
     <string name="value_dp">%d dp</string>
     <string name="value_percent">%d %%</string>
+    <string name="value_ms">%d ms</string>
+    <string name="value_minimum_ms">minimum (%d ms)</string>
+    <string name="value_auto">auto</string>
 
     <string name="pill_on">ON</string>
     <string name="pill_off">OFF</string>
