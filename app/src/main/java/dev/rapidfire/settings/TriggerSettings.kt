@@ -21,10 +21,16 @@ object TriggerSettings {
     @Volatile var pressMs = 1
     @Volatile var intervalMs = 0
     @Volatile var tapsPerGesture = AUTO_BATCH
+    @Volatile var isLandscape = false
+
+    val triggerPosition = SavedPosition("trig")
+    val targetPosition = SavedPosition("tgt")
+    val pillPosition = SavedPosition("pill")
 
     /** Start-to-start tap period. A tap must end before the next one starts. */
     val periodMs: Int get() = maxOf(intervalMs, pressMs + 1)
 
+    private val positions = listOf(triggerPosition, targetPosition, pillPosition)
     private lateinit var preferences: SharedPreferences
 
     fun load(context: Context) {
@@ -39,6 +45,7 @@ object TriggerSettings {
             pressMs = getInt("pressMs", 1).coerceAtLeast(1)
             intervalMs = getInt("intervalMs", 0).coerceAtLeast(0)
             tapsPerGesture = getInt("batch", AUTO_BATCH).coerceAtLeast(AUTO_BATCH)
+            positions.forEach { it.readFrom(this) }
         }
     }
 
@@ -53,6 +60,7 @@ object TriggerSettings {
             .putInt("pressMs", pressMs)
             .putInt("intervalMs", intervalMs)
             .putInt("batch", tapsPerGesture)
+        positions.forEach { it.writeTo(editor) }
         editor.apply()
     }
 }
