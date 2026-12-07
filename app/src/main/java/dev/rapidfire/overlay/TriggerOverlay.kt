@@ -9,6 +9,7 @@ import dev.rapidfire.FireService
 import dev.rapidfire.diagnostics.SessionRecorder
 import dev.rapidfire.engine.TapEngine
 import dev.rapidfire.engine.isInjected
+import dev.rapidfire.settings.FireMode
 import dev.rapidfire.settings.TriggerSettings
 import kotlin.math.roundToInt
 
@@ -117,9 +118,18 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
         val isDown = action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN
         when {
             event.isInjected(event.actionIndex) -> if (isDown) SessionRecorder.selfHits++
+            TriggerSettings.fireMode == FireMode.TOGGLE -> if (isDown) toggleFiring(event)
             else -> onHoldTouch(event)
         }
         return true
+    }
+
+    private fun toggleFiring(event: MotionEvent) {
+        if (engine.isFiring) {
+            stopFiring(event.eventTimeNanos, "toggle tap")
+        } else {
+            startFiring(event.eventTimeNanos, event.getPointerId(event.actionIndex))
+        }
     }
 
     private fun onHoldTouch(event: MotionEvent) {
