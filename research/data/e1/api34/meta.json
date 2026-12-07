@@ -7,9 +7,9 @@
     1080,
     2340
   ],
-  "source_commit": "cdf60f26bfe3035986186c4a7f8c6f4c8623b23e",
+  "source_commit": "64e8e30457b7e65dc566d32588cc80eaa7079d72",
   "uncommitted_changes": false,
-  "started": "2026-12-06T23:01:36-0500",
+  "started": "2026-12-07T09:41:33-0500",
   "talkback_installed": true,
   "touch_device": [
     "/dev/input/event2",
@@ -93,6 +93,14 @@
         "coverage",
         "windows",
         "residual"
+      ]
+    },
+    {
+      "started": "2026-12-07T09:41:33-0500",
+      "source_commit": "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+      "uncommitted_changes": false,
+      "experiments": [
+        "performance"
       ]
     }
   ]

@@ -7,9 +7,9 @@
     1080,
     2340
   ],
-  "source_commit": "011482fd01a3241ddc90b7d9f02a07bf5d634c29",
+  "source_commit": "64e8e30457b7e65dc566d32588cc80eaa7079d72",
   "uncommitted_changes": false,
-  "started": "2026-12-07T01:07:59-0500",
+  "started": "2026-12-07T09:47:02-0500",
   "talkback_installed": true,
   "touch_device": [
     "/dev/input/event2",
@@ -101,6 +101,14 @@
       "uncommitted_changes": false,
       "experiments": [
         "prevention"
+      ]
+    },
+    {
+      "started": "2026-12-07T09:47:02-0500",
+      "source_commit": "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+      "uncommitted_changes": false,
+      "experiments": [
+        "performance"
       ]
     }
   ]
