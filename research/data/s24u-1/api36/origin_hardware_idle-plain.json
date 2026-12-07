@@ -1,0 +1,21 @@
+{
+  "label": "origin_hardware_idle-plain",
+  "sdk": 36,
+  "release": "16",
+  "model": "SM-S928U1",
+  "build": "BP4A.251205.006.S928U1UES6DZI2",
+  "refreshRate": 120.00000762939453,
+  "mode": "OBSERVE",
+  "gestureServices": [
+    {
+      "id": "dev.touchorigin.injector.plain\/dev.touchorigin.injector.InjectorService",
+      "tool": false
+    }
+  ],
+  "activations": 50,
+  "timingTaps": 50,
+  "intervalModeShare": 0.22448979591836735,
+  "pressModeShare": 0.2,
+  "positionModeShare": 0.02,
+  "timingVerdict": "NOT_REGULAR"
+}

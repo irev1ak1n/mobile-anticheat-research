@@ -1,0 +1,21 @@
+{
+  "label": "origin_rapidfire-user_1",
+  "sdk": 36,
+  "release": "16",
+  "model": "SM-S928U1",
+  "build": "BP4A.251205.006.S928U1UES6DZI2",
+  "refreshRate": 120.00000762939453,
+  "mode": "OBSERVE",
+  "gestureServices": [
+    {
+      "id": "dev.rapidfire\/.FireService",
+      "tool": false
+    }
+  ],
+  "activations": 797,
+  "timingTaps": 200,
+  "intervalModeShare": 0.949748743718593,
+  "pressModeShare": 1,
+  "positionModeShare": 1,
+  "timingVerdict": "MACHINE_REGULAR"
+}
