@@ -179,6 +179,19 @@ def residual(folder):
     return out
 
 
+def held_finger(folder):
+    """The single-gesture interference sessions: finger gestures that overlapped injection, as [cancelled, total]."""
+    out = {}
+    for label, rows in logs(folder, "interference_"):
+        window = [r for r in rows if r["kind"] == "window"]
+        injected = sorted(int(r["eventNs"]) for r in window if r["toolType"] == "0")
+        fingers = gestures([dict(r, consumer="window") for r in window], "window")
+        during = [g for g in fingers if injected and g[0] <= injected[-1] + 100_000_000
+                  and g[1] >= injected[0] - 100_000_000]
+        out[label[13:]] = [sum(g[2] == "CANCEL" for g in during), len(during)]
+    return out
+
+
 def finger_cancels_without_injection(folder):
     """Cancelled touchscreen gestures in every session where nothing was injected: the background rate."""
     cancelled = total = 0
@@ -220,6 +233,27 @@ def cancel_flags(folder):
     return out
 
 
+def performance(folder):
+    """Classification time on the receiving thread, in microseconds, without each session's first event."""
+    later, first = [], []
+    for _, rows in logs(folder, "perf_burst_"):
+        times = [int(r["classifyNs"]) / 1000 for r in window_events(rows, None)]
+        first.append(times[0])
+        later.extend(times[1:])
+    if not later:
+        return None
+    later.sort()
+
+    def at(fraction):
+        position = (len(later) - 1) * fraction
+        low = int(position)
+        high = min(low + 1, len(later) - 1)
+        return round(later[low] + (later[high] - later[low]) * (position - low), 1)
+
+    return {"events": len(later) + len(first), "p50": at(0.5), "p95": at(0.95), "p99": at(0.99),
+            "max": round(later[-1], 1), "first_event_median": round(sorted(first)[len(first) // 2], 1)}
+
+
 def main():
     result = {}
     for run, apis in RUNS.items():
@@ -234,9 +268,11 @@ def main():
                 "actions": actions(folder),
                 "coverage": coverage(folder),
                 "residual": residual(folder),
+                "held_finger": held_finger(folder),
                 "finger_cancels_without_injection": finger_cancels_without_injection(folder),
                 "drags_without_injection": drags_without_injection(folder),
                 "cancel_flags": cancel_flags(folder),
+                "performance": performance(folder),
             }
     (HERE / "audit.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8",
                                      newline="\n")

@@ -597,6 +597,16 @@
    0,
    760
   ],
+  "held_finger": {
+   "finger-first": [
+    10,
+    10
+   ],
+   "injection-first": [
+    0,
+    9
+   ]
+  },
   "idle_marking": {
    "none": [
     0,
@@ -770,6 +780,14 @@
      "flag_and_tool": 0
     }
    }
+  },
+  "performance": {
+   "events": 6000,
+   "first_event_median": 519.8,
+   "max": 6798.4,
+   "p50": 9.9,
+   "p95": 34.6,
+   "p99": 157.4
   },
   "residual": {
    "finger-first_control": {
@@ -1435,6 +1453,16 @@
    0,
    760
   ],
+  "held_finger": {
+   "finger-first": [
+    10,
+    10
+   ],
+   "injection-first": [
+    0,
+    9
+   ]
+  },
   "idle_marking": {
    "none": [
     0,
@@ -1608,6 +1636,14 @@
      "flag_and_tool": 0
     }
    }
+  },
+  "performance": {
+   "events": 6000,
+   "first_event_median": 1285.3,
+   "max": 4952.7,
+   "p50": 2.5,
+   "p95": 8.5,
+   "p99": 16.6
   },
   "residual": {
    "finger-first_control": {
@@ -2262,6 +2298,16 @@
    0,
    760
   ],
+  "held_finger": {
+   "finger-first": [
+    10,
+    10
+   ],
+   "injection-first": [
+    10,
+    10
+   ]
+  },
   "idle_marking": {
    "none": [
     0,
@@ -2435,6 +2481,14 @@
      "flag_and_tool": 0
     }
    }
+  },
+  "performance": {
+   "events": 6000,
+   "first_event_median": 240.7,
+   "max": 17679.4,
+   "p50": 8.9,
+   "p95": 26.8,
+   "p99": 145.8
   },
   "residual": {
    "finger-first_control": {
@@ -3095,6 +3149,16 @@
    0,
    760
   ],
+  "held_finger": {
+   "finger-first": [
+    10,
+    10
+   ],
+   "injection-first": [
+    10,
+    10
+   ]
+  },
   "idle_marking": {
    "none": [
     0,
@@ -3268,6 +3332,14 @@
      "flag_and_tool": 0
     }
    }
+  },
+  "performance": {
+   "events": 6000,
+   "first_event_median": 348.7,
+   "max": 97743.6,
+   "p50": 5.6,
+   "p95": 29.9,
+   "p99": 123.8
   },
   "residual": {
    "finger-first_control": {
@@ -3551,6 +3623,12 @@
    0,
    286
   ],
+  "held_finger": {
+   "finger-first": [
+    1,
+    1
+   ]
+  },
   "idle_marking": {
    "none": [
     0,
@@ -3716,6 +3794,7 @@
     }
    }
   },
+  "performance": null,
   "residual": {
    "mixed_control": {
     "cancel_to_injected_down_ms": [
