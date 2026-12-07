@@ -1,0 +1,395 @@
+"""Turns one run's raw logs into results.
+
+    python research/harness/analyze.py research/data/<run> research/results/<run>
+
+Writes summary.json (everything) and summary.md (tables). Nothing is edited by hand. Intervals are
+Wilson 95% intervals over events. Events from one session are not independent, so the number of
+sessions is reported beside them and the intervals are narrower than real uncertainty.
+"""
+
+import argparse
+import csv
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+from stats import distribution, proportion
+
+FLAG_ACCESSIBILITY = 0x800
+FLAG_TOOL = 0x1000
+SYNTHETIC = {"ACCESSIBILITY_SERVICE", "ACCESSIBILITY_TOOL", "VIRTUAL_DEVICE"}
+PHYSICAL = {"HARDWARE", "FLAGGED_HARDWARE"}
+GUARDS = ("observe", "platform", "filter", "strict")
+SOURCES = ("hardware", "rapidfire", "plain", "tool", "adb")
+
+
+def read_rows(path):
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def window(rows):
+    return [row for row in rows if row["kind"] == "window"]
+
+
+def downs(rows, kind="window"):
+    names = {"DOWN"} if kind == "window" else {"ACTION_DOWN"}
+    return [row for row in rows if row["kind"] == kind and row["action"] in names]
+
+
+def flags(row):
+    return int(row["flags"], 16)
+
+
+def source_of(label):
+    """The input source that a run was made with, which is the ground truth."""
+    if label.startswith("origin_hardware"):
+        return "hardware"
+    if label.startswith("origin_rapidfire"):
+        return "rapidfire"
+    return label.split("_")[1]
+
+
+def sessions(folder, prefix):
+    for path in sorted(folder.glob(f"{prefix}*.csv")):
+        yield path.stem, read_rows(path)
+
+
+# --- detection ------------------------------------------------------------------------------
+
+RULES = {
+    "detector (flag, tool type, device)": lambda row: row["origin"] in SYNTHETIC,
+    "flag 0x800 alone": lambda row: bool(flags(row) & FLAG_ACCESSIBILITY),
+    "device ID -1 alone": lambda row: row["deviceId"] == "-1",
+    "tool type unknown alone": lambda row: row["toolType"] == "0",
+}
+
+
+def detection(folder):
+    """Each rule's hits on synthetic touches and false alarms on scripted touchscreen touches."""
+    synthetic, physical, by_source = [], [], {}
+    counted = Counter()
+    for label, rows in sessions(folder, "origin_"):
+        events = downs(rows)
+        source = source_of(label)
+        entry = by_source.setdefault(source, {"sessions": 0, "downs": 0, "origins": Counter()})
+        entry["sessions"] += 1
+        entry["downs"] += len(events)
+        entry["origins"].update(row["origin"] for row in events)
+        (physical if source == "hardware" else synthetic).extend(events)
+        counted["physical_sessions" if source == "hardware" else "synthetic_sessions"] += 1
+    rules = {}
+    for name, rule in RULES.items():
+        rules[name] = {
+            "detected_synthetic": proportion(sum(map(rule, synthetic)), len(synthetic)),
+            "false_alarms_on_touchscreen": proportion(sum(map(rule, physical)), len(physical)),
+        }
+    return {"rules": rules, "by_source": by_source, **counted}
+
+
+def idle_marking(folder):
+    """Whether scripted touchscreen touches carry the accessibility flag while a service is idle."""
+    result = {}
+    for label, rows in sessions(folder, "origin_hardware_idle-"):
+        events = window(rows)
+        marked = sum(1 for row in events if flags(row) & FLAG_ACCESSIBILITY)
+        result[label.split("idle-")[1]] = proportion(marked, len(events))
+    return result
+
+
+def properties(folder):
+    """Which values each source's events actually had."""
+    seen = {}
+    for label, rows in sessions(folder, "origin_"):
+        entry = seen.setdefault(source_of(label), {
+            "events": 0, "toolType": Counter(), "deviceId": Counter(), "pressure": Counter(),
+            "size": Counter(), "downUpFlags": Counter(), "cancelFlags": Counter(), "wholeMillisecond": 0,
+        })
+        for row in window(rows):
+            entry["events"] += 1
+            entry["toolType"][row["toolType"]] += 1
+            entry["deviceId"][row["deviceId"]] += 1
+            entry["pressure"][row["pressure"]] += 1
+            entry["size"][row["size"]] += 1
+            entry["wholeMillisecond"] += int(row["eventNs"]) % 1_000_000 == 0
+            if row["action"] in ("DOWN", "UP"):
+                entry["downUpFlags"][row["flags"]] += 1
+            elif row["action"] == "CANCEL":
+                entry["cancelFlags"][row["flags"]] += 1
+    for entry in seen.values():
+        for name in ("pressure", "size"):
+            if len(entry[name]) > 5:
+                entry[name] = {"distinct": len(entry[name])}
+    return seen
+
+
+def verification(folder):
+    """How InputManager.verifyInputEvent answered, and whether it agreed with the event."""
+    checked = verified = flag_agrees = device_agrees = 0
+    times = []
+    for _, rows in sessions(folder, "origin_"):
+        for row in window(rows):
+            if not row["verified"]:
+                continue
+            checked += 1
+            times.append(int(row["verifyNs"]))
+            if row["verified"] != "true":
+                continue
+            verified += 1
+            flag_agrees += (row["verifiedAccessibility"] == "true") == bool(flags(row) & FLAG_ACCESSIBILITY)
+            device_agrees += row["verifiedDeviceId"] == row["deviceId"]
+    return {
+        "verified": proportion(verified, checked),
+        "flag_agrees": proportion(flag_agrees, verified),
+        "device_agrees": proportion(device_agrees, verified),
+        "microseconds": distribution([value / 1000 for value in times]),
+    }
+
+
+# --- prevention -----------------------------------------------------------------------------
+
+
+def prevention(folder):
+    """Touch downs that reached the window and the protected control, and resulting activations."""
+    matrix = {}
+    for source in SOURCES:
+        for guard in GUARDS:
+            totals = Counter()
+            for _, rows in sessions(folder, f"block_{source}_{guard}_"):
+                totals["sessions"] += 1
+                totals["window_downs"] += len(downs(rows))
+                totals["control_downs"] += len(downs(rows, "control"))
+                totals["activations"] += sum(1 for row in rows if row["kind"] == "click")
+            if totals["sessions"]:
+                matrix[f"{source}/{guard}"] = dict(totals)
+    for label, rows in sessions(folder, "mixed_"):
+        matrix[f"{label.split('_')[1]} with both services/filter"] = {
+            "sessions": 1, "window_downs": len(downs(rows)), "control_downs": len(downs(rows, "control")),
+            "activations": sum(1 for row in rows if row["kind"] == "click"),
+        }
+    return matrix
+
+
+def accessibility_actions(folder, meta):
+    answers = meta.get("notes", {}).get("accessibility_actions", {})
+    result = {}
+    for label, rows in sessions(folder, "action_"):
+        key = label[len("action_"):]
+        clicks = [row for row in rows if row["kind"] == "click"]
+        result[key] = {
+            "answers": dict(Counter(answers.get(key, []))),
+            "activations": len(clicks),
+            "without_touch": sum(1 for row in clicks if row["touchBacked"] == "false"),
+            "touch_events": len(window(rows)),
+        }
+    return result
+
+
+# --- compatibility --------------------------------------------------------------------------
+
+
+def overlay_marking(folder):
+    result = {}
+    for path in sorted(folder.glob("overlay_*.csv")):
+        rows = read_rows(path)
+        result[path.stem.split("_")[1]] = {
+            "events": len(rows),
+            "marked": proportion(sum(1 for row in rows if flags(row) & FLAG_ACCESSIBILITY), len(rows)),
+            "toolType": dict(Counter(row["toolType"] for row in rows)),
+            "deviceId": dict(Counter(row["deviceId"] for row in rows)),
+        }
+    return result
+
+
+def interference(folder):
+    """What happened to the finger's stream and to the injected one when both were active."""
+    result = {}
+    for label, rows in sessions(folder, "interference_"):
+        streams = {"finger": Counter(), "injected": Counter()}
+        for row in window(rows):
+            stream = "injected" if row["toolType"] == "0" else "finger"
+            streams[stream][row["action"]] += 1
+        result[label.split("_")[1]] = streams
+    return result
+
+
+def timing(folder):
+    """The timing verdict of every origin and prevention session that had a verdict to give."""
+    result = {}
+    for path in sorted(folder.glob("*.json")):
+        if not re.match(r"(origin|perf)_", path.stem):
+            continue
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        source = "plain" if path.stem.startswith("perf_") else source_of(path.stem)
+        entry = result.setdefault(source, Counter())
+        entry[summary["timingVerdict"]] += 1
+    return result
+
+
+# --- performance ----------------------------------------------------------------------------
+
+
+def performance(folder):
+    first, later, lag = [], [], []
+    for _, rows in sessions(folder, "perf_burst_"):
+        events = window(rows)
+        if not events:
+            continue
+        first.append(int(events[0]["classifyNs"]) / 1000)
+        later.extend(int(row["classifyNs"]) / 1000 for row in events[1:])
+        lag.extend((int(row["deliveredNs"]) - int(row["eventNs"])) / 1_000_000 for row in events)
+    result = {
+        "first_event_microseconds": distribution(first),
+        "later_events_microseconds": distribution(later),
+        "delivery_lag_milliseconds": distribution(lag),
+    }
+    meminfo = folder / "meminfo.txt"
+    if meminfo.exists():
+        match = re.search(r"TOTAL PSS:\s+(\d+)", meminfo.read_text(encoding="utf-8"))
+        result["total_pss_kb"] = int(match.group(1)) if match else None
+    return result
+
+
+# --- report ---------------------------------------------------------------------------------
+
+
+def analyze_device(folder):
+    meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    return {
+        "meta": {key: meta.get(key) for key in
+                 ("sdk", "release", "fingerprint", "source_commit", "uncommitted_changes", "started",
+                  "talkback_installed", "failures", "touch_input")},
+        "detection": detection(folder),
+        "idle_marking": idle_marking(folder),
+        "properties": properties(folder),
+        "verification": verification(folder),
+        "prevention": prevention(folder),
+        "accessibility_actions": accessibility_actions(folder, meta),
+        "overlay_marking": overlay_marking(folder),
+        "interference": interference(folder),
+        "timing": timing(folder),
+        "performance": performance(folder),
+    }
+
+
+def percent(value):
+    if value["total"] == 0:
+        return "no data"
+    low, high = value["ci95"]
+    return f"{value['count']}/{value['total']} ({value['share']:.1%}; {low:.1%}–{high:.1%})"
+
+
+def table(header, rows):
+    lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+    lines += ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows]
+    return "\n".join(lines) + "\n"
+
+
+def counts(counter):
+    return ", ".join(f"{key} ×{value}" for key, value in sorted(counter.items())) or "–"
+
+
+def number(value, digits=1):
+    return "–" if value is None else f"{value:.{digits}f}"
+
+
+def markdown(results):
+    apis = sorted(results)
+    out = ["# Results", "", "Generated by `research/harness/analyze.py`. Do not edit by hand.", ""]
+    human = {results[api]["meta"].get("touch_input") == "human" for api in apis}
+    if human == {True}:
+        out += ["Touchscreen input here was made by a person on a physical device.", ""]
+    else:
+        out += ["Touchscreen input here is scripted through the emulator's kernel touch device, not human.", ""]
+
+    out += ["## Devices", "", table(
+        ["API", "Android", "Build", "Source commit", "Failed experiments"],
+        [[api, r["meta"]["release"], f"`{r['meta']['fingerprint']}`", f"`{r['meta']['source_commit'][:7]}`",
+          ", ".join(r["meta"]["failures"] or {}) or "none"] for api, r in ((a, results[a]) for a in apis)])]
+
+    out += ["## Detection per rule (touch downs)", "", table(
+        ["API", "Rule", "Synthetic detected", "False alarms on touchscreen touches"],
+        [[api, name, percent(rule["detected_synthetic"]), percent(rule["false_alarms_on_touchscreen"])]
+         for api in apis for name, rule in results[api]["detection"]["rules"].items()])]
+
+    out += ["## Classification by source", "", table(
+        ["API", "Source", "Sessions", "Downs", "Assigned origin"],
+        [[api, source, entry["sessions"], entry["downs"], counts(entry["origins"])]
+         for api in apis for source, entry in sorted(results[api]["detection"]["by_source"].items())])]
+
+    out += ["## Touchscreen events marked 0x800 while a service is idle", "", table(
+        ["API", "Idle service", "Marked events"],
+        [[api, name, percent(value)] for api in apis for name, value in results[api]["idle_marking"].items()])]
+
+    out += ["## Event properties", "", table(
+        ["API", "Source", "Events", "Tool type", "Device ID", "Down/up flags", "Cancel flags", "Whole-ms times"],
+        [[api, source, e["events"], counts(e["toolType"]), counts(e["deviceId"]), counts(e["downUpFlags"]),
+          counts(e["cancelFlags"]), e["wholeMillisecond"]]
+         for api in apis for source, e in sorted(results[api]["properties"].items())])]
+
+    out += ["## verifyInputEvent", "", table(
+        ["API", "Verified", "Flag agrees", "Device agrees", "Median µs", "p99 µs"],
+        [[api, percent(v["verified"]), percent(v["flag_agrees"]), percent(v["device_agrees"]),
+          number(v["microseconds"]["p50"], 0), number(v["microseconds"]["p99"], 0)]
+         for api, v in ((a, results[a]["verification"]) for a in apis)])]
+
+    out += ["## Prevention", "",
+            "`platform` is Android's `setAccessibilityDataSensitive`; `filter` and `strict` are the app's modes.",
+            "", table(
+                ["API", "Source/guard", "Sessions", "Downs at window", "Downs at control", "Activations"],
+                [[api, name, v["sessions"], v["window_downs"], v["control_downs"], v["activations"]]
+                 for api in apis for name, v in results[api]["prevention"].items()])]
+
+    out += ["## Activation by accessibility action (no touch)", "", table(
+        ["API", "Service/guard", "Service was told", "Activations", "Without a touch", "Touch events seen"],
+        [[api, name, counts(v["answers"]), v["activations"], v["without_touch"], v["touch_events"]]
+         for api in apis for name, v in results[api]["accessibility_actions"].items()])]
+
+    out += ["## Touchscreen touches on an accessibility overlay", "", table(
+        ["API", "Overlay owner", "Marked 0x800", "Tool type", "Device ID"],
+        [[api, name, percent(v["marked"]), counts(v["toolType"]), counts(v["deviceId"])]
+         for api in apis for name, v in results[api]["overlay_marking"].items()])]
+
+    out += ["## Finger and injection together (10 trials each)", "", table(
+        ["API", "Order", "Finger stream", "Injected stream"],
+        [[api, order, counts(v["finger"]), counts(v["injected"])]
+         for api in apis for order, v in results[api]["interference"].items()])]
+
+    out += ["## Timing verdicts (sessions)", "", table(
+        ["API", "Source", "Verdicts"],
+        [[api, source, counts(v)] for api in apis for source, v in sorted(results[api]["timing"].items())])]
+
+    out += ["## Performance (emulator, debug build)", "", table(
+        ["API", "Events", "Classify median µs", "p95 µs", "p99 µs", "First event µs (median)",
+         "Delivery lag median ms", "PSS MB"],
+        [[api, p["later_events_microseconds"]["n"], number(p["later_events_microseconds"]["p50"]),
+          number(p["later_events_microseconds"]["p95"]), number(p["later_events_microseconds"]["p99"]),
+          number(p["first_event_microseconds"]["p50"], 0), number(p["delivery_lag_milliseconds"]["p50"]),
+          number(p["total_pss_kb"] / 1024 if p.get("total_pss_kb") else None)]
+         for api, p in ((a, results[a]["performance"]) for a in apis)])]
+    return "\n".join(out)
+
+
+def analyze(data):
+    return {int(folder.name[3:]): analyze_device(folder)
+            for folder in sorted(data.glob("api*")) if (folder / "meta.json").exists()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("data", type=Path)
+    parser.add_argument("results", type=Path)
+    arguments = parser.parse_args()
+    results = analyze(arguments.data)
+    if not results:
+        raise SystemExit(f"no device folders with meta.json under {arguments.data}")
+    arguments.results.mkdir(parents=True, exist_ok=True)
+    (arguments.results / "summary.json").write_text(
+        json.dumps(results, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    (arguments.results / "summary.md").write_text(markdown(results), encoding="utf-8", newline="\n")
+    print(f"wrote {arguments.results} for API {', '.join(map(str, sorted(results)))}")
+
+
+if __name__ == "__main__":
+    main()

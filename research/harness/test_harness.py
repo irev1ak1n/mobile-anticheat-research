@@ -1,0 +1,154 @@
+"""Tests of the analysis and the touch scripting with made-up inputs.
+
+    python -m unittest discover research/harness
+"""
+
+import csv
+import json
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+import analyze
+import stats
+from touchscreen import EVENT, Touchscreen
+
+COLUMNS = ["kind", "origin", "blocked", "deliveredNs", "eventNs", "action", "pointerCount", "pointerId",
+           "toolType", "deviceId", "source", "flags", "x", "y", "pressure", "size", "touchMajor", "xPrecision",
+           "yPrecision", "classifyNs", "verifyNs", "verified", "verifiedDeviceId", "verifiedAccessibility",
+           "touchBacked"]
+
+
+def event(origin, action="DOWN", tool="0", device="-1", flag="0x800", kind="window", **extra):
+    row = dict.fromkeys(COLUMNS, "")
+    row.update(kind=kind, origin=origin, action=action, toolType=tool, deviceId=device, flags=flag,
+               eventNs="5000000", deliveredNs="8000000", classifyNs="2000", pressure="1.0", size="1.0")
+    row.update(extra)
+    return row
+
+
+def write(folder, name, rows):
+    with open(folder / f"{name}.csv", "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, COLUMNS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+class StatisticsTest(unittest.TestCase):
+    def test_wilson_matches_published_value(self):
+        # 8 of 10 successes has the textbook 95% score interval 0.490 to 0.943.
+        low, high = stats.wilson(8, 10)
+        self.assertAlmostEqual(low, 0.4902, places=3)
+        self.assertAlmostEqual(high, 0.9433, places=3)
+
+    def test_wilson_is_not_empty_at_the_edges(self):
+        self.assertEqual(stats.wilson(0, 100)[0], 0.0)
+        self.assertGreater(stats.wilson(0, 100)[1], 0.0)
+        self.assertEqual(stats.wilson(100, 100)[1], 1.0)
+        self.assertLess(stats.wilson(100, 100)[0], 1.0)
+        self.assertIsNone(stats.wilson(0, 0))
+
+    def test_percentile_interpolates(self):
+        self.assertEqual(stats.percentile([1, 2, 3, 4], 0.5), 2.5)
+        self.assertEqual(stats.percentile([7], 0.99), 7)
+        self.assertIsNone(stats.percentile([], 0.5))
+
+
+class AnalysisTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = Path(directory.name)
+
+    def test_flag_alone_raises_false_alarms_where_real_touches_are_marked(self):
+        write(self.folder, "origin_hardware_idle-plain",
+              [event("FLAGGED_HARDWARE", tool="1", device="4") for _ in range(3)])
+        write(self.folder, "origin_plain", [event("ACCESSIBILITY_SERVICE") for _ in range(2)])
+        rules = analyze.detection(self.folder)["rules"]
+        flag = rules["flag 0x800 alone"]
+        full = rules["detector (flag, tool type, device)"]
+        self.assertEqual(flag["false_alarms_on_touchscreen"]["count"], 3)
+        self.assertEqual(full["false_alarms_on_touchscreen"]["count"], 0)
+        self.assertEqual(full["detected_synthetic"]["count"], 2)
+        self.assertEqual(analyze.idle_marking(self.folder)["plain"]["share"], 1.0)
+
+    def test_prevention_separates_window_control_and_activation(self):
+        write(self.folder, "block_plain_filter_1", [event("ACCESSIBILITY_SERVICE", blocked="true")])
+        write(self.folder, "block_plain_observe_1", [
+            event("ACCESSIBILITY_SERVICE"),
+            event("", action="ACTION_DOWN", kind="control"),
+            event("", action="", kind="click", touchBacked="true"),
+        ])
+        matrix = analyze.prevention(self.folder)
+        self.assertEqual((matrix["plain/filter"]["window_downs"], matrix["plain/filter"]["control_downs"]), (1, 0))
+        self.assertEqual((matrix["plain/observe"]["control_downs"], matrix["plain/observe"]["activations"]), (1, 1))
+
+    def test_activation_without_touch_is_counted(self):
+        write(self.folder, "action_plain_observe", [event("", action="", kind="click", touchBacked="false")])
+        meta = {"notes": {"accessibility_actions": {"plain_observe": ["clicked"]}}}
+        result = analyze.accessibility_actions(self.folder, meta)["plain_observe"]
+        self.assertEqual((result["activations"], result["without_touch"], result["touch_events"]), (1, 1, 0))
+
+    def test_interference_splits_the_two_streams(self):
+        write(self.folder, "interference_finger-first",
+              [event("HARDWARE", tool="1", device="4"), event("HARDWARE", "CANCEL", tool="1", device="4"),
+               event("ACCESSIBILITY_SERVICE")])
+        streams = analyze.interference(self.folder)["finger-first"]
+        self.assertEqual(dict(streams["finger"]), {"DOWN": 1, "CANCEL": 1})
+        self.assertEqual(dict(streams["injected"]), {"DOWN": 1})
+
+    def test_report_is_written_for_a_device_folder(self):
+        device = self.folder / "api34"
+        device.mkdir()
+        write(device, "origin_plain", [event("ACCESSIBILITY_SERVICE", verified="true", verifyNs="9000",
+                                             verifiedDeviceId="-1", verifiedAccessibility="true")])
+        meta = {"sdk": 34, "release": "14", "fingerprint": "made/up", "source_commit": "0" * 40, "failures": {}}
+        (device / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        results = analyze.analyze(self.folder)
+        self.assertEqual(results[34]["verification"]["flag_agrees"]["count"], 1)
+        self.assertIn("## Prevention", analyze.markdown(results))
+
+
+class FakeDevice:
+    def __init__(self):
+        self.scripts = []
+
+    def screen_size(self):
+        return 1000, 2000
+
+    def shell(self, command, timeout=0):
+        if command.startswith("getevent"):
+            return ('add device 1: /dev/input/event5\n  name: "panel_1"\n'
+                    "    ABS_MT_POSITION_X : value 0, min 0, max 999, fuzz 0\n"
+                    "    ABS_MT_POSITION_Y : value 0, min 0, max 3999, fuzz 0\n")
+        return ""
+
+    def call(self, *args):
+        self.scripts.append(Path(args[1]).read_bytes())
+
+
+class TouchscreenTest(unittest.TestCase):
+    def test_pixels_are_scaled_to_the_panel_axes(self):
+        screen = Touchscreen(FakeDevice())
+        self.assertEqual(screen.path, "/dev/input/event5")
+        self.assertEqual(screen._raw(500, 500), (500, 1000))
+
+    def test_taps_are_reproducible_and_stop_on_the_first_error(self):
+        first, second = FakeDevice(), FakeDevice()
+        for device in (first, second):
+            Touchscreen(device).taps(5, (0, 0, 100, 100), seed=3)
+        self.assertEqual(first.scripts, second.scripts)
+        frames, script = first.scripts
+        self.assertTrue(script.startswith(b"set -e\n"))
+        events = [fields[2:] for fields in EVENT.iter_unpack(frames)]
+        self.assertEqual(events.count((3, 57, -1)), 5)
+        # The script's reads cover the blob exactly, frame after frame.
+        reads = [(int(skip), int(count)) for skip, count in re.findall(rb"skip=(\d+) count=(\d+)", script)]
+        self.assertEqual(reads[0][0], 0)
+        self.assertTrue(all(a + n == b for (a, n), (b, _) in zip(reads, reads[1:])))
+        self.assertEqual(sum(count for _, count in reads), len(events))
+
+
+if __name__ == "__main__":
+    unittest.main()

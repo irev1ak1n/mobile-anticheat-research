@@ -1,0 +1,84 @@
+# Experiments
+
+Everything here runs offline against this repository's own apps. Nothing is tested against a game or any
+other third-party service.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `harness/` | Scripts that create emulators, run the experiments, analyse the logs, and guide a phone test |
+| `data/<run>/api<level>/` | Raw logs, one CSV and one JSON per session, and `meta.json` |
+| `data/baseline-api37/` | The earlier Android 17 measurements, with the probe app and scripts that made them |
+| `results/<run>/` | `summary.md` and `summary.json`, generated from `data/<run>/` |
+
+The apps under test are the modules `detector` (InputGuard), `injector` (test fixture) and `app` (RapidFire).
+
+## Reproduce
+
+Needs Windows, the Android SDK with the emulator and hardware virtualisation, JDK 17 or later, and Python 3.10
+or later. No Python packages.
+
+1. Build and test:
+
+   ```
+   gradlew test assembleDebug
+   python -m unittest discover research/harness
+   ```
+
+2. Install the system images `google_apis;x86_64` for API 34, 35, 36 and 37. Images may live in the main SDK or
+   under `<lab>/sdk/system-images/`, where `<lab>` is `D:/android-lab` or the `ANDROID_LAB` variable. Allow
+   about 10 GB per emulator.
+
+3. Run and analyse. One emulator boots at a time.
+
+   ```
+   python research/harness/run_experiments.py --run <name> --api 34 35 36 37
+   python research/harness/analyze.py research/data/<name> research/results/<name>
+   ```
+
+## What the experiments do
+
+| Name | Question |
+|---|---|
+| `origins` | How is each input source classified? Are touchscreen touches marked while a service is idle? |
+| `prevention` | What reaches a protected control under no guard, Android's own protection, and the app's two modes? |
+| `tool_and_plain_together` | Does the app's fallback still block when a tool and a non-tool service are both enabled? |
+| `accessibility_actions` | Can the control be activated with no touch event at all? |
+| `overlay_marking` | How are touchscreen touches marked on an accessibility overlay? |
+| `interference` | What happens to a finger and an injected tap that overlap? |
+| `performance` | How long does classification take, and how much memory does the app use? |
+
+## Reading the data
+
+- **Touchscreen input on emulators is scripted.** It is written to the kernel touch device, so Android treats it
+  as a panel, but its timing and placement say nothing about people. False-alarm figures from emulators therefore
+  cover event metadata only, not the timing analyser.
+- **Events are not independent.** Intervals are computed over events; the number of sessions is shown beside them.
+- Log columns are defined in `detector/src/main/java/dev/inputguard/EventLog.kt`.
+- `meta.json` records the system build and the source commit of the apps. It holds no device serial number.
+
+## Galaxy S24 Ultra (SM-S928U1)
+
+This is the one part that needs a person, about 15 minutes.
+
+Before you start:
+
+1. Turn on Developer options (tap Build number seven times) and USB debugging.
+2. If Samsung **Auto Blocker** is on, it can block USB commands and installs. Turn it off for the test and back
+   on afterwards.
+3. Connect the phone, accept the debugging prompt, and check that `adb devices` shows one device.
+4. Close games and banking apps. Some of them react to enabled accessibility services.
+5. Build the apps with `gradlew assembleDebug`.
+
+Then:
+
+```
+python research/harness/run_device.py --run s24u-1
+python research/harness/analyze.py research/data/s24u-1 research/results/s24u-1
+```
+
+The script checks the model number and asks before changing anything. It keeps your own accessibility services
+enabled, adds the test services only while a step needs them, and restores the original list at the end. If the
+script is interrupted, run `python research/harness/run_device.py --restore`. An installed RapidFire is used as it
+is. Turn USB debugging off, and Auto Blocker on, when you are done.
