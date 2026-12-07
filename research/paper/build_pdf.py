@@ -37,7 +37,10 @@ def pages(pdf):
 def build(source, target):
     # The browser may hand work to a background process and return early, and it cannot write past Windows'
     # 260 character path limit, so print into a short temporary folder and wait for the file to settle.
-    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as work:
+    # The same background process can still hold its profile when we finish, so cleaning up is best effort.
+    # (TemporaryDirectory raises on such a locked file in Python 3.13 even when told to ignore errors.)
+    work = tempfile.mkdtemp()
+    try:
         output = Path(work) / "out.pdf"
         subprocess.run([browser(), "--headless=new", "--disable-gpu", f"--user-data-dir={Path(work) / 'profile'}",
                         "--no-pdf-header-footer", f"--print-to-pdf={output}", source.as_uri()],
@@ -51,6 +54,8 @@ def build(source, target):
         else:
             raise SystemExit(f"{source.name}: no PDF was written")
         shutil.copyfile(output, target)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
 
 
 def main():
