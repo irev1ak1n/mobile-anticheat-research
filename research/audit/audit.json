@@ -1,0 +1,3767 @@
+{
+ "e1/api34": {
+  "actions": {
+   "plain_filter": 5,
+   "plain_observe": 5,
+   "plain_platform": 0,
+   "plain_strict": 5,
+   "tool_filter": 5,
+   "tool_observe": 5,
+   "tool_platform": 5,
+   "tool_strict": 5
+  },
+  "blocking": {
+   "adb/filter": {
+    "clicks": 78,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/observe": {
+    "clicks": 73,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/platform": {
+    "clicks": 72,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/filter": {
+    "clicks": 80,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/observe": {
+    "clicks": 80,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/platform": {
+    "clicks": 83,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/strict": {
+    "clicks": 77,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "mixed-plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "mixed-tool/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/observe": {
+    "clicks": 75,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/platform": {
+    "clicks": 79,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "rapidfire/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 196
+   },
+   "rapidfire/observe": {
+    "clicks": 151,
+    "control": 166,
+    "sessions": 3,
+    "window": 166
+   },
+   "rapidfire/platform": {
+    "clicks": 177,
+    "control": 200,
+    "sessions": 3,
+    "window": 200
+   },
+   "rapidfire/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 183
+   },
+   "tool/filter": {
+    "clicks": 80,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/observe": {
+    "clicks": 77,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/platform": {
+    "clicks": 72,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   }
+  },
+  "cancel_flags": {
+   "block/rapidfire/0x820": 12,
+   "interference/plain/0x820": 4,
+   "origin/rapidfire/0x820": 13,
+   "residual/plain/0x820": 7,
+   "win/plain/0x820": 1
+  },
+  "coverage": {
+   "P1/hardware": [
+    {
+     "view": 29,
+     "window": 29
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/plain": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware": [
+    {
+     "listener": 29,
+     "window": 29
+    },
+    {
+     "listener": 29,
+     "window": 29
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware-idle": [
+    {
+     "listener": 29,
+     "window": 29
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware": [
+    {
+     "listener": 29,
+     "window": 29
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware-idle": [
+    {
+     "listener": 29,
+     "window": 29
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware-idle": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware-idle": [
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/plain": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/tool": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware": [
+    {
+     "view": 29,
+     "window": 29
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware-idle": [
+    {
+     "view": 29,
+     "window": 29
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/plain": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P8/hardware": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/hardware-idle": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/plain": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/tool": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P9/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 29,
+     "window": 29
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/plain": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ]
+  },
+  "drags_without_injection": [
+   0,
+   76
+  ],
+  "finger_cancels_without_injection": [
+   0,
+   760
+  ],
+  "idle_marking": {
+   "none": [
+    0,
+    210
+   ],
+   "plain": [
+    210,
+    210
+   ],
+   "rapidfire": [
+    210,
+    210
+   ],
+   "tool": [
+    210,
+    210
+   ]
+  },
+  "origins": {
+   "adb": {
+    "downs": 50,
+    "hits": {
+     "all_three": 0,
+     "classifier": 50,
+     "device_alone": 50,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     50
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 1,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    }
+   },
+   "hardware": {
+    "downs": 400,
+    "hits": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 300,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "sessions": 4,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 3,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 4,
+     "classifier": 4,
+     "device_alone": 4,
+     "flag_alone": 1,
+     "flag_and_tool": 4
+    }
+   },
+   "plain": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "rapidfire": {
+    "downs": 1276,
+    "hits": {
+     "all_three": 1276,
+     "classifier": 1276,
+     "device_alone": 1276,
+     "flag_alone": 1276,
+     "flag_and_tool": 1276
+    },
+    "per_session": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     212,
+     213,
+     220,
+     207,
+     211,
+     207
+    ],
+    "sessions": 12,
+    "sessions_all": {
+     "all_three": 12,
+     "classifier": 12,
+     "device_alone": 12,
+     "flag_alone": 12,
+     "flag_and_tool": 12
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "tool": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   }
+  },
+  "residual": {
+   "finger-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.4,
+     8.4
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 30,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "finger-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.4,
+     18.1
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_control": {
+    "cancel_to_injected_down_ms": null,
+    "cancelled": 0,
+    "completed": 30,
+    "during": 30,
+    "injected_at_control": 125,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_elsewhere": {
+    "cancel_to_injected_down_ms": null,
+    "cancelled": 0,
+    "completed": 30,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   }
+  },
+  "timing": {
+   "adb": {
+    "NOT_REGULAR": 1
+   },
+   "hardware": {
+    "NOT_REGULAR": 4
+   },
+   "plain": {
+    "MACHINE_REGULAR": 1
+   },
+   "rapidfire": {
+    "MACHINE_REGULAR": 6,
+    "NOT_ENOUGH_TAPS (<20 taps)": 6
+   },
+   "tool": {
+    "MACHINE_REGULAR": 1
+   }
+  },
+  "verification": [
+   3839,
+   3839
+  ]
+ },
+ "e1/api35": {
+  "actions": {
+   "plain_filter": 5,
+   "plain_observe": 5,
+   "plain_platform": 0,
+   "plain_strict": 5,
+   "tool_filter": 5,
+   "tool_observe": 5,
+   "tool_platform": 5,
+   "tool_strict": 5
+  },
+  "blocking": {
+   "adb/filter": {
+    "clicks": 82,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/observe": {
+    "clicks": 79,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/platform": {
+    "clicks": 80,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/filter": {
+    "clicks": 88,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/observe": {
+    "clicks": 86,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/platform": {
+    "clicks": 87,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/strict": {
+    "clicks": 87,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "mixed-plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "mixed-tool/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/observe": {
+    "clicks": 82,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/platform": {
+    "clicks": 77,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "rapidfire/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 220
+   },
+   "rapidfire/observe": {
+    "clicks": 222,
+    "control": 226,
+    "sessions": 3,
+    "window": 226
+   },
+   "rapidfire/platform": {
+    "clicks": 251,
+    "control": 267,
+    "sessions": 3,
+    "window": 267
+   },
+   "rapidfire/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 225
+   },
+   "tool/filter": {
+    "clicks": 83,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/observe": {
+    "clicks": 76,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/platform": {
+    "clicks": 83,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   }
+  },
+  "cancel_flags": {
+   "block/rapidfire/0x820": 11,
+   "interference/plain/0x820": 1,
+   "origin/rapidfire/0x820": 8,
+   "residual/plain/0x820": 43
+  },
+  "coverage": {
+   "P1/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/plain": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware-idle": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/plain": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/tool": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/plain": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P8/hardware": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/hardware-idle": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/plain": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/tool": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P9/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/plain": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ]
+  },
+  "drags_without_injection": [
+   0,
+   76
+  ],
+  "finger_cancels_without_injection": [
+   0,
+   760
+  ],
+  "idle_marking": {
+   "none": [
+    0,
+    210
+   ],
+   "plain": [
+    210,
+    210
+   ],
+   "rapidfire": [
+    210,
+    210
+   ],
+   "tool": [
+    210,
+    210
+   ]
+  },
+  "origins": {
+   "adb": {
+    "downs": 50,
+    "hits": {
+     "all_three": 0,
+     "classifier": 50,
+     "device_alone": 50,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     50
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 1,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    }
+   },
+   "hardware": {
+    "downs": 400,
+    "hits": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 300,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "sessions": 4,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 3,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 4,
+     "classifier": 4,
+     "device_alone": 4,
+     "flag_alone": 1,
+     "flag_and_tool": 4
+    }
+   },
+   "plain": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "rapidfire": {
+    "downs": 2621,
+    "hits": {
+     "all_three": 2621,
+     "classifier": 2621,
+     "device_alone": 2621,
+     "flag_alone": 2621,
+     "flag_and_tool": 2621
+    },
+    "per_session": [
+     196,
+     203,
+     195,
+     199,
+     197,
+     198,
+     262,
+     234,
+     240,
+     234,
+     232,
+     231
+    ],
+    "sessions": 12,
+    "sessions_all": {
+     "all_three": 12,
+     "classifier": 12,
+     "device_alone": 12,
+     "flag_alone": 12,
+     "flag_and_tool": 12
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "tool": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   }
+  },
+  "residual": {
+   "finger-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 30,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "finger-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_control": {
+    "cancel_to_injected_down_ms": null,
+    "cancelled": 0,
+    "completed": 30,
+    "during": 30,
+    "injected_at_control": 212,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_elsewhere": {
+    "cancel_to_injected_down_ms": null,
+    "cancelled": 0,
+    "completed": 30,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   }
+  },
+  "timing": {
+   "adb": {
+    "NOT_REGULAR": 1
+   },
+   "hardware": {
+    "NOT_REGULAR": 4
+   },
+   "plain": {
+    "MACHINE_REGULAR": 1
+   },
+   "rapidfire": {
+    "MACHINE_REGULAR": 12
+   },
+   "tool": {
+    "MACHINE_REGULAR": 1
+   }
+  },
+  "verification": [
+   6534,
+   6534
+  ]
+ },
+ "e1/api36": {
+  "actions": {
+   "plain_filter": 5,
+   "plain_observe": 5,
+   "plain_platform": 0,
+   "plain_strict": 5,
+   "tool_filter": 5,
+   "tool_observe": 5,
+   "tool_platform": 5,
+   "tool_strict": 5
+  },
+  "blocking": {
+   "adb/filter": {
+    "clicks": 87,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/observe": {
+    "clicks": 84,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/platform": {
+    "clicks": 83,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/filter": {
+    "clicks": 84,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/observe": {
+    "clicks": 87,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/platform": {
+    "clicks": 85,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/strict": {
+    "clicks": 83,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "mixed-plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "mixed-tool/filter": {
+    "clicks": 29,
+    "control": 30,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/observe": {
+    "clicks": 73,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/platform": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "rapidfire/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 171
+   },
+   "rapidfire/observe": {
+    "clicks": 154,
+    "control": 181,
+    "sessions": 3,
+    "window": 181
+   },
+   "rapidfire/platform": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 160
+   },
+   "rapidfire/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 171
+   },
+   "tool/filter": {
+    "clicks": 79,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/observe": {
+    "clicks": 81,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/platform": {
+    "clicks": 84,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   }
+  },
+  "cancel_flags": {
+   "block/rapidfire/0x1820": 2,
+   "interference/plain/0x820": 3,
+   "origin/rapidfire/0x1820": 6,
+   "residual/plain/0x820": 41,
+   "win/plain/0x820": 4,
+   "win/tool/0x1820": 6
+  },
+  "coverage": {
+   "P1/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P1/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P2/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P3/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware-idle": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/plain": [
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    }
+   ],
+   "P5/tool": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P6/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P8/hardware": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/hardware-idle": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/plain": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/tool": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P9/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P9/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ]
+  },
+  "drags_without_injection": [
+   0,
+   76
+  ],
+  "finger_cancels_without_injection": [
+   0,
+   760
+  ],
+  "idle_marking": {
+   "none": [
+    0,
+    210
+   ],
+   "plain": [
+    0,
+    210
+   ],
+   "rapidfire": [
+    0,
+    210
+   ],
+   "tool": [
+    0,
+    210
+   ]
+  },
+  "origins": {
+   "adb": {
+    "downs": 50,
+    "hits": {
+     "all_three": 0,
+     "classifier": 50,
+     "device_alone": 50,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     50
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 1,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    }
+   },
+   "hardware": {
+    "downs": 400,
+    "hits": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "sessions": 4,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 4,
+     "classifier": 4,
+     "device_alone": 4,
+     "flag_alone": 4,
+     "flag_and_tool": 4
+    }
+   },
+   "plain": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "rapidfire": {
+    "downs": 2563,
+    "hits": {
+     "all_three": 2563,
+     "classifier": 2563,
+     "device_alone": 2563,
+     "flag_alone": 2563,
+     "flag_and_tool": 2563
+    },
+    "per_session": [
+     180,
+     183,
+     184,
+     198,
+     194,
+     197,
+     249,
+     249,
+     260,
+     220,
+     222,
+     227
+    ],
+    "sessions": 12,
+    "sessions_all": {
+     "all_three": 12,
+     "classifier": 12,
+     "device_alone": 12,
+     "flag_alone": 12,
+     "flag_and_tool": 12
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "tool": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   }
+  },
+  "residual": {
+   "finger-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "finger-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   }
+  },
+  "timing": {
+   "adb": {
+    "NOT_REGULAR": 1
+   },
+   "hardware": {
+    "NOT_REGULAR": 4
+   },
+   "plain": {
+    "MACHINE_REGULAR": 1
+   },
+   "rapidfire": {
+    "MACHINE_REGULAR": 12
+   },
+   "tool": {
+    "MACHINE_REGULAR": 1
+   }
+  },
+  "verification": [
+   6420,
+   6420
+  ]
+ },
+ "e1/api37": {
+  "actions": {
+   "plain_filter": 5,
+   "plain_observe": 5,
+   "plain_platform": 0,
+   "plain_strict": 5,
+   "tool_filter": 5,
+   "tool_observe": 5,
+   "tool_platform": 5,
+   "tool_strict": 5
+  },
+  "blocking": {
+   "adb/filter": {
+    "clicks": 83,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/observe": {
+    "clicks": 85,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/platform": {
+    "clicks": 83,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "adb/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/filter": {
+    "clicks": 71,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/observe": {
+    "clicks": 73,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/platform": {
+    "clicks": 66,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "hardware/strict": {
+    "clicks": 71,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "mixed-plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "mixed-tool/filter": {
+    "clicks": 29,
+    "control": 30,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/observe": {
+    "clicks": 85,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/platform": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "plain/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   },
+   "rapidfire/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 275
+   },
+   "rapidfire/observe": {
+    "clicks": 210,
+    "control": 251,
+    "sessions": 3,
+    "window": 251
+   },
+   "rapidfire/platform": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 197
+   },
+   "rapidfire/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 263
+   },
+   "tool/filter": {
+    "clicks": 80,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/observe": {
+    "clicks": 84,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/platform": {
+    "clicks": 85,
+    "control": 90,
+    "sessions": 3,
+    "window": 90
+   },
+   "tool/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 3,
+    "window": 90
+   }
+  },
+  "cancel_flags": {
+   "block/rapidfire/0x1820": 2,
+   "interference/plain/0x820": 3,
+   "origin/rapidfire/0x1820": 3,
+   "residual/plain/0x820": 9,
+   "win/plain/0x820": 11,
+   "win/tool/0x1820": 1
+  },
+  "coverage": {
+   "P1/hardware": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/hardware-idle": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P1/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware-idle": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P2/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware-idle": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P3/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware-idle": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware": [
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware-idle": [
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/plain": [
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    }
+   ],
+   "P5/tool": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware-idle": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P6/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P8/hardware": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/hardware-idle": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/plain": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/tool": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P9/hardware": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/hardware-idle": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P9/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ]
+  },
+  "drags_without_injection": [
+   0,
+   76
+  ],
+  "finger_cancels_without_injection": [
+   0,
+   760
+  ],
+  "idle_marking": {
+   "none": [
+    0,
+    210
+   ],
+   "plain": [
+    0,
+    210
+   ],
+   "rapidfire": [
+    0,
+    210
+   ],
+   "tool": [
+    0,
+    210
+   ]
+  },
+  "origins": {
+   "adb": {
+    "downs": 50,
+    "hits": {
+     "all_three": 0,
+     "classifier": 50,
+     "device_alone": 50,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     50
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 1,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    }
+   },
+   "hardware": {
+    "downs": 400,
+    "hits": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "sessions": 4,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 4,
+     "classifier": 4,
+     "device_alone": 4,
+     "flag_alone": 4,
+     "flag_and_tool": 4
+    }
+   },
+   "plain": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "rapidfire": {
+    "downs": 2543,
+    "hits": {
+     "all_three": 2543,
+     "classifier": 2543,
+     "device_alone": 2543,
+     "flag_alone": 2543,
+     "flag_and_tool": 2543
+    },
+    "per_session": [
+     188,
+     198,
+     196,
+     188,
+     188,
+     196,
+     246,
+     239,
+     236,
+     232,
+     219,
+     217
+    ],
+    "sessions": 12,
+    "sessions_all": {
+     "all_three": 12,
+     "classifier": 12,
+     "device_alone": 12,
+     "flag_alone": 12,
+     "flag_and_tool": 12
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "tool": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   }
+  },
+  "residual": {
+   "finger-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "finger-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 25,
+    "completed": 5,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 26,
+    "completed": 4,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   }
+  },
+  "timing": {
+   "adb": {
+    "NOT_REGULAR": 1
+   },
+   "hardware": {
+    "NOT_REGULAR": 4
+   },
+   "plain": {
+    "MACHINE_REGULAR": 1
+   },
+   "rapidfire": {
+    "MACHINE_REGULAR": 12
+   },
+   "tool": {
+    "MACHINE_REGULAR": 1
+   }
+  },
+  "verification": [
+   6383,
+   6383
+  ]
+ },
+ "s24u-1/api36": {
+  "actions": {},
+  "blocking": {
+   "hardware/strict": {
+    "clicks": 30,
+    "control": 30,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/filter": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/observe": {
+    "clicks": 30,
+    "control": 30,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/platform": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "plain/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   },
+   "tool/filter": {
+    "clicks": 30,
+    "control": 30,
+    "sessions": 1,
+    "window": 30
+   },
+   "tool/observe": {
+    "clicks": 30,
+    "control": 30,
+    "sessions": 1,
+    "window": 30
+   },
+   "tool/platform": {
+    "clicks": 30,
+    "control": 30,
+    "sessions": 1,
+    "window": 30
+   },
+   "tool/strict": {
+    "clicks": 0,
+    "control": 0,
+    "sessions": 1,
+    "window": 30
+   }
+  },
+  "cancel_flags": {
+   "origin/rapidfire/0x1820": 1,
+   "residual/plain/0x820": 2,
+   "win/tool/0x1820": 1
+  },
+  "coverage": {
+   "P1/hardware-idle": [
+    {
+     "view": 10,
+     "window": 10
+    }
+   ],
+   "P1/plain": [
+    {
+     "window": 30
+    }
+   ],
+   "P1/tool": [
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware-idle": [
+    {
+     "listener": 10,
+     "window": 10
+    }
+   ],
+   "P2/plain": [
+    {
+     "window": 30
+    }
+   ],
+   "P2/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware-idle": [
+    {
+     "listener": 12,
+     "window": 12
+    }
+   ],
+   "P3/plain": [
+    {
+     "window": 30
+    }
+   ],
+   "P3/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware-idle": [
+    {
+     "listener": 10,
+     "window": 10
+    }
+   ],
+   "P4/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware-idle": [
+    {
+     "child": 10,
+     "window": 10
+    }
+   ],
+   "P5/plain": [
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    }
+   ],
+   "P5/tool": [
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware-idle": [
+    {
+     "view": 10,
+     "window": 10
+    }
+   ],
+   "P6/plain": [
+    {
+     "window": 30
+    }
+   ],
+   "P6/tool": [
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P8/hardware-idle": [
+    {
+     "native": 10
+    }
+   ],
+   "P8/plain": [
+    {
+     "native": 30
+    }
+   ],
+   "P8/tool": [
+    {
+     "native": 30
+    }
+   ],
+   "P9/hardware-idle": [
+    {
+     "view": 11,
+     "window": 11
+    }
+   ],
+   "P9/plain": [
+    {
+     "window": 30
+    }
+   ],
+   "P9/tool": [
+    {
+     "view": 30,
+     "window": 30
+    }
+   ]
+  },
+  "drags_without_injection": [
+   0,
+   286
+  ],
+  "finger_cancels_without_injection": [
+   0,
+   286
+  ],
+  "idle_marking": {
+   "none": [
+    0,
+    416
+   ],
+   "none-fast": [
+    0,
+    868
+   ],
+   "plain": [
+    0,
+    587
+   ],
+   "rapidfire": [
+    0,
+    554
+   ]
+  },
+  "origins": {
+   "adb": {
+    "downs": 30,
+    "hits": {
+     "all_three": 0,
+     "classifier": 30,
+     "device_alone": 30,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     30
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 1,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    }
+   },
+   "hardware": {
+    "downs": 256,
+    "hits": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "per_session": [
+     106,
+     50,
+     50,
+     50
+    ],
+    "sessions": 4,
+    "sessions_all": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    },
+    "sessions_none": {
+     "all_three": 4,
+     "classifier": 4,
+     "device_alone": 4,
+     "flag_alone": 4,
+     "flag_and_tool": 4
+    }
+   },
+   "plain": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "rapidfire": {
+    "downs": 4512,
+    "hits": {
+     "all_three": 4512,
+     "classifier": 4512,
+     "device_alone": 4512,
+     "flag_alone": 4512,
+     "flag_and_tool": 4512
+    },
+    "per_session": [
+     1019,
+     1938,
+     1555
+    ],
+    "sessions": 3,
+    "sessions_all": {
+     "all_three": 3,
+     "classifier": 3,
+     "device_alone": 3,
+     "flag_alone": 3,
+     "flag_and_tool": 3
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   },
+   "tool": {
+    "downs": 100,
+    "hits": {
+     "all_three": 100,
+     "classifier": 100,
+     "device_alone": 100,
+     "flag_alone": 100,
+     "flag_and_tool": 100
+    },
+    "per_session": [
+     100
+    ],
+    "sessions": 1,
+    "sessions_all": {
+     "all_three": 1,
+     "classifier": 1,
+     "device_alone": 1,
+     "flag_alone": 1,
+     "flag_and_tool": 1
+    },
+    "sessions_none": {
+     "all_three": 0,
+     "classifier": 0,
+     "device_alone": 0,
+     "flag_alone": 0,
+     "flag_and_tool": 0
+    }
+   }
+  },
+  "residual": {
+   "mixed_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 9,
+    "completed": 0,
+    "during": 9,
+    "injected_at_control": 0,
+    "outside": 1,
+    "outside_cancelled": 0
+   },
+   "mixed_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 8,
+    "completed": 0,
+    "during": 8,
+    "injected_at_control": 0,
+    "outside": 2,
+    "outside_cancelled": 0
+   }
+  },
+  "timing": {
+   "adb": {
+    "NOT_REGULAR": 1
+   },
+   "hardware": {
+    "NOT_REGULAR": 4
+   },
+   "plain": {
+    "MACHINE_REGULAR": 1
+   },
+   "rapidfire": {
+    "MACHINE_REGULAR": 3
+   },
+   "tool": {
+    "MACHINE_REGULAR": 1
+   }
+  },
+  "verification": [
+   9995,
+   9995
+  ]
+ }
+}
