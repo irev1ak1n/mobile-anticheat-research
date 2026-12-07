@@ -17,7 +17,7 @@ Touchscreen input here was made by a person on a physical device.
 | Tool downs reaching a control with Android's protection | 30/30 |
 | Activations without touch, non-tool, Android's protection (of 5) | – |
 | Held finger cancelled when injection starts | 1/1 |
-| Injected cancels carrying the tool flag | 2/2 |
+| Injected cancels carrying the tool flag | 2/4 |
 
 ### Coverage verdicts: Non-tool injected taps
 
@@ -62,7 +62,7 @@ Touchscreen input here was made by a person on a physical device.
 
 | API | Android | Build | Source commits | Failed experiments |
 |---|---|---|---|---|
-| 36 | 16 | `samsung/e3quew/e3q:16/BP4A.251205.006/S928U1UES6DZI2:user/release-keys` | `aafb9f7`, `7e8052f` | none |
+| 36 | 16 | `samsung/e3quew/e3q:16/BP4A.251205.006/S928U1UES6DZI2:user/release-keys` | `aafb9f7`, `7e8052f`, `30d302b` | none |
 
 ## Detection per rule (touch downs)
 
@@ -208,8 +208,8 @@ Downs at the window and at the final consumer, one number per session. Receivers
 
 | API | Order/injection at | Finger downs | Ended UP | Ended CANCEL | No end | Move arrived | Injected downs at window | Injected downs at control | Fingers outside the injection (not counted) |
 |---|---|---|---|---|---|---|---|---|---|
-| 36 | mixed/control | 1 | 0 | 1 | 0 | 1 | 60 | 0 | 10 |
-| 36 | mixed/elsewhere | 1 | 0 | 1 | 0 | 1 | 60 | 0 | 10 |
+| 36 | mixed/control | 9 | 0 | 9 | 0 | 9 | 60 | 0 | 1 |
+| 36 | mixed/elsewhere | 8 | 0 | 8 | 0 | 8 | 60 | 0 | 2 |
 
 ## Assistive tools (compatibility observations, not rates)
 
@@ -220,4 +220,5 @@ No data in this run.
 | API | Experiment | Flags | Carries tool flag | Events |
 |---|---|---|---|---|
 | 36 | origin | 0x1820 | yes | 1 |
+| 36 | residual | 0x820 | no | 2 |
 | 36 | win | 0x1820 | yes | 1 |

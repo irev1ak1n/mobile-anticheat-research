@@ -517,6 +517,12 @@
         "tool_flag": true
       },
       {
+        "events": 2,
+        "experiment": "residual",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
         "events": 1,
         "experiment": "win",
         "flags": "0x1820",
@@ -725,12 +731,13 @@
       "fingerprint": "samsung/e3quew/e3q:16/BP4A.251205.006/S928U1UES6DZI2:user/release-keys",
       "release": "16",
       "sdk": 36,
-      "source_commit": "7e8052f679dfd3c237446ad6711333164a4c6447",
+      "source_commit": "30d302bfeb100e8b13d66cc130a9f4e77ce99a4d",
       "source_commits": [
         "aafb9f753073ccc126fb88392ed916422bd304ea",
-        "7e8052f679dfd3c237446ad6711333164a4c6447"
+        "7e8052f679dfd3c237446ad6711333164a4c6447",
+        "30d302bfeb100e8b13d66cc130a9f4e77ce99a4d"
       ],
-      "started": "2026-12-07T15:43:41-0500",
+      "started": "2026-12-07T15:50:43-0500",
       "talkback_installed": true,
       "touch_input": "human",
       "uncommitted_changes": false
@@ -941,25 +948,25 @@
     },
     "residual": {
       "mixed/control": {
-        "ended_cancel": 1,
+        "ended_cancel": 9,
         "ended_up": 0,
-        "finger_downs": 1,
+        "finger_downs": 9,
         "injected_downs_at_control": 0,
         "injected_downs_at_window": 60,
-        "move_arrived": 1,
+        "move_arrived": 9,
         "no_end": 0,
-        "outside_injection": 10,
+        "outside_injection": 1,
         "trials": 10
       },
       "mixed/elsewhere": {
-        "ended_cancel": 1,
+        "ended_cancel": 8,
         "ended_up": 0,
-        "finger_downs": 1,
+        "finger_downs": 8,
         "injected_downs_at_control": 0,
         "injected_downs_at_window": 60,
-        "move_arrived": 1,
+        "move_arrived": 8,
         "no_end": 0,
-        "outside_injection": 10,
+        "outside_injection": 2,
         "trials": 10
       }
     },

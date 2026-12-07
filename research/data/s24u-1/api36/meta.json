@@ -7,9 +7,9 @@
     1080,
     2340
   ],
-  "source_commit": "7e8052f679dfd3c237446ad6711333164a4c6447",
+  "source_commit": "30d302bfeb100e8b13d66cc130a9f4e77ce99a4d",
   "uncommitted_changes": false,
-  "started": "2026-12-07T15:43:41-0500",
+  "started": "2026-12-07T15:50:43-0500",
   "talkback_installed": true,
   "touch_input": "human",
   "rapidfire_already_installed": true,
@@ -42,6 +42,14 @@
       "experiments": [
         "residual"
       ]
+    },
+    {
+      "started": "2026-12-07T15:50:43-0500",
+      "source_commit": "30d302bfeb100e8b13d66cc130a9f4e77ce99a4d",
+      "uncommitted_changes": false,
+      "experiments": [
+        "residual"
+      ]
     }
   ],
   "sections": [
@@ -50,6 +58,7 @@
     "windows",
     "residual",
     "assistive",
+    "residual",
     "residual"
   ]
 }
