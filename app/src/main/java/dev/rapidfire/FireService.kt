@@ -1,7 +1,10 @@
 package dev.rapidfire
 
 import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.res.Configuration
 import android.os.Handler
 import android.os.HandlerThread
@@ -25,6 +28,10 @@ class FireService : AccessibilityService() {
     private var inputHandler: Handler? = null
     @Volatile private var overlay: TriggerOverlay? = null
 
+    private val screenOffReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = withOverlay { stopFiring("screen off") }
+    }
+
     override fun onServiceConnected() {
         TriggerSettings.load(this)
         TriggerSettings.isLandscape = resources.configuration.isLandscape
@@ -42,6 +49,25 @@ class FireService : AccessibilityService() {
             val engine = TapEngine(this, handler)
             overlay = TriggerOverlay(this, engine).also { it.refresh() }
         }
+        registerReceiver(
+            screenOffReceiver,
+            IntentFilter(Intent.ACTION_SCREEN_OFF),
+            null,
+            handler,
+            Context.RECEIVER_NOT_EXPORTED,
+        )
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val isLandscape = newConfig.isLandscape
+        withOverlay {
+            if (isLandscape != TriggerSettings.isLandscape) {
+                stopFiring("rotation")
+                TriggerSettings.isLandscape = isLandscape
+            }
+            refresh()
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
@@ -58,11 +84,19 @@ class FireService : AccessibilityService() {
         super.onDestroy()
     }
 
+    private fun withOverlay(action: TriggerOverlay.() -> Unit) {
+        inputHandler?.post { overlay?.action() }
+    }
+
     private fun tearDown() {
         val thread = inputThread ?: return
         val handler = inputHandler
         inputThread = null
         inputHandler = null
+        try {
+            unregisterReceiver(screenOffReceiver)
+        } catch (_: IllegalArgumentException) {
+        }
         handler?.post {
             overlay?.remove()
             overlay = null
