@@ -161,10 +161,17 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(cells["P5/plain"]["others"]["parent"], 1)
         self.assertEqual(cells["P2/plain"]["verdict"], "delivered")
 
-    def test_hand_made_touches_are_compared_with_what_the_window_got(self):
-        self.consumers("cov_P1_hardware-idle_1", *[("window", "DOWN", "1", "0x0"), ("view", "DOWN", "1", "0x0")] * 9)
-        self.assertEqual(analyze.coverage(self.folder)["P1/hardware-idle"]["verdict"], "partial")
-        self.assertEqual(analyze.coverage(self.folder, by_hand=True)["P1/hardware-idle"]["verdict"], "delivered")
+    def test_touchscreen_input_is_judged_against_what_reached_the_window(self):
+        touch = [("window", "DOWN", "1", "0x0"), ("view", "DOWN", "1", "0x0")]
+        self.consumers("cov_P1_hardware_1", *touch * 29)
+        self.consumers("cov_P2_hardware_1", *[("window", "DOWN", "1", "0x0")] * 30,
+                       *[("listener", "DOWN", "1", "0x0")] * 29)
+        self.consumers("cov_P1_plain_1", *[("window", "DOWN", "0", "0x800"), ("view", "DOWN", "0", "0x800")] * 29)
+        cells = analyze.coverage(self.folder)
+        self.assertEqual(cells["P1/hardware"]["verdict"], "delivered")
+        self.assertEqual(cells["P1/hardware"]["window"], [29])
+        self.assertEqual(cells["P2/hardware"]["verdict"], "partial")
+        self.assertEqual(cells["P1/plain"]["verdict"], "partial")
 
     def test_assistive_activation_without_touch_is_reported(self):
         write(self.folder, "assist_standin_platform", [event("", kind="click", touchBacked="false")])

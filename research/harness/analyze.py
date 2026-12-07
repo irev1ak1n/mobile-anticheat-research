@@ -267,20 +267,28 @@ def consumer_downs(rows, consumer, injected):
 
 
 def coverage(folder, sent=30, by_hand=False):
-    """Per receiver and input: what the final consumer got, session by session.
+    """Per receiver and input: what the window and the final consumer got, session by session.
 
-    Nobody can tap an exact number of times, so touches made by hand are compared with what the window got.
+    The window logs a touch before Android's view filter runs. A touchscreen contact that never reached
+    the window therefore says nothing about the protection, so those inputs are judged against what the
+    window got. Injected taps are judged against the number sent.
     """
     result = {}
     for receiver, final in FINAL.items():
         for source in INPUTS:
             injected = not source.startswith("hardware")
-            cell = {"final": [], "others": Counter(), "flags": Counter()}
+            cell = {"final": [], "window": [], "others": Counter(), "flags": Counter()}
             expected = []
             for label, rows in sessions(folder, f"cov_{receiver}_{source}_"):
                 cell["final"].append(consumer_downs(rows, final, injected))
-                seen = consumer_downs(rows, "window", injected) or cell["final"][-1]
-                expected.append(max(seen, 1) if by_hand and not injected else sent)
+                seen = consumer_downs(rows, "window", injected)
+                cell["window"].append(seen)
+                if injected:
+                    expected.append(sent)
+                elif seen:
+                    expected.append(seen)
+                else:  # the native receiver has no window log
+                    expected.append(1 if by_hand else sent)
                 for consumer in sorted({row["consumer"] for row in rows} - {final}):
                     cell["others"][consumer] += consumer_downs(rows, consumer, injected)
                 cell["flags"].update(f"{row['flags']}/tool {row['toolType']}/device {row['deviceId']}"
@@ -516,11 +524,12 @@ def markdown(results):
          for api, p in ((a, results[a]["performance"]) for a in apis) if p["later_events_microseconds"]["n"]])]
 
     out += ["## Protection coverage (30 downs sent per session)", "",
-            "The final consumer's downs, one number per session. Receivers are defined in "
+            "Downs at the window and at the final consumer, one number per session. Receivers are defined in "
             "`research/EXPERIMENT_PLAN.md`.", "", table(
-                ["API", "Receiver/input", "Verdict", "Final consumer", "Other consumers (all sessions)",
+                ["API", "Receiver/input", "Verdict", "At window", "Final consumer", "Other consumers (all sessions)",
                  "Markers at final consumer"],
-                [[api, name, cell["verdict"], ", ".join(map(str, cell["final"])), counts(cell["others"]),
+                [[api, name, cell["verdict"], "–" if name.startswith("P8") else ", ".join(map(str, cell["window"])),
+                  ", ".join(map(str, cell["final"])), counts(cell["others"]),
                   counts(cell["flags"])] for api in apis for name, cell in results[api]["coverage"].items()])]
 
     out += ["## Touchscreen touches by window, service and load", "", table(
