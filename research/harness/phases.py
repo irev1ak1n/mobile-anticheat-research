@@ -49,14 +49,20 @@ def coverage(session):
                        lambda bounds: session.produce(base, bounds, TAPS, seed=200 + repeat))
 
 
-def windows(session):
-    """RQ2: how are touchscreen touches marked, by window type, enabled service and concurrent injection?"""
-    device, screen = session.device, session.screen
+def windows(session, services=(None, "plain", "tool"), enable=None, touch=None, injections=150):
+    """RQ2: how are touchscreen touches marked, by window type, enabled service and concurrent injection?
+
+    On a phone, `enable` keeps the person's own services and `touch(area)` asks them to tap.
+    """
+    device = session.device
+    enable = enable or device.set_services
+    touch = touch or (lambda area: session.screen.taps(TAPS, area, seed=7, drag_every=0))
+    width, tall = device.screen_size()
     device.shell(f"appops set {INJECTORS['plain']} SYSTEM_ALERT_WINDOW allow")
-    top, height = screen.height // 8, 500
-    strip = (100, top + 150, screen.width - 100, top + 400)
-    for service in (None, "plain", "tool"):
-        device.set_services(*((service,) if service else ()))
+    top, height = tall // 8, 500
+    strip = (100, top + 150, width - 100, top + 400)
+    for service in services:
+        enable(*((service,) if service else ()))
         for window in ("a11y-overlay", "app-overlay", "activity"):
             for load in ("idle", "injecting"):
                 if service is None and (window == "a11y-overlay" or load == "injecting"):
@@ -68,10 +74,10 @@ def windows(session):
                     left, upper, right, lower = bounds
                     if window == "activity":
                         area = (left + 40, upper + 40, right - 40, lower - 40)
-                        elsewhere = (screen.width // 2, upper - 100)
+                        elsewhere = (width // 2, upper - 100)
                     else:
                         area = strip
-                        elsewhere = (screen.width // 2, int(screen.height * 0.8))
+                        elsewhere = (width // 2, int(tall * 0.8))
                         command = "overlay" if window == "a11y-overlay" else "appoverlay"
                         answer = device.command(overlay_owner, command, y=top, height=height)
                         if answer != "shown":
@@ -79,11 +85,11 @@ def windows(session):
                         time.sleep(1.5)
                     started = time.time()
                     if load == "injecting":
-                        device.command(service, "tap", x=elsewhere[0], y=elsewhere[1], count=150, period=100,
-                                       press=20)
-                    screen.taps(TAPS, area, seed=7, drag_every=0)
+                        device.command(service, "tap", x=elsewhere[0], y=elsewhere[1], count=injections,
+                                       period=100, press=20)
+                    touch(area)
                     if load == "injecting":
-                        time.sleep(max(0.0, 16 - (time.time() - started)))
+                        time.sleep(max(0.0, injections * 0.1 + 1 - (time.time() - started)))
                     if window != "activity":
                         content = device.app_file(INJECTORS[overlay_owner], "overlay.csv")
                         (session.folder / f"{label}.overlay.csv").write_text(content, encoding="utf-8", newline="\n")

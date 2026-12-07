@@ -125,6 +125,19 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(cells["P5/plain"]["others"]["parent"], 1)
         self.assertEqual(cells["P2/plain"]["verdict"], "delivered")
 
+    def test_hand_made_touches_are_compared_with_what_the_window_got(self):
+        self.consumers("cov_P1_hardware-idle_1", *[("window", "DOWN", "1", "0x0"), ("view", "DOWN", "1", "0x0")] * 9)
+        self.assertEqual(analyze.coverage(self.folder)["P1/hardware-idle"]["verdict"], "partial")
+        self.assertEqual(analyze.coverage(self.folder, by_hand=True)["P1/hardware-idle"]["verdict"], "delivered")
+
+    def test_assistive_activation_without_touch_is_reported(self):
+        write(self.folder, "assist_standin_platform", [event("", kind="click", touchBacked="false")])
+        (self.folder / "assist_standin_platform.json").write_text(
+            json.dumps({"gestureServices": [{"id": "other", "tool": True}]}), encoding="utf-8")
+        entry = analyze.assistive(self.folder)["standin/platform"]
+        self.assertEqual((entry["activations"], entry["without_touch"], entry["window_downs"]), (1, 1, 0))
+        self.assertEqual(entry["gesture_services_marked_tool"], [True])
+
     def test_marked_touches_are_read_from_the_window_that_was_touched(self):
         self.consumers("win_app-overlay_plain_idle", ("window", "DOWN", "0", "0x800"))
         self.raw("win_app-overlay_plain_idle.overlay", "action,toolType,deviceId,flags",

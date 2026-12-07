@@ -75,7 +75,16 @@ python research/harness/run_experiments.py --run <name> --only coverage windows 
 
 ## Galaxy S24 Ultra (SM-S928U1)
 
-This is the one part that needs a person, about 15 minutes.
+This is the one part that needs a person. The sections can be run separately; allow about 45 minutes for all of
+them. None of this has been run on a phone yet.
+
+| Section | Your part |
+|---|---|
+| `baseline` | Tapping the target, RapidFire rounds |
+| `coverage` | About 10 taps on each of 8 screens |
+| `windows` | About 10 taps on each of 14 screens |
+| `residual` | Sliding a finger while the phone taps elsewhere |
+| `assistive` | Turning on TalkBack, Switch Access, Voice Access or Assistant menu yourself; each can be skipped |
 
 Before you start:
 
@@ -85,15 +94,19 @@ Before you start:
 3. Connect the phone, accept the debugging prompt, and check that `adb devices` shows one device.
 4. Close games and banking apps. Some of them react to enabled accessibility services.
 5. Build the apps with `gradlew assembleDebug`.
+6. Turn on Do Not Disturb and set a long screen timeout. The test services tap the screen by themselves, so do
+   not leave a test screen while they are doing so.
 
 Then:
 
 ```
 python research/harness/run_device.py --run s24u-1
+python research/harness/run_device.py --run s24u-1 --only coverage assistive
 python research/harness/analyze.py research/data/s24u-1 research/results/s24u-1
 ```
 
 The script checks the model number and asks before changing anything. It keeps your own accessibility services
 enabled, adds the test services only while a step needs them, and restores the original list at the end. If the
 script is interrupted, run `python research/harness/run_device.py --restore`. An installed RapidFire is used as it
-is. Turn USB debugging off, and Auto Blocker on, when you are done.
+is. Run summaries name only the test services; any other gesture service is recorded as "other", with whether it
+declares itself an accessibility tool. Turn USB debugging off, and Auto Blocker on, when you are done.

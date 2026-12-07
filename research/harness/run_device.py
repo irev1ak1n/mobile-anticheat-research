@@ -1,11 +1,17 @@
 """Guided test on a physical phone. The script drives everything it can and asks you to touch the rest.
 
     python research/harness/run_device.py --run s24u-1
+    python research/harness/run_device.py --run s24u-1 --only coverage assistive
     python research/harness/run_device.py --restore          # if a run was interrupted
+
+The sections are: baseline, coverage (which input paths Android's protection covers), windows (how real
+touches are marked), residual (a finger on a protected control during injection) and assistive (your own
+assistive tools; each is optional). Turn on Do Not Disturb first and do not leave the test screens while
+the phone is tapping by itself.
 
 It changes one thing on the phone, the list of enabled accessibility services: your own services stay
 enabled, test services are added for the steps that need them, and the original list is put back at
-the end. An installed RapidFire is used as it is: not reinstalled, and its settings are not changed.
+the end. The windows section also lets one test service draw over apps until it finishes. An installed RapidFire is used as it is: not reinstalled, and its settings are not changed.
 
 `--dry-run --serial emulator-5560` rehearses the whole flow on an emulator with scripted touches.
 """
@@ -19,15 +25,25 @@ import time
 from pathlib import Path
 
 from adb import APKS, DETECTOR, INJECTORS, RAPIDFIRE, REPOSITORY, SERVICES, Device, long_path
-from run_experiments import Session, metadata
+from phases import RECEIVERS, record, windows
+from run_experiments import GUARDS, Session, metadata
 
 MODEL = "SM-S928U1"
 BACKUP = Path(tempfile.gettempdir()) / "touchorigin-accessibility-backup.json"
 SETTINGS = ("enabled_accessibility_services", "accessibility_enabled")
+HAND_TAPS = 10
+ASSISTIVE = (
+    ("talkback", "TalkBack (touch the target once, then double-tap to activate)"),
+    ("switchaccess", "Switch Access"),
+    ("voiceaccess", "Voice Access"),
+    ("assistantmenu", "Samsung's Assistant menu"),
+)
 
 
 class Phone:
     """The person holding the phone."""
+
+    assistive = ASSISTIVE
 
     def say(self, text):
         print(f"\n>>> {text}")
@@ -46,6 +62,9 @@ class Phone:
 
 class Rehearsal(Phone):
     """Stands in for the person on an emulator."""
+
+    # A rehearsal has no assistive tool, and its data must not look as if it did.
+    assistive = (("standin", "scripted touches standing in for an assistive tool"),)
 
     def __init__(self, session):
         from touchscreen import Touchscreen
@@ -130,7 +149,7 @@ def installed(device, package):
     return f"package:{package}\n" in device.shell(f"pm list packages {package}") + "\n"
 
 
-def run(device, session, person, accessibility):
+def baseline(device, session, person, accessibility):
     screen = session.screen
     bounds_holder = [None]
 
@@ -207,12 +226,6 @@ def run(device, session, person, accessibility):
         (session.folder / "overlay_plain.csv").write_text(content, encoding="utf-8", newline="\n")
         device.command("plain", "hide")
 
-    accessibility.use(person)
-    if person.optional("Optional TalkBack check. Turn TalkBack on yourself (hold both volume keys, if you have "
-                       "that shortcut). In the next screen, touch the target once, then double-tap it 10 times."):
-        step("talkback_activation", "Touch the target once, then double-tap it 10 times.", verify=True)
-        person.act("Turn TalkBack off again.")
-
 
 def finger_with_injection(session, person, bounds):
     left, top, right, bottom = bounds
@@ -231,10 +244,100 @@ def finger_with_injection(session, person, bounds):
         person.say("You can lift your finger.")
 
 
+def coverage_section(device, session, person, accessibility):
+    screen = session.screen
+    for source in ("plain", "tool"):
+        accessibility.use(person, source)
+        person.say("Do not touch the phone while it taps by itself.")
+        for receiver in RECEIVERS:
+            record(session, receiver, f"cov_{receiver}_{source}_1",
+                   lambda bounds: session.produce(source, bounds, 30))
+    accessibility.use(person, "plain")
+    for receiver in RECEIVERS:
+        def body(bounds):
+            person.act(f"Tap the lower half of the screen about {HAND_TAPS} times.",
+                       (lambda: session.produce("hardware", bounds, HAND_TAPS, seed=201)) if screen else None)
+
+        record(session, receiver, f"cov_{receiver}_hardware-idle_1", body)
+
+
+def windows_section(device, session, person, accessibility):
+    screen = session.screen
+
+    def touch(area):
+        person.act(f"Tap about {HAND_TAPS} times on the tinted strip. If there is no strip, tap the lower half "
+                   "of the screen.",
+                   (lambda: screen.taps(HAND_TAPS, area, seed=7, drag_every=0)) if screen else None)
+
+    try:
+        windows(session, enable=lambda *names: accessibility.use(person, *names), touch=touch, injections=300)
+    finally:
+        device.shell(f"appops set {INJECTORS['plain']} SYSTEM_ALERT_WINDOW default", check=False)
+
+
+def residual_section(device, session, person, accessibility):
+    screen = session.screen
+    accessibility.use(person, "plain")
+    for place in ("control", "elsewhere"):
+        def body(bounds):
+            left, top, right, bottom = bounds
+            if place == "control":
+                point = (right - 150, bottom - 150)
+            else:
+                other = [int(part) for part in device.app_file(DETECTOR, "other.txt").split()]
+                point = ((other[0] + other[2]) // 2, (other[1] + other[3]) // 2)
+
+            def script():
+                for _ in range(HAND_TAPS):
+                    screen.down(left + 150, top + 150)
+                    time.sleep(0.6)
+                    screen.move(left + 190, top + 190)
+                    time.sleep(0.2)
+                    screen.up()
+                    time.sleep(0.8)
+
+            started = time.time()
+            device.command("plain", "tap", x=point[0], y=point[1], count=60, period=500, press=50)
+            person.act(f"The phone is tapping by itself for 30 seconds. Meanwhile, {HAND_TAPS} times: put one "
+                       "finger on the left side of the bottom blue area, slide it slowly for 2 seconds, lift.",
+                       script if screen else None)
+            # Leaving the test screen early would let the remaining taps land elsewhere on the phone.
+            time.sleep(max(0.0, 31 - (time.time() - started)))
+
+        record(session, "R", f"residual_mixed_{place}", body)
+
+
+def assistive_section(device, session, person, accessibility):
+    accessibility.use(person)
+    screen = session.screen
+    for tool, name in person.assistive:
+        if not person.optional(f"Optional check of {name}. If you want to run it, turn it on yourself now."):
+            continue
+        for guard in ("observe", "platform", "strict"):
+            mode, platform = GUARDS[guard]
+
+            def body(bounds):
+                person.act("Activate the large target 5 times with the tool.",
+                           (lambda: session.produce("hardware", bounds, 5, seed=31)) if screen else None)
+
+            session.run(f"assist_{tool}_{guard}", body, mode, platform, verify=True)
+        person.act("Turn the tool off again.")
+
+
+SECTIONS = {
+    "baseline": baseline,
+    "coverage": coverage_section,
+    "windows": windows_section,
+    "residual": residual_section,
+    "assistive": assistive_section,
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--run", help="name of the data folder")
     parser.add_argument("--serial", help="adb serial; needed when several devices are connected")
+    parser.add_argument("--only", nargs="+", default=list(SECTIONS), choices=list(SECTIONS), help="default: all")
     parser.add_argument("--restore", action="store_true", help="put back saved accessibility settings and exit")
     parser.add_argument("--dry-run", action="store_true", help="rehearse on an emulator")
     arguments = parser.parse_args()
@@ -272,15 +375,24 @@ def main():
     info["rapidfire_already_installed"] = keep_rapidfire
     info["one_ui"] = device.property("ro.build.version.oneui")
     info["security_patch"] = device.property("ro.build.version.security_patch")
+    info["sent"] = {"windows": HAND_TAPS, "residual": HAND_TAPS}
     info["failures"] = {}
+    previous = folder / "meta.json"
+    sections = json.loads(previous.read_text(encoding="utf-8")).get("sections", []) if previous.exists() else []
 
     accessibility.save()
     try:
-        run(device, session, person, accessibility)
-    except BaseException as error:
-        info["failures"]["device_run"] = repr(error)
-        raise
+        for name in arguments.only:
+            person.say(f"Section: {name}")
+            try:
+                SECTIONS[name](device, session, person, accessibility)
+                sections.append(name)
+            except Exception as error:  # keep the other sections and report this one
+                info["failures"][name] = repr(error)
+                print(f"    FAILED {name}: {error}", flush=True)
+                device.home()
     finally:
+        info["sections"] = sections
         accessibility.restore()
         (folder / "meta.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n")
         if person.confirm("Remove Touch Origin and the test services from the phone?"):

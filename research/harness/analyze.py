@@ -266,15 +266,21 @@ def consumer_downs(rows, consumer, injected):
                and (row["toolType"] == "0") == injected)
 
 
-def coverage(folder, sent=30):
-    """Per receiver and input: what the final consumer got, session by session."""
+def coverage(folder, sent=30, by_hand=False):
+    """Per receiver and input: what the final consumer got, session by session.
+
+    Nobody can tap an exact number of times, so touches made by hand are compared with what the window got.
+    """
     result = {}
     for receiver, final in FINAL.items():
         for source in INPUTS:
             injected = not source.startswith("hardware")
             cell = {"final": [], "others": Counter(), "flags": Counter()}
+            expected = []
             for label, rows in sessions(folder, f"cov_{receiver}_{source}_"):
                 cell["final"].append(consumer_downs(rows, final, injected))
+                seen = consumer_downs(rows, "window", injected) or cell["final"][-1]
+                expected.append(max(seen, 1) if by_hand and not injected else sent)
                 for consumer in sorted({row["consumer"] for row in rows} - {final}):
                     cell["others"][consumer] += consumer_downs(rows, consumer, injected)
                 cell["flags"].update(f"{row['flags']}/tool {row['toolType']}/device {row['deviceId']}"
@@ -283,7 +289,7 @@ def coverage(folder, sent=30):
                 continue
             if all(count == 0 for count in cell["final"]):
                 cell["verdict"] = "blocked"
-            elif all(count >= sent for count in cell["final"]):
+            elif all(count >= wanted for count, wanted in zip(cell["final"], expected)):
                 cell["verdict"] = "delivered"
             else:
                 cell["verdict"] = "partial"
@@ -348,6 +354,25 @@ def residual(folder, trials=30):
     return result
 
 
+def assistive(folder):
+    """What an assistive tool's activations looked like, by protection."""
+    result = {}
+    for label, rows in sessions(folder, "assist_"):
+        _, tool, guard = label.split("_")
+        summary = json.loads((folder / f"{label}.json").read_text(encoding="utf-8"))
+        clicks = [row for row in rows if row["kind"] == "click"]
+        result[f"{tool}/{guard}"] = {
+            "gesture_services_marked_tool": [service["tool"] for service in summary["gestureServices"]],
+            "window_downs": len(downs(rows)),
+            "control_downs": len(downs(rows, "control")),
+            "activations": len(clicks),
+            "without_touch": sum(1 for row in clicks if row["touchBacked"] == "false"),
+            "markers": Counter(f"{row['flags']}/tool {row['toolType']}/device {row['deviceId']}"
+                               for row in downs(rows)),
+        }
+    return result
+
+
 def injected_cancels(folder):
     """Flags on injected ACTION_CANCEL events, which a classifier reading the tool flag would mislabel."""
     seen = Counter()
@@ -368,6 +393,8 @@ def injected_cancels(folder):
 
 def analyze_device(folder):
     meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
+    sent = meta.get("sent", {})
+    by_hand = meta.get("touch_input") == "human"
     return {
         "meta": {key: meta.get(key) for key in
                  ("sdk", "release", "fingerprint", "source_commit", "uncommitted_changes", "started",
@@ -382,9 +409,10 @@ def analyze_device(folder):
         "interference": interference(folder),
         "timing": timing(folder),
         "performance": performance(folder),
-        "coverage": coverage(folder),
-        "marked_touches": marked_touches(folder),
-        "residual": residual(folder),
+        "coverage": coverage(folder, by_hand=by_hand),
+        "marked_touches": marked_touches(folder, sent.get("windows", 30)),
+        "residual": residual(folder, sent.get("residual", 30)),
+        "assistive": assistive(folder),
         "injected_cancels": injected_cancels(folder),
     }
 
@@ -495,19 +523,26 @@ def markdown(results):
                 [[api, name, cell["verdict"], ", ".join(map(str, cell["final"])), counts(cell["others"]),
                   counts(cell["flags"])] for api in apis for name, cell in results[api]["coverage"].items()])]
 
-    out += ["## Touchscreen touches by window, service and load (30 sent per session)", "", table(
+    out += ["## Touchscreen touches by window, service and load", "", table(
         ["API", "Window", "Service", "Load", "Downs", "Cancels", "Marked 0x800", "Marked, no tool flag",
          "Device -1", "Tool unknown"],
         [[api, v["window"], v["service"], v["load"], v["downs"], v["cancels"], v["marked_0x800"],
           v["marked_without_tool_flag"], v["device_minus_one"], v["tool_type_unknown"]]
          for api in apis for v in results[api]["marked_touches"].values()])]
 
-    out += ["## Finger on a protected control during injection (30 trials)", "", table(
+    out += ["## Finger on a protected control during injection", "", table(
         ["API", "Order/injection at", "Finger downs", "Ended UP", "Ended CANCEL", "No end", "Move arrived",
          "Injected downs at window", "Injected downs at control"],
         [[api, name, v["finger_downs"], v["ended_up"], v["ended_cancel"], v["no_end"], v["move_arrived"],
           v["injected_downs_at_window"], v["injected_downs_at_control"]]
          for api in apis for name, v in results[api]["residual"].items()])]
+
+    out += ["## Assistive tools (compatibility observations, not rates)", "", table(
+        ["API", "Tool/guard", "Gesture services' tool status", "Downs at window", "Downs at control",
+         "Activations", "Without a touch", "Markers"],
+        [[api, name, ", ".join("tool" if flag else "not a tool" for flag in v["gesture_services_marked_tool"]) or "–",
+          v["window_downs"], v["control_downs"], v["activations"], v["without_touch"], counts(v["markers"])]
+         for api in apis for name, v in results[api]["assistive"].items()])]
 
     out += ["## Injected ACTION_CANCEL events", "", table(
         ["API", "Experiment", "Flags", "Carries tool flag", "Events"],
