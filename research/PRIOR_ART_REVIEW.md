@@ -80,7 +80,7 @@ Accessibility security research mostly treats these services as a malware channe
 | [`InputManager.verifyInputEvent`](https://developer.android.com/reference/android/hardware/input/InputManager) | Confirms signed fields of an event; `null` does not mean the event did not come from the system | Use against automation |
 | `MotionEvent` reference | Public flag list | Neither `0x800` nor `0x1000` is listed |
 
-AOSP's input dispatcher applies cancellation between devices per window ([change](https://android.googlesource.com/platform/frameworks/native/+/2899c55fc54fc13089396eb41b0c919612b1c16a%5E!/); also described in a [fork's pull request](https://github.com/DerpFest-AOSP/android_frameworks_native/pull/1)) (**Source**, and platform flags may change it). The follow-up experiment `f1` tests this from outside.
+AOSP's input dispatcher applies cancellation between devices per window ([change](https://android.googlesource.com/platform/frameworks/native/+/2899c55fc54fc13089396eb41b0c919612b1c16a%5E!/); also described in a [fork's pull request](https://github.com/DerpFest-AOSP/android_frameworks_native/pull/1)) (**Source**, and platform flags may change it). The follow-up experiment `f1` found the same from outside on Android 15 to 17; on Android 14 cancellation also reached a second window.
 
 ## 5. This study compared with prior work
 

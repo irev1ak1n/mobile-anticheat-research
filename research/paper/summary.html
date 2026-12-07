@@ -30,7 +30,7 @@
 
 <h3>2. Rejecting the tap does not protect the player's touch</h3>
 <p>On Android 16, 17 and the phone, no rejected tap acted on the control, yet the user's own gesture in the same window was still cancelled: always when already held (120 of 120 emulator trials on 16 and 17), and in most or all trials when begun during injection (111 of 120 on emulators, 17 of 17 on the phone). That injection cancels touches is documented by Android; that filtering does not prevent it is what we measured.</p>
-<!--F1-->
+<p>With the finger already down, a follow-up found that taps into a <i>different</i> window left it alone on Android 15, 16 and 17 (none of 60 on each) but cancelled it on Android 14 (all 60). Without injection, none was cancelled.</p>
 
 <div class="page2">
 <h3>3. One popular marker is unsafe on older versions</h3>

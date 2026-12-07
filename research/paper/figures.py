@@ -169,13 +169,13 @@ def cancellation(audit):
 
 def window_scope(followup):
     apis = [api for api in ("34", "35", "36", "37") if api in followup]
-    cases = (("Same window", lambda f, t: f == t), ("Other window", lambda f, t: t != "none" and f != t),
-             ("No injection", lambda f, t: t == "none"))
+    cases = (("Taps into the finger's window", lambda f, t: f == t),
+             ("Taps into the other window", lambda f, t: t != "none" and f != t), ("No injection", lambda f, t: t == "none"))
     colours = (RAMP[2], RAMP[1], RAMP[0])
     width, height, left, base, plot = 680, 300, 48, 238, 170
-    parts = [text(8, 16, "Finger gestures cancelled, by where the injected taps went", 13, INK, weight=600)]
+    parts = [text(8, 16, "Finger already down: gestures cancelled, by where the injected taps then went", 13, INK, weight=600)]
     for i, ((name, _), colour) in enumerate(zip(cases, colours)):
-        parts += [rect(8 + i * 140, 30, 11, 11, colour, "none", 2), text(24 + i * 140, 40, name, 11, MUTED)]
+        parts += [rect(8 + i * 200, 30, 11, 11, colour, "none", 2), text(24 + i * 200, 40, name, 11, MUTED)]
     for share in (0, 0.25, 0.5, 0.75, 1):
         y = base - share * plot
         parts += [line(left, y, width - 8, y, AXIS if share == 0 else GRID),
@@ -185,7 +185,9 @@ def window_scope(followup):
     for i, api in enumerate(apis):
         centre = left + group * i + group / 2
         for j, ((_, match), colour) in enumerate(zip(cases, colours)):
-            cells = [v for key, v in followup[api].items() if match(*key.split("/")[:2])]
+            # Finger-first only: on 14 and 15 a finger put down during injection ends the injection instead.
+            cells = [v for key, v in followup[api].items()
+                     if key.endswith("/finger-first") and match(*key.split("/")[:2])]
             cancelled, total = sum(v["cancelled"] for v in cells), sum(v["gestures"] for v in cells)
             if not total:
                 continue
@@ -195,8 +197,8 @@ def window_scope(followup):
             parts.append(text(x + 12, base - share * plot - 5, f"{cancelled}/{total}", 9.5, INK, "middle"))
         parts.append(text(centre, base + 18, release[api], 11.5, INK, "middle", 600))
         parts.append(text(centre, base + 32, "emulator", 10.5, MUTED, "middle"))
-    parts.append(text(8, height - 8, "Two windows on screen: a test activity and an overlay strip from another app. Both "
-                      "finger positions and both orders pooled.", 10.5, MUTED))
+    parts.append(text(8, height - 8, "Two windows: a test activity and another app's overlay strip. Both finger positions "
+                      "pooled. “No injection” is the matched control.", 10.5, MUTED))
     save("fig4_window_scope", width, height, parts)
 
 

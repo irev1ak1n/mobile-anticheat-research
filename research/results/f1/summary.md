@@ -7,6 +7,26 @@ injected, only if an injected event fell within it (100 ms allowance).
 
 | API | Finger on | Injection into | Order | Counted | Cancelled | Completed | Injected downs (activity / overlay) |
 |---|---|---|---|---|---|---|---|
+| 34 | activity | none | – | 30 | 0 | 30 | 0 / 0 |
+| 34 | overlay | none | – | 30 | 0 | 30 | 0 / 0 |
+| 34 | activity | activity | finger-first | 30 | 30 | 0 | 30 / 0 |
+| 34 | activity | activity | injection-first | 30 | 0 | 30 | 122 / 0 |
+| 34 | activity | overlay | finger-first | 30 | 30 | 0 | 0 / 30 |
+| 34 | activity | overlay | injection-first | 30 | 0 | 30 | 0 / 120 |
+| 34 | overlay | activity | finger-first | 30 | 30 | 0 | 30 / 0 |
+| 34 | overlay | activity | injection-first | 30 | 0 | 30 | 121 / 0 |
+| 34 | overlay | overlay | finger-first | 30 | 30 | 0 | 0 / 30 |
+| 34 | overlay | overlay | injection-first | 30 | 0 | 30 | 0 / 120 |
+| 35 | activity | none | – | 30 | 0 | 30 | 0 / 0 |
+| 35 | overlay | none | – | 30 | 0 | 30 | 0 / 0 |
+| 35 | activity | activity | finger-first | 30 | 30 | 0 | 30 / 0 |
+| 35 | activity | activity | injection-first | 30 | 0 | 30 | 123 / 0 |
+| 35 | activity | overlay | finger-first | 30 | 0 | 30 | 0 / 30 |
+| 35 | activity | overlay | injection-first | 30 | 0 | 30 | 0 / 120 |
+| 35 | overlay | activity | finger-first | 30 | 0 | 30 | 30 / 0 |
+| 35 | overlay | activity | injection-first | 30 | 0 | 30 | 125 / 0 |
+| 35 | overlay | overlay | finger-first | 30 | 30 | 0 | 0 / 30 |
+| 35 | overlay | overlay | injection-first | 30 | 0 | 30 | 0 / 121 |
 | 36 | activity | none | – | 30 | 0 | 30 | 0 / 0 |
 | 36 | overlay | none | – | 30 | 0 | 30 | 0 / 0 |
 | 36 | activity | activity | finger-first | 30 | 30 | 0 | 30 / 0 |

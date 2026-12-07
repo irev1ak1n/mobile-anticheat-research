@@ -11,7 +11,7 @@
 <p class="byline">[Author name and affiliation] · Technical report, draft of 7 December 2026 · Not peer reviewed</p>
 
 <div class="abstract">
-<p><b>Abstract.</b> An ordinary Android app with an accessibility service can generate taps, which makes it usable as an auto-fire trigger in games. Android marks such taps and, from Android 16, can reject them at views marked as sensitive. We measured what these defences do on Android 14 to 17 emulator images and one Galaxy S24 Ultra, using purpose-built test apps. On Android 16 and 17 the protection rejected injected taps at view-based input paths but not at an <code>Activity.dispatchTouchEvent</code> override, at parent and Activity fallback handlers, or in a native input queue. A rejected tap still cancelled the user's own touch in the same window. On the Android 14 and 15 images, real touches carried the accessibility marker whenever a gesture-capable service was enabled, so that marker alone cannot identify injection. The data are mostly scripted input on emulators, with one phone used by one person. We report no detection accuracy and tested no game.</p>
+<p><b>Abstract.</b> An ordinary Android app with an accessibility service can generate taps, which makes it usable as an auto-fire trigger in games. Android marks such taps and, from Android 16, can reject them at views marked as sensitive. We measured what these defences do on Android 14 to 17 emulator images and one Galaxy S24 Ultra, using purpose-built test apps. On Android 16 and 17 the protection rejected injected taps at view-based input paths but not at an <code>Activity.dispatchTouchEvent</code> override, at parent and Activity fallback handlers, or in a native input queue. A rejected tap still cancelled the user's own touch in the same window; a follow-up with a matched control found that on Android 15 to 17 the cancellation did not reach a second window, while on Android 14 it did. On the Android 14 and 15 images, real touches carried the accessibility marker whenever a gesture-capable service was enabled, so that marker alone cannot identify injection. The data are mostly scripted input on emulators, with one phone used by one person. We report no detection accuracy and tested no game.</p>
 </div>
 
 <h2>1. Introduction</h2>
@@ -20,7 +20,7 @@
 <p>Our observations, none of which we found published as measurements in a targeted search (section 7), are:</p>
 <ol>
 <li><b>Coverage by input path.</b> The sensitive-view filter did not apply to three ways of reading touches that game code can use.</li>
-<li><b>Side effect of a rejected tap.</b> The user's own gesture in the same window was still cancelled.</li>
+<li><b>Side effect of a rejected tap.</b> The user's own gesture was still cancelled, within one window on Android 15 to 17 and across two on 14.</li>
 <li><b>A condition for false positives.</b> Which versions marked real touches, with an idle service enabled.</li>
 <li><b>A labelling pitfall.</b> Cancel events from a service that is not an accessibility tool carried the tool flag.</li>
 </ol>
@@ -81,7 +81,10 @@
 <figcaption>Figure 3. The finger was on a control with the protection set.</figcaption></figure>
 <p>A finger already down was cancelled in every trial on every version. A finger put down during injection was cancelled on Android 16 in every trial, on 17 in 51 of 60, and on the phone in 17 of 17. On 14 and 15 it was not cancelled; there the new touch ended the injected gesture.</p>
 <p>On 16, 17 and the phone no injected tap reached the protected control, and the finger was cancelled anyway. Finger-gesture cancellations coincided with an injected touch-down, mostly within a millisecond. In sessions without injection, 0 of 760 touches per emulator version were cancelled.</p>
-<!--F1-->
+<p><b>How far it reaches.</b> The follow-up put two windows on screen, a test activity and an overlay strip belonging to another app, and aimed the injector at one, the other or neither (Figure 4). Without injection, none of 60 identical finger gestures was cancelled on any version. With the finger already down, taps into its own window cancelled all 60 on every version. Taps into the other window cancelled none on Android 15 to 17, and all 60 on Android 14.</p>
+<figure><img src="figures/fig4_window_scope.svg" alt="Bar chart of cancellations by whether injection reached the finger's window">
+<figcaption>Figure 4. Follow-up with a matched control, finger already down.</figcaption></figure>
+<p>With the finger put down during injection, Android 16 and 17 again cancelled only in the injected window (56 of 60 and 56 of 57, against 0 of 60 and 0 of 43 in the other window; on 17 some touches began after the taps ended and are not counted). We did not test why Android 14 differs.</p>
 
 <h3>5.3 Markers, and when they appear on real touches</h3>
 <table>

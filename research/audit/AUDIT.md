@@ -69,7 +69,21 @@ The measurements stand. No stored result had to be withdrawn and no count was fo
 
 ## 6. Follow-up experiment `f1`
 
-<!--F1-->
+Added during the audit and run on all four emulator versions with no failures. Two windows on screen, a test activity and an overlay strip from another app; 10 conditions of 30 trials. Code: `../harness/followup.py`. Logs: `../data/f1/`. Table: `../results/f1/summary.md`.
+
+Finger already down (the order that tests every version):
+
+| Injected taps went to | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|
+| The finger's window | 60/60 cancelled | 60/60 | 60/60 | 60/60 |
+| The other window | 60/60 | 0/60 | 0/60 | 0/60 |
+| Nowhere | 0/60 | 0/60 | 0/60 | 0/60 |
+
+Finger put down during injection: 16 cancelled 56/60 in the same window and 0/60 in the other; 17 cancelled 56/57 and 0/43. On 14 and 15 the finger gestures completed and the injection stopped, so that order says nothing about reach there.
+
+A stricter recount in `recompute.py`, requiring an injected event strictly inside the gesture, gives the same pattern. Its totals differ by a few gestures from the table in `results/f1/`, which allows 100 ms.
+
+**Effect on claims:** the matched control is clean. F9 now reads: within the injected window on Android 15 to 17, wider on 14. Why 14 differs is untested.
 
 ## 7. Contributions, separated from known results
 
@@ -88,8 +102,8 @@ Details and sources are in `../PRIOR_ART_REVIEW.md`. None of the four should be 
 
 | Experiment | Class | Needs | State |
 |---|---|---|---|
-| Matched no-injection control for cancellation | **Essential** | Emulator | <!--S1--> |
-| Whether cancellation stays within a window | **Essential**, to word F9 correctly | Emulator | <!--S2--> |
+| Matched no-injection control for cancellation | **Essential** | Emulator | **Done** (`f1`) |
+| Whether cancellation stays within a window | **Essential**, to word F9 correctly | Emulator | **Done** (`f1`) |
 | Repeat coverage on fresh boots | Optional: the phone and four images already agree | Emulator, mains power, about an hour per version | Not run |
 | Assistive tools | Optional for the measurements; **essential before advising anyone to block in production** | Your phone | Not run |
 | More phones and manufacturers | Optional; essential before saying "Android 16 phones" | Other devices | Not run |

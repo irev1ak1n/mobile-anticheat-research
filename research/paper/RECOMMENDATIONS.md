@@ -88,6 +88,7 @@ Rules for using them:
 
 Dispatching a gesture cancels touches in progress; Android documents this. In testing, it still happened when the protection rejected the injected tap, so **blocking does not leave the player unaffected**.
 
+- In testing, the cancellation hit the window being tapped. On Android 15 to 17 a second window was unaffected; on Android 14 it was cancelled too. **Moving a control to its own window is not a defence:** whoever injects chooses where to tap.
 - Treat `ACTION_CANCEL` as an end with no action: release held inputs, and do not fire on release.
 - A cancel that coincides with a virtual-device touch-down in the same window is worth recording: in testing the two were usually within a millisecond.
 - Do not trust the tool flag on a cancel. A non-tool service's own cancel events carried it on Android 16 and 17.
