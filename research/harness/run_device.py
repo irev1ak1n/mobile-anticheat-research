@@ -55,6 +55,11 @@ class Phone:
         self.say(instruction)
         input("    Press Enter here when you are done. ")
 
+    def ready(self, instruction):
+        """Waits before anything starts, so reading the instruction does not use up the time."""
+        self.say(instruction)
+        input("    Read that first. Press Enter here to START, then do it at once. ")
+
     def optional(self, instruction):
         self.say(instruction)
         return input("    Press Enter when done, or type skip. ").strip().lower() != "skip"
@@ -79,6 +84,9 @@ class Rehearsal(Phone):
         self.say(f"[dry run] {instruction}")
         if script:
             script()
+
+    def ready(self, instruction):
+        self.say(f"[dry run] {instruction}")
 
     def optional(self, instruction):
         self.say(f"[dry run] {instruction}")
@@ -230,10 +238,12 @@ def baseline(device, session, person, accessibility):
 def finger_with_injection(session, person, bounds):
     left, top, right, bottom = bounds
     screen = session.screen
-    person.act("The phone will tap the target 10 times while your finger is on it. Get ready to put one finger "
-               "on the upper left of the target and keep moving it slowly, without lifting, for 10 seconds.",
-               lambda: screen.down(left + 150, top + 150))
-    if not screen:
+    person.ready("The phone will tap the target 10 times while your finger is on it. After you press Enter, put one "
+                 "finger on the upper left of the target within 3 seconds and keep moving it slowly, without "
+                 "lifting, until this window says you can lift it.")
+    if screen:
+        screen.down(left + 150, top + 150)
+    else:
         time.sleep(3)
     session.device.command("plain", "tap", x=right - 150, y=bottom - 150, count=10, period=500, press=20)
     time.sleep(6)
@@ -296,11 +306,11 @@ def residual_section(device, session, person, accessibility):
                     screen.up()
                     time.sleep(0.8)
 
+            person.ready(f"For 30 seconds the phone will tap by itself. During that time, {HAND_TAPS} times: put one "
+                         "finger on the left side of the bottom blue area, slide it slowly for 2 seconds, lift.")
             started = time.time()
             device.command("plain", "tap", x=point[0], y=point[1], count=60, period=500, press=50)
-            person.act(f"The phone is tapping by itself for 30 seconds. Meanwhile, {HAND_TAPS} times: put one "
-                       "finger on the left side of the bottom blue area, slide it slowly for 2 seconds, lift.",
-                       script if screen else None)
+            person.act("The phone is tapping now. Slide your finger.", script if screen else None)
             # Leaving the test screen early would let the remaining taps land elsewhere on the phone.
             time.sleep(max(0.0, 31 - (time.time() - started)))
 

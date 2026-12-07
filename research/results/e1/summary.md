@@ -497,85 +497,85 @@ Downs at the window and at the final consumer, one number per session. Receivers
 
 ## Touchscreen touches by window, service and load
 
-| API | Window | Service | Load | Downs | Cancels | Marked 0x800 | Marked, no tool flag | Device -1 | Tool unknown |
-|---|---|---|---|---|---|---|---|---|---|
-| 34 | a11y-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | a11y-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | a11y-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | a11y-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | activity | none | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 34 | activity | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | activity | plain | injecting | 29 | 0 | 29 | 29 | 0 | 0 |
-| 34 | activity | tool | idle | 29 | 0 | 29 | 29 | 0 | 0 |
-| 34 | activity | tool | injecting | 29 | 0 | 29 | 29 | 0 | 0 |
-| 34 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 34 | app-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | app-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | app-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 34 | app-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | a11y-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | a11y-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | a11y-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | a11y-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | activity | none | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 35 | activity | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | activity | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | activity | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | activity | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 35 | app-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | app-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | app-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 |
-| 35 | app-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 |
-| 36 | a11y-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | a11y-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | a11y-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | a11y-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | activity | none | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | activity | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | activity | plain | injecting | 30 | 30 | 0 | 0 | 0 | 0 |
-| 36 | activity | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | activity | tool | injecting | 30 | 30 | 0 | 0 | 0 | 0 |
-| 36 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | app-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | app-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | app-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 36 | app-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | a11y-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | a11y-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | a11y-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | a11y-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | activity | none | idle | 29 | 0 | 0 | 0 | 0 | 0 |
-| 37 | activity | plain | idle | 29 | 0 | 0 | 0 | 0 | 0 |
-| 37 | activity | plain | injecting | 29 | 29 | 0 | 0 | 0 | 0 |
-| 37 | activity | tool | idle | 29 | 0 | 0 | 0 | 0 | 0 |
-| 37 | activity | tool | injecting | 29 | 29 | 0 | 0 | 0 | 0 |
-| 37 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | app-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | app-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | app-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 |
-| 37 | app-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 |
+| API | Window | Service | Load | Downs | Cancels | Marked 0x800 | Marked, no tool flag | Device -1 | Tool unknown | Made during injection |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 34 | a11y-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 34 | a11y-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 34 | a11y-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 34 | a11y-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 34 | activity | none | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 34 | activity | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 34 | activity | plain | injecting | 29 | 0 | 29 | 29 | 0 | 0 | 0 |
+| 34 | activity | tool | idle | 29 | 0 | 29 | 29 | 0 | 0 | – |
+| 34 | activity | tool | injecting | 29 | 0 | 29 | 29 | 0 | 0 | 0 |
+| 34 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 34 | app-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 34 | app-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 34 | app-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 34 | app-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 35 | a11y-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 35 | a11y-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 35 | a11y-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 35 | a11y-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 35 | activity | none | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 35 | activity | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 35 | activity | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 | 0 |
+| 35 | activity | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 35 | activity | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 | 0 |
+| 35 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 35 | app-overlay | plain | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 35 | app-overlay | plain | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 35 | app-overlay | tool | idle | 30 | 0 | 30 | 30 | 0 | 0 | – |
+| 35 | app-overlay | tool | injecting | 30 | 0 | 30 | 30 | 0 | 0 | unknown |
+| 36 | a11y-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | a11y-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
+| 36 | a11y-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | a11y-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
+| 36 | activity | none | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | activity | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | activity | plain | injecting | 30 | 30 | 0 | 0 | 0 | 0 | 30 |
+| 36 | activity | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | activity | tool | injecting | 30 | 30 | 0 | 0 | 0 | 0 | 30 |
+| 36 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | app-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | app-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
+| 36 | app-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 36 | app-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
+| 37 | a11y-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | a11y-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
+| 37 | a11y-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | a11y-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
+| 37 | activity | none | idle | 29 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | activity | plain | idle | 29 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | activity | plain | injecting | 29 | 29 | 0 | 0 | 0 | 0 | 29 |
+| 37 | activity | tool | idle | 29 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | activity | tool | injecting | 29 | 29 | 0 | 0 | 0 | 0 | 29 |
+| 37 | app-overlay | none | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | app-overlay | plain | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | app-overlay | plain | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
+| 37 | app-overlay | tool | idle | 30 | 0 | 0 | 0 | 0 | 0 | – |
+| 37 | app-overlay | tool | injecting | 30 | 0 | 0 | 0 | 0 | 0 | unknown |
 
 ## Finger on a protected control during injection
 
-| API | Order/injection at | Finger downs | Ended UP | Ended CANCEL | No end | Move arrived | Injected downs at window | Injected downs at control |
-|---|---|---|---|---|---|---|---|---|
-| 34 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 |
-| 34 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 |
-| 34 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 125 | 125 |
-| 34 | injection-first/elsewhere | 30 | 30 | 0 | 0 | 30 | 125 | 0 |
-| 35 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 |
-| 35 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 |
-| 35 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 212 | 212 |
-| 35 | injection-first/elsewhere | 30 | 30 | 0 | 0 | 30 | 210 | 0 |
-| 36 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 |
-| 36 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 |
-| 36 | injection-first/control | 30 | 0 | 30 | 0 | 0 | 240 | 0 |
-| 36 | injection-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 240 | 0 |
-| 37 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 |
-| 37 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 |
-| 37 | injection-first/control | 30 | 5 | 25 | 0 | 5 | 240 | 0 |
-| 37 | injection-first/elsewhere | 30 | 4 | 26 | 0 | 4 | 240 | 0 |
+| API | Order/injection at | Finger downs | Ended UP | Ended CANCEL | No end | Move arrived | Injected downs at window | Injected downs at control | Fingers outside the injection (not counted) |
+|---|---|---|---|---|---|---|---|---|---|
+| 34 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 | 0 |
+| 34 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
+| 34 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 125 | 125 | 0 |
+| 34 | injection-first/elsewhere | 30 | 30 | 0 | 0 | 30 | 125 | 0 | 0 |
+| 35 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 | 0 |
+| 35 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
+| 35 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 212 | 212 | 0 |
+| 35 | injection-first/elsewhere | 30 | 30 | 0 | 0 | 30 | 210 | 0 | 0 |
+| 36 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
+| 36 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
+| 36 | injection-first/control | 30 | 0 | 30 | 0 | 0 | 240 | 0 | 0 |
+| 36 | injection-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 240 | 0 | 0 |
+| 37 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
+| 37 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
+| 37 | injection-first/control | 30 | 5 | 25 | 0 | 5 | 240 | 0 | 0 |
+| 37 | injection-first/elsewhere | 30 | 4 | 26 | 0 | 4 | 240 | 0 | 0 |
 
 ## Assistive tools (compatibility observations, not rates)
 

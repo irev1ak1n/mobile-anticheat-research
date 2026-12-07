@@ -183,6 +183,17 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(analyze.coverage(self.folder, touches=10)["P8/hardware"]["verdict"], "delivered")
         self.assertEqual(analyze.coverage(self.folder)["P8/hardware"]["verdict"], "partial")
 
+    def test_fingers_that_missed_the_injection_are_not_counted(self):
+        header = "consumer,action,toolType,deviceId,flags,x,y,eventNs"
+        self.raw("residual_mixed_control", header, [
+            "window,DOWN,0,-1,0x800,1,1,1000000000", "window,UP,0,-1,0x800,1,1,2000000000",
+            "control,DOWN,1,6,0x0,1,1,1500000000", "control,CANCEL,1,6,0x20,1,1,1600000000",
+            "control,DOWN,1,6,0x0,1,1,9000000000", "control,UP,1,6,0x0,1,1,9100000000",
+        ])
+        cell = analyze.residual(self.folder)["mixed/control"]
+        self.assertEqual((cell["finger_downs"], cell["ended_cancel"], cell["ended_up"]), (1, 1, 0))
+        self.assertEqual(cell["outside_injection"], 1)
+
     def test_interference_splits_the_two_streams(self):
         write(self.folder, "interference_finger-first",
               [event("HARDWARE", tool="1", device="4"), event("HARDWARE", "CANCEL", tool="1", device="4"),
@@ -190,6 +201,18 @@ class AnalysisTest(unittest.TestCase):
         streams = analyze.interference(self.folder)["finger-first"]
         self.assertEqual(dict(streams["finger"]), {"DOWN": 1, "CANCEL": 1})
         self.assertEqual(dict(streams["injected"]), {"DOWN": 1})
+
+    def test_interference_ignores_a_finger_that_lifted_before_the_injection(self):
+        practice = [event("HARDWARE", action, tool="1", device="4") for action in ("DOWN", "UP")]
+        held = [event("HARDWARE", action, tool="1", device="4") for action in ("DOWN", "CANCEL")]
+        injected = event("ACCESSIBILITY_SERVICE")
+        for row in practice:
+            row["eventNs"] = "1000000000"
+        for row in [*held, injected]:
+            row["eventNs"] = "9000000000"
+        write(self.folder, "interference_finger-first", [*practice, held[0], injected, held[1]])
+        streams = analyze.interference(self.folder)["finger-first"]
+        self.assertEqual(dict(streams["finger"]), {"DOWN": 1, "CANCEL": 1})
 
     def raw(self, name, header, lines):
         (self.folder / f"{name}.csv").write_text("\n".join([header, *lines]) + "\n", encoding="utf-8")

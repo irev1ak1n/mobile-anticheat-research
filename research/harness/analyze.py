@@ -172,6 +172,16 @@ def prevention(folder):
     return matrix
 
 
+# On Android 14 and 15 the touch that cuts an injection off arrives a few tens of milliseconds after its last event.
+SLACK_NS = 100_000_000
+
+
+def injection_span(rows):
+    """When the injector's events began and ended in one session, or None if it sent nothing."""
+    times = [int(row["eventNs"]) for row in rows if row.get("toolType") == "0" and row.get("eventNs")]
+    return (min(times), max(times)) if times else None
+
+
 def untouched(rows):
     """Activations that no finger release on the control explains.
 
@@ -228,9 +238,20 @@ def interference(folder):
     result = {}
     for label, rows in sessions(folder, "interference_"):
         streams = {"finger": Counter(), "injected": Counter()}
-        for row in window(rows):
-            stream = "injected" if row["toolType"] == "0" else "finger"
-            streams[stream][row["action"]] += 1
+        events = window(rows)
+        injected = [int(row["eventNs"]) for row in events if row["toolType"] == "0"]
+        gesture = []
+        for row in events:
+            if row["toolType"] == "0":
+                streams["injected"][row["action"]] += 1
+                continue
+            gesture.append(row)
+            if row["action"] in ("UP", "CANCEL"):
+                # A finger that had lifted before the injector began was practice, not part of the experiment.
+                if not injected or int(row["eventNs"]) >= min(injected) - SLACK_NS:
+                    streams["finger"].update(event["action"] for event in gesture)
+                gesture = []
+        streams["finger"].update(event["action"] for event in gesture)
         result[label.split("_")[1]] = streams
     return result
 
@@ -340,7 +361,13 @@ def marked_touches(folder, sent=30):
         names = [row["action"].replace("ACTION_", "") for row in events]
         touches = [row for row, name in zip(events, names) if name == "DOWN"]
         marked = [row for row in touches if flags(row) & FLAG_ACCESSIBILITY]
+        # Overlay logs carry no times, so overlap with the injection is known only for the activity window.
+        during = None
+        if load == "injecting" and window_type == "activity":
+            span = injection_span([row for row in read_rows(path) if row["consumer"] == "window"])
+            during = sum(1 for row in touches if span and span[0] <= int(row["eventNs"]) <= span[1])
         result[label[4:]] = {
+            "during_injection": during,
             "window": window_type, "service": service, "load": load, "sent": sent,
             "downs": len(touches),
             "cancels": names.count("CANCEL"),
@@ -361,16 +388,23 @@ def residual(folder, trials=30):
             if row["consumer"] != "control" or row["toolType"] == "0":
                 continue
             if row["action"] == "DOWN":
-                current = {"moved": False, "end": "none"}
+                current = {"moved": False, "end": "none", "from": int(row["eventNs"]), "to": int(row["eventNs"])}
                 gestures.append(current)
             elif current and row["action"] == "MOVE":
                 current["moved"] = True
             elif current and row["action"] in ("UP", "CANCEL"):
                 current["end"] = row["action"]
+                current["to"] = int(row["eventNs"])
                 current = None
         _, order, place = label.split("_")
+        # Only a finger that was down while the injector was working says anything about the two together.
+        span = injection_span(rows)
+        overlapping = [g for g in gestures
+                       if span and g["from"] <= span[1] + SLACK_NS and g["to"] >= span[0] - SLACK_NS]
+        outside, gestures = len(gestures) - len(overlapping), overlapping
         result[f"{order}/{place}"] = {
             "trials": trials,
+            "outside_injection": outside,
             "finger_downs": len(gestures),
             "ended_up": sum(1 for g in gestures if g["end"] == "UP"),
             "ended_cancel": sum(1 for g in gestures if g["end"] == "CANCEL"),
@@ -609,16 +643,18 @@ def markdown(results):
 
     out += ["## Touchscreen touches by window, service and load", "", table(
         ["API", "Window", "Service", "Load", "Downs", "Cancels", "Marked 0x800", "Marked, no tool flag",
-         "Device -1", "Tool unknown"],
+         "Device -1", "Tool unknown", "Made during injection"],
         [[api, v["window"], v["service"], v["load"], v["downs"], v["cancels"], v["marked_0x800"],
-          v["marked_without_tool_flag"], v["device_minus_one"], v["tool_type_unknown"]]
+          v["marked_without_tool_flag"], v["device_minus_one"], v["tool_type_unknown"],
+          "–" if v["load"] != "injecting" else "unknown" if v["during_injection"] is None
+          else v["during_injection"]]
          for api in apis for v in results[api]["marked_touches"].values()])]
 
     out += ["## Finger on a protected control during injection", "", table(
         ["API", "Order/injection at", "Finger downs", "Ended UP", "Ended CANCEL", "No end", "Move arrived",
-         "Injected downs at window", "Injected downs at control"],
+         "Injected downs at window", "Injected downs at control", "Fingers outside the injection (not counted)"],
         [[api, name, v["finger_downs"], v["ended_up"], v["ended_cancel"], v["no_end"], v["move_arrived"],
-          v["injected_downs_at_window"], v["injected_downs_at_control"]]
+          v["injected_downs_at_window"], v["injected_downs_at_control"], v["outside_injection"]]
          for api in apis for name, v in results[api]["residual"].items()])]
 
     out += ["## Assistive tools (compatibility observations, not rates)", "", table(
