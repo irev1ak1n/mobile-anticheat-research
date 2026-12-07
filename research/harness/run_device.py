@@ -146,7 +146,7 @@ def preflight(device, dry_run):
 
 
 def installed(device, package):
-    return f"package:{package}\n" in device.shell(f"pm list packages {package}") + "\n"
+    return f"package:{package}\n" in device.shell(f"pm list packages --user 0 {package}") + "\n"
 
 
 def baseline(device, session, person, accessibility):
@@ -403,7 +403,7 @@ def main():
             for package in APKS:
                 if package == RAPIDFIRE and keep_rapidfire:
                     continue
-                device.call("uninstall", package, check=False)
+                device.call("uninstall", "--user", "0", package, check=False)
     print(f"\nData is in {data}. Analyse it with:")
     print(f"  python research/harness/analyze.py research/data/{arguments.run} research/results/{arguments.run}")
 

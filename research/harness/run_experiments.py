@@ -268,7 +268,7 @@ def metadata(device):
         "source_commit": commit.stdout.strip(),
         "uncommitted_changes": bool(dirty.stdout.strip()),
         "started": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "talkback_installed": "talkback" in device.shell("pm list packages").lower(),
+        "talkback_installed": "talkback" in device.shell("pm list packages --user 0").lower(),
     }
 
 

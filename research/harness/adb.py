@@ -60,7 +60,7 @@ class Device:
         return self.shell(f"getprop {name}").strip()
 
     def install(self, package):
-        self.call("install", "-r", "-t", str(REPOSITORY / APKS[package]), timeout=600)
+        self.call("install", "-r", "-t", "--user", "0", str(REPOSITORY / APKS[package]), timeout=600)
 
     def screen_size(self):
         width, height = re.findall(r"(\d+)x(\d+)", self.shell("wm size"))[-1]
@@ -119,7 +119,8 @@ class Device:
 
     def command(self, variant, name, **extras):
         """Sends a command to a test injector and returns its answer."""
-        parts = [f"am broadcast -n {INJECTORS[variant]}/dev.touchorigin.injector.CommandReceiver --es cmd {name}"]
+        parts = [f"am broadcast --user 0 -n {INJECTORS[variant]}/dev.touchorigin.injector.CommandReceiver "
+                 f"--es cmd {name}"]
         for key, value in extras.items():
             parts.append(f"--ei {key} {value}" if isinstance(value, int) else f"--es {key} {value}")
         output = self.shell(" ".join(parts))
