@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 import analyze
+import followup
 import check
 import stats
 from run_experiments import merge_meta
@@ -37,6 +38,19 @@ def write(folder, name, rows):
         writer = csv.DictWriter(handle, COLUMNS)
         writer.writeheader()
         writer.writerows(rows)
+
+
+class FollowupTest(unittest.TestCase):
+    def test_only_gestures_with_an_injected_event_inside_them_count(self):
+        def row(action, tool, ms, **extra):
+            return {"action": action, "toolType": tool, "eventNs": str(ms * 1_000_000), **extra}
+
+        activity = [row("DOWN", "0", 1100, consumer="window"), row("UP", "0", 1150, consumer="window")]
+        overlay = [row("ACTION_DOWN", "1", 1000), row("ACTION_UP", "1", 1600),
+                   row("ACTION_DOWN", "1", 5000), row("ACTION_UP", "1", 5600)]
+        result = followup.outcome(activity, overlay, "overlay", "activity")
+        self.assertEqual((result["gestures"], result["cancelled"], result["completed"]), (1, 0, 1))
+        self.assertEqual(result["injected_downs_activity"], 1)
 
 
 class StatisticsTest(unittest.TestCase):

@@ -18,13 +18,13 @@ class OverlayProbe(private val context: Context, private val type: Int) {
     fun show(y: Int, height: Int): String {
         hide()
         val log = File(context.filesDir, "overlay.csv")
-        log.writeText("action,toolType,deviceId,flags\n")
+        log.writeText("action,toolType,deviceId,flags,eventNs\n")
         val strip = View(context).apply {
             setBackgroundColor(0x553F51B5)
             setOnTouchListener { _, event ->
                 log.appendText(
                     "${MotionEvent.actionToString(event.actionMasked)},${event.getToolType(event.actionIndex)}," +
-                        "${event.deviceId},0x${Integer.toHexString(event.flags)}\n",
+                        "${event.deviceId},0x${Integer.toHexString(event.flags)},${event.eventTime * 1_000_000}\n",
                 )
                 true
             }

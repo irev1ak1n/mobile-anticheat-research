@@ -45,7 +45,7 @@ object OriginClassifier {
         }
     }
 
-    /** Android sets the tool flag on every injected CANCEL, whichever service sent the gesture. */
+    /** Android's injector can set the tool flag on its own CANCEL events, whichever service sent the gesture. */
     private fun isFromTool(record: TouchRecord) =
         record.action != Action.CANCEL && record.flags and FLAG_ACCESSIBILITY_TOOL != 0
 }
