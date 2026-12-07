@@ -290,12 +290,67 @@ Published work offers a starting point: a study of 1,519 adults measured tapping
 
 ### 7.4 Priority follow-ups
 
-1. Repeat F1 to F7 on a Galaxy S23 Ultra with One UI on Android 15 and 16.
+1. Repeat F1 to F7 on a Galaxy S24 Ultra (SM-S928U1) with its current One UI release.
 2. On Android 15, record real touches with a gesture-capable service enabled but idle. This tests the false-positive risk in section 6.1.
 3. Repeat section 5.1 on Android 16, with both a view-based and a native receiver.
 4. Request a Play Integrity app access risk verdict with RapidFire enabled and disabled.
 
-## 8. Evidence index
+## 8. Android behaviour by version
+
+Read from the `android14-release` to `android17-release` branches of [frameworks/base](https://android.googlesource.com/platform/frameworks/base/) and [frameworks/native](https://android.googlesource.com/platform/frameworks/native/) on 6 December 2026. Numbers are line numbers in those files and may move. Manufacturers can change any of this. **[AOSP]** throughout.
+
+`MEI` is `MotionEventInjector.java`, `AMS` is `AccessibilityManagerService.java`.
+
+| Behaviour | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|
+| Injected events have unknown tool type and pressure, size and precision of 1 (MEI) | 484-493 | 484-493 | 520-529 | 504-513 |
+| Device ID of injected events | virtual keyboard constant (-1) | same | same | virtual touchscreen constant |
+| Accessibility flag `0x800` added (`InputDispatcher.cpp`) | 4599 | 4882 | 4879 | 5049 |
+| Tool flag `0x1000` | none | none | 4883, only if a platform flag is on | 5053 |
+| Real touches passing through the injector (MEI `onMotionEvent`) | pending injection cancelled, **real event flagged** (118-139) | same | depends on two platform flags (121-152) | passed on unmodified (122-142) |
+| `0x800` is part of the signed subset (`Input.h`); `0x1000` is not | 112-113 | 127-128 | 142-143 | 257-260 |
+| Sensitive view drops non-tool injected touches (`View.onFilterTouchEventForSecurity`) | no (15699) | no (16484) | only if a platform flag is on (16674) | yes (17031) |
+| Cancellation of an injected gesture is marked tool-originated, whoever injected it (MEI) | no tool flag | no tool flag | only if a platform flag is on (349-362) | yes (336-346) |
+| Enabled services listed without package-visibility filtering (AMS) | 1274 | 1339 | 1493 | 1824 |
+| Injector active while a gesture-capable service is enabled (AMS) | 2590 | 2959 | 3166 | 3617 |
+
+Further points:
+
+- On Android 17, `View.dispatchTouchEvent` (16932) applies the filter before any touch listener and reports a dropped event as not handled.
+- A view is sensitive if it says so, if it sets `filterTouchesWhenObscured`, or if its parent is sensitive (`View.calculateAccessibilityDataSensitive`, 16184 on Android 17).
+- `ViewRootImpl` offers an event to a window's native input queue before the view hierarchy (Android 17: 8510-8540), and `NativeActivity` takes that queue (`NativeActivity.java:133-134`). The view filter therefore should not protect input that native code reads from the queue.
+- On Android 14, `InputDispatcher.cpp` cancels one device's gesture when another device touches the same window (around 2672-2698). The same code was not found in the later branches.
+- The NDK exposes device ID, flags and tool type (`android/input.h`); converting a native event for verification needs API 35.
+
+## 9. Prior work and novelty
+
+The full comparison, with how closely each source was read, is in [research/PRIOR_ART_REVIEW.md](research/PRIOR_ART_REVIEW.md). In short:
+
+| Finding here | Earlier work | Status |
+|---|---|---|
+| Accessibility flag, virtual device and unknown tool type mark injected taps | [Alibaba Cloud, 2026](https://www.alibabacloud.com/blog/when-ai-agents-take-over-phones-how-to-monitor-on-mobile-devices_603012); [e-Garcia/botlab](https://github.com/e-Garcia/botlab); a comment in AOSP itself | Replication |
+| Gesture-capable services are visible to any app | Same two | Replication |
+| Constant timing and position reveal simple auto-clickers | [Kim and Lee, 2015](https://koreascience.or.kr/article/JAKO201533678768401.page); [Wong and Yiu, 2019](https://isyou.info/jowua/papers/jowua-v10n3-4.pdf); [iCreate-Impact/InputGuard](https://github.com/iCreate-Impact/InputGuard) | Replication |
+| Injected gestures cancel the user's touches | [`dispatchGesture` reference](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService) | Confirmation of documented behaviour |
+| Sensitive views reject non-tool injected touches | [Google, December 2025](https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html) | Confirmation of documented behaviour |
+| Real touches can carry the same markers | [A third-party Android 13 log](https://github.com/ccch1mneyyy/dsh-Go/issues/296) | Reported before, anecdotally |
+
+Possible contributions are measurements, not mechanisms: which game input paths the platform protection covers, when legitimate input is marked, what blocking does to the player and to assistive tools, and how the cancel events of an injected gesture are labelled. For each, the accurate statement is **not found in a targeted search**. No citation chasing, database search or patent search was done, so none should be called new.
+
+Behaviour-only detection should not be presented as a fallback: a [2026 preprint](https://arxiv.org/abs/2608.30038) reports that behavioural detectors often accept input from a privileged executor (abstract only read).
+
+## 10. What is publicly known about PUBG Mobile's anti-cheat
+
+| Source | What it says |
+|---|---|
+| [Device ban announcement, 2021](https://www.pubgmobile.com/webplat/info/news_version3/35372/60662/60663/60724/60725/60727/m22521/202112/906608.shtml) | A device on which the system finds cheating is permanently banned |
+| [Anti-cheating notice, 2020](https://www.pubgmobile.com/webplat/info/news_version3/35372/57705/57706/57821/57822/57823/m22591/202009/870829.shtml) | A modified Android client was detected by static and dynamic analysis, and its users were banned |
+| [Weekly ban report on X](https://x.com/PUBGMOBILE/status/2012404522002604414) | Counts of banned accounts and devices (seen as a search excerpt only) |
+| [Tencent ACE documentation](https://www.tencentcloud.com/document/product/1018/30303), updated June 2026 | Tencent's commercial product detects modifiers, speed hacks, virtual environments and debugging, and hardens game files |
+
+None of these mentions accessibility services, injected touches, auto-clickers or touch triggers. The ACE pages do not say what PUBG Mobile uses. A targeted search found no official statement on how PUBG Mobile treats input automation; this says nothing about what it detects.
+
+## 11. Evidence index
 
 | Finding | Repository evidence | Android evidence |
 |---|---|---|
@@ -313,7 +368,7 @@ Android line numbers refer to the `android15-release` and `android16-release` br
 
 Raw event logs are not included in the repository. Appendix A describes how to regenerate them.
 
-## 9. Technical limitations
+## 12. Technical limitations
 
 - One emulator and one Android version were measured. Samsung may change any of this behaviour.
 - Android 15 and 16 conclusions come from reading source. The state of platform flags on retail devices is unknown.
@@ -323,7 +378,7 @@ Raw event logs are not included in the repository. Appendix A describes how to r
 - The markers apply to input injected through accessibility services. Other methods need separate study.
 - Any client-side check can be tampered with on a compromised device, so results should be combined with server-side evidence and device integrity.
 
-## 10. Responsible disclosure
+## 13. Responsible disclosure
 
 This is **not a vulnerability in PUBG Mobile**. RapidFire uses a documented Android API, and no game protection was tested or bypassed. The report is best submitted as detection and hardening advice.
 
