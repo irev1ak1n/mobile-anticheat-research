@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What Android's protection against injected touches covers</title>
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+
+<h1>What Android's protection against accessibility-injected touches covers: measurements on Android 14 to 17 for touch-controlled games</h1>
+<p class="byline">[Author name and affiliation] · Technical report, draft of 7 December 2026 · Not peer reviewed</p>
+
+<div class="abstract">
+<p><b>Abstract.</b> An ordinary Android app with an accessibility service can generate taps, which makes it usable as an auto-fire trigger in games. Android marks such taps and, from Android 16, can reject them at views marked as sensitive. We measured what these defences do on Android 14 to 17 emulator images and one Galaxy S24 Ultra, using purpose-built test apps. On Android 16 and 17 the protection rejected injected taps at view-based input paths but not at an <code>Activity.dispatchTouchEvent</code> override, at parent and Activity fallback handlers, or in a native input queue. A rejected tap still cancelled the user's own touch in the same window. On the Android 14 and 15 images, real touches carried the accessibility marker whenever a gesture-capable service was enabled, so that marker alone cannot identify injection. The data are mostly scripted input on emulators, with one phone used by one person. We report no detection accuracy and tested no game.</p>
+</div>
+
+<h2>1. Introduction</h2>
+<p><code>AccessibilityService.dispatchGesture</code> lets an app without root place touches on whatever is on screen. Assistive tools depend on this. The same call can repeat taps on a game's fire button far faster and more regularly than a finger.</p>
+<p>The markers Android puts on such events, and the platform setting that rejects them, are documented or already described by others. What a game developer needs to know is narrower: whether the setting covers the way <i>their</i> code reads touches, whether the markers ever appear on real touches, and what happens to the player while another app injects. This report measures those three things.</p>
+<p>Our observations, none of which we found published as measurements in a targeted search (section 7), are:</p>
+<ol>
+<li><b>Coverage by input path.</b> The sensitive-view filter did not apply to three ways of reading touches that game code can use.</li>
+<li><b>Side effect of a rejected tap.</b> The user's own gesture in the same window was still cancelled.</li>
+<li><b>A condition for false positives.</b> Which versions marked real touches, with an idle service enabled.</li>
+<li><b>A labelling pitfall.</b> Cancel events from a service that is not an accessibility tool carried the tool flag.</li>
+</ol>
+<p>That injected gestures cancel touches in progress is documented behaviour. We claim only the measurements, on the builds tested.</p>
+
+<h2>2. Background</h2>
+<p>A gesture passed to <code>dispatchGesture</code> is turned into motion events by <code>MotionEventInjector</code> in the system server, which gives them an unknown tool type. The input dispatcher marks them with a flag, <code>0x800</code>, that is not part of the public SDK. Android 16 added a second hidden flag, <code>0x1000</code>, for events from a service that declares <code>isAccessibilityTool</code>.</p>
+<p>Since Android 14 a view can be marked <code>accessibilityDataSensitive</code>, which hides it from services that are not declared tools. From Android 16 the platform also documents that their injected touches are rejected [1]. The rejection happens inside the view hierarchy, in <code>View.onFilterTouchEventForSecurity</code>. It is therefore a property of how an app dispatches an event, not of whether the app receives it (Figure 1).</p>
+<figure class="narrow"><img src="figures/fig1_pipeline.svg" alt="Input pipeline from finger or accessibility service to three places an app can read touches">
+<figcaption>Figure 1. Where the protection sits. Based on reading Android source and confirmed by the coverage measurements.</figcaption></figure>
+
+<h2>3. Threat model and scope</h2>
+<p><b>Adversary:</b> an ordinary app on an unrooted device, enabled by the user as an accessibility service, injecting taps with <code>dispatchGesture</code> or activating controls with accessibility actions. <b>Defender:</b> an unprivileged game process.</p>
+<p><b>Out of scope:</b> root, modified or hooked game clients, kernel or USB input devices, hardware triggers, screen-reading bots and network attacks. <code>adb shell input</code> appears only as a contrast source. All input went to our own test apps. No game was installed or tested, and no method of avoiding detection was developed or tried.</p>
+
+<h2>4. Method</h2>
+<h3>4.1 Apps</h3>
+<ul>
+<li>A detector app with no permissions that logs every motion event, can block by origin, and contains one activity per input path.</li>
+<li>Two test injectors, identical except that one declares itself an accessibility tool.</li>
+<li>An auto-fire app from the same project, which is not declared a tool. On the phone this was the copy already installed.</li>
+</ul>
+<h3>4.2 Devices</h3>
+<table>
+<tr><th>Device</th><th>Android</th><th>Touch input</th><th>Repetition</th></tr>
+<tr><td>Google APIs x86_64 emulator images, 60 Hz, one at a time</td><td>14, 15, 16, 17</td><td>Scripted, written to the emulator's kernel touch device</td><td>Mostly 3 sessions of 30 per condition</td></tr>
+<tr><td>Galaxy S24 Ultra SM-S928U1, One UI 8.5, patch of 5 September 2026, 120 Hz</td><td>16</td><td>One person</td><td>Mostly 1 session per condition</td></tr>
+</table>
+<h3>4.3 Experiments</h3>
+<table>
+<tr><th>Question</th><th>Design on each emulator version</th></tr>
+<tr><td>Markers</td><td>100 touch-downs per injector, 12 auto-fire sessions, 50 from <code>adb</code>, 400 from the touchscreen with no, tool, non-tool or auto-fire service idle</td></tr>
+<tr><td>Coverage</td><td>8 receivers × 4 input sources × 3 sessions of 30</td></tr>
+<tr><td>Blocking</td><td>3 sessions of 30 per source and guard</td></tr>
+<tr><td>Cancellation</td><td>4 conditions of 30: finger first or injection first, aimed at the protected control or elsewhere</td></tr>
+<tr><td>Window scope (follow-up)</td><td>10 conditions of 30: finger on an activity or on an overlay window, injection into either or none</td></tr>
+<tr><td>Actions without touch</td><td>5 per cell with <code>ACTION_CLICK</code></td></tr>
+<tr><td>Performance</td><td>3 bursts of 1,000 injected taps, 4 ms apart</td></tr>
+</table>
+<p>Predictions for the coverage matrix were written before the main run. The window-scope experiment was added afterwards, to give the cancellation result a matched control without injection.</p>
+<h3>4.4 Analysis and checks</h3>
+<p>Results are counts. Events within a session are not independent and the input is scripted or from one person, so we give no confidence intervals, significance tests or error rates. A cancellation is counted only for gestures that overlapped injected events, allowing 100 ms. The headline figures were recomputed from the raw logs by a second script that shares no code with the main analysis.</p>
+
+<h2>5. Results</h2>
+<h3>5.1 Coverage of the protection by input path</h3>
+<figure><img src="figures/fig2_coverage.svg" alt="Matrix of input path against Android version showing where injected taps were blocked or reached">
+<figcaption>Figure 2. Injected taps from the non-tool injector with the protection set. P1 to P9 name the test receivers; P7, a Jetpack GameActivity receiver, was not built.</figcaption></figure>
+<p>On Android 16, 17 and the phone, the protection held at a view, at a <code>SurfaceView</code> with a touch listener, when set on a parent, and when implied by <code>filterTouchesWhenObscured</code>. It did not hold in three cases:</p>
+<ul>
+<li><b>Dispatch override.</b> <code>Activity.dispatchTouchEvent</code> runs before any view. The same log point served as an internal control: it recorded every tap while the protected view received none.</li>
+<li><b>Fallback handlers.</b> A protected child refuses the event, which Android then offers to its parent and to <code>Activity.onTouchEvent</code>. Both received every tap.</li>
+<li><b>Native input queue.</b> A <code>NativeActivity</code> receives events without view dispatch. Marking its decor view had no effect.</li>
+</ul>
+<p>Taps from the declared tool, and real touches, reached every consumer. On Android 14 and 15 the setting rejected no injected touch. We read the three cases as limits that follow from Android's dispatch order, not as a platform defect.</p>
+
+<h3>5.2 The player's own touch</h3>
+<figure><img src="figures/fig3_cancellation.svg" alt="Bar chart of finger gestures cancelled during injection by Android version">
+<figcaption>Figure 3. The finger was on a control with the protection set.</figcaption></figure>
+<p>A finger already down was cancelled in every trial on every version. A finger put down during injection was cancelled on Android 16 in every trial, on 17 in 51 of 60, and on the phone in 17 of 17. On 14 and 15 it was not cancelled; there the new touch ended the injected gesture.</p>
+<p>On 16, 17 and the phone no injected tap reached the protected control, and the finger was cancelled anyway. Finger-gesture cancellations coincided with an injected touch-down, mostly within a millisecond. In sessions without injection, 0 of 760 touches per emulator version were cancelled.</p>
+<!--F1-->
+
+<h3>5.3 Markers, and when they appear on real touches</h3>
+<table>
+<caption>Table 1. Properties by source.</caption>
+<tr><th>Property</th><th>Injected through accessibility</th><th>Emulator touchscreen</th><th><code>adb shell input</code></th></tr>
+<tr><td>Flag <code>0x800</code></td><td>Always</td><td>On 14 and 15 while a gesture service is enabled; otherwise never</td><td>Never</td></tr>
+<tr><td>Tool type</td><td>Unknown</td><td>Finger</td><td>Finger</td></tr>
+<tr><td>Device ID</td><td>−1</td><td>4 or 12, by image</td><td>−1</td></tr>
+<tr><td>Event times</td><td>Whole milliseconds</td><td>Mostly not aligned</td><td>Whole milliseconds</td></tr>
+</table>
+<table>
+<caption>Table 2. Touch-downs matched by a rule. “Flag and tool” is <code>0x800</code> with unknown tool type.</caption>
+<tr><th>Build</th><th class="n">Injected, flag and tool</th><th class="n">Real, flag and tool</th><th class="n">Real, flag alone, service on</th><th class="n">Real, flag alone, no service</th></tr>
+<tr><td>Android 14</td><td class="n">1476/1476</td><td class="n">0/400</td><td class="n">300/300</td><td class="n">0/100</td></tr>
+<tr><td>Android 15</td><td class="n">2821/2821</td><td class="n">0/400</td><td class="n">300/300</td><td class="n">0/100</td></tr>
+<tr><td>Android 16</td><td class="n">2763/2763</td><td class="n">0/400</td><td class="n">0/300</td><td class="n">0/100</td></tr>
+<tr><td>Android 17</td><td class="n">2743/2743</td><td class="n">0/400</td><td class="n">0/300</td><td class="n">0/100</td></tr>
+<tr><td>S24 Ultra</td><td class="n">4712/4712</td><td class="n">0/256</td><td class="n" colspan="2">0/256 in all</td></tr>
+</table>
+<p>The markers are set by the platform, so Table 2 shows that the platform behaved consistently, not that a detector is accurate against an adversary. The rule does not match <code>adb</code> input, which has no flag and reports a finger. Counting every event in those sessions, not only touch-downs, all 210 were marked with an idle non-tool, tool or auto-fire service on Android 14 and 15, and none on 16 or 17. On the phone, 0 of 587 and 0 of 554 events were marked with an idle injector and the auto-fire app. The Android source for 14 and 15 adds the flag to real events that pass through the injector; Android 16 keeps that path behind platform flags, so other builds of 16 may differ.</p>
+<p><code>InputManager.verifyInputEvent</code> returned the same flag and device ID as the event for every event checked (3,839 to 6,534 per emulator version and 9,995 on the phone). It confirms what the system set, so a verified flag on a real Android 14 touch is still a real touch.</p>
+
+<h3>5.4 Blocking compared</h3>
+<table>
+<caption>Table 3. Touch-downs reaching the protected control, of 90 that reached its window (emulators).</caption>
+<tr><th>Source and guard</th><th class="n">14</th><th class="n">15</th><th class="n">16</th><th class="n">17</th></tr>
+<tr><td>Non-tool injector, none</td><td class="n">90</td><td class="n">90</td><td class="n">90</td><td class="n">90</td></tr>
+<tr><td>Non-tool injector, platform protection</td><td class="n">90</td><td class="n">90</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Non-tool injector, app filter</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td>Tool injector, platform protection or app filter</td><td class="n">90</td><td class="n">90</td><td class="n">90</td><td class="n">90</td></tr>
+<tr><td><code>adb</code>, platform protection or app filter</td><td class="n">90</td><td class="n">90</td><td class="n">90</td><td class="n">90</td></tr>
+<tr><td>Touchscreen, any guard</td><td class="n">90</td><td class="n">90</td><td class="n">90</td><td class="n">90</td></tr>
+</table>
+<p>The app filter drops non-tool injected touches. Where no tool flag exists (14 and 15) it must infer the source from the enabled services, so with one non-tool service enabled it also blocked the tool injector (0 of 30, against 30 of 30 on 16 and 17).</p>
+<p><b>Activation without touch.</b> <code>ACTION_CLICK</code> produces no motion event, so touch filtering cannot see it. The platform protection stopped it for the non-tool service on all four versions (0 of 5; 5 of 5 with no guard or with a touch filter) and allowed the tool.</p>
+
+<h3>5.5 Further observations</h3>
+<ul>
+<li><b>Tool flag on cancels.</b> On 16, 17 and the phone, every cancel the auto-fire app's own injector sent carried <code>0x1000</code> although the service is not a tool (8, 5 and 1 events). On 14 and 15 none did. Android source marks an injector's cancellation as tool-originated whoever injected it.</li>
+<li><b>Regularity.</b> Press time and position were constant and most intervals equalled the configured period. Auto-fire sessions with at least 20 taps were all classed machine-regular; the person's four tapping sessions on the phone were not. The thresholds were never tested against a human population, so no accuracy follows.</li>
+<li><b>Cost.</b> Classification took microseconds (Figure 5). Verification took milliseconds on emulators and a median of 190 µs on the phone.</li>
+</ul>
+<figure><img src="figures/fig5_latency.svg" alt="Median, 95th and 99th percentile classification time by Android version">
+<figcaption>Figure 5. Rare long values, up to 98 ms, were also seen and not explained.</figcaption></figure>
+
+<h2>6. Implications for defenders</h2>
+<ol>
+<li>Mark the control sensitive, then test the path your input actually takes. Do not assume coverage for engines or input libraries.</li>
+<li>Where the protection does not reach, and on Android 14 and 15, check <code>0x800</code> together with unknown tool type. Never use the flag alone.</li>
+<li>Neutralise injected taps before considering penalties. Check separately for action-based activation.</li>
+<li>Expect cancelled player gestures even when blocking works, and do not trust the tool flag on a cancel.</li>
+<li>Test with assistive-technology users first. We tested none.</li>
+</ol>
+
+<h2>7. Related work</h2>
+<p>Touch-based macro detection has been studied from event properties and click dispersion [2, 3]. The accessibility flag, service listing and related signals are described in a vendor article and in open-source code, without measurements [4, 5]; a third-party bug report logs real touches carrying the flag on one Android 13 phone [6]. Google documents the sensitive-view protection [1, 7] and that dispatching a gesture cancels the user's [8]. A project's issue tracker also discusses that cancellation, without measurements [9]. A 2026 preprint reports that behavioural detectors often accept input forged by a privileged executor [10], which is one reason we do not present timing analysis as a fallback.</p>
+<p>This was a targeted web search, not a systematic review, and no citation chasing or patent search was done. We therefore say only that we did not find these measurements, not that they are new.</p>
+
+<h2>8. Limitations</h2>
+<ul>
+<li>Mostly emulator images with scripted input. One phone model and build, one person.</li>
+<li>No assistive technology. “Tool” means a test app that declares itself one.</li>
+<li>No game, game engine or Jetpack GameActivity. The native receiver is a minimal <code>NativeActivity</code>.</li>
+<li>Samples within a session are not independent; most conditions ran in one session block on one boot.</li>
+<li>Android 16 behaviour depends on platform flags whose state on other retail builds is unknown.</li>
+<li>Some contacts (35 and 56 of 1,260 on the 14 and 17 images) never reached the test window, protected or not, for reasons not identified.</li>
+<li>The markers concern accessibility injection only. Other automation methods need separate study, and client-side checks can be tampered with.</li>
+<li>No false-positive rate, detection accuracy or vulnerability in any game is claimed or implied.</li>
+</ul>
+
+<h2>9. Conclusion</h2>
+<p>Android's protection against accessibility-injected touches worked where an event passed through the view hierarchy, on the Android 16 and 17 builds tested, and not elsewhere. It did not undo the effect of injection on the player's own touch. A developer relying on it should test their own input path; a developer relying on the event markers should require more than the accessibility flag.</p>
+
+<h2>Availability</h2>
+<p>[To be completed by the author: where the test apps, harness, raw logs and analysis scripts can be obtained.]</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>Android Developers, “Tapjacking”. https://developer.android.com/privacy-and-security/risks/tapjacking</li>
+<li>Kim and Lee, macro detection from touch events, J. KIISC 25(5), 2015. https://koreascience.or.kr/article/JAKO201533678768401.page</li>
+<li>Wong and Yiu, auto-clicker detection in mobile games, JoWUA 10(3), 2019. https://isyou.info/jowua/papers/jowua-v10n3-4.pdf</li>
+<li>Alibaba Cloud, “When AI agents take over phones”, 2026. https://www.alibabacloud.com/blog/when-ai-agents-take-over-phones-how-to-monitor-on-mobile-devices_603012</li>
+<li>e-Garcia, botlab, 2026. https://github.com/e-Garcia/botlab</li>
+<li>dsh-Go issue 296. https://github.com/ccch1mneyyy/dsh-Go/issues/296</li>
+<li>Google, “Enhancing Android security: stop malware”, December 2025. https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html</li>
+<li>Android Developers, <code>AccessibilityService</code> reference. https://developer.android.com/reference/android/accessibilityservice/AccessibilityService</li>
+<li>FGA-Modified issue 119, 2026. https://github.com/puruuun/FGA-Modified/issues/119</li>
+<li>Wang et al., ActReal, arXiv:2608.30038, 2026 (abstract consulted). https://arxiv.org/abs/2608.30038</li>
+</ol>
+</body>
+</html>

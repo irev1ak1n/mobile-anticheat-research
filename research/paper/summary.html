@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accessibility auto-fire on Android: executive summary</title>
+<link rel="stylesheet" href="print.css">
+<style>
+  body { font-size: 9.8pt; }
+  h1 { font-size: 16pt; }
+  h2 { margin: 10pt 0 4pt; }
+  .page2 { break-before: page; }
+  .lead { font-size: 10.6pt; border-left: 3px solid #257de0; padding-left: 8pt; }
+  figure { margin: 6pt 0; }
+</style>
+</head>
+<body>
+
+<h1>Accessibility auto-fire on Android: what the built-in defences cover, and what they leave to the game</h1>
+<p class="byline">Executive summary for mobile game security teams · 7 December 2026 · [Author name and contact]</p>
+
+<p class="lead">An ordinary app, with no root, can tap a game's fire button through Android's accessibility service. Android can reject those taps from Android 16, but only along some of the paths a game can use to read touches, and rejecting them does not spare the player's own touch.</p>
+
+<h2>What was done</h2>
+<p>We built test apps and measured Android 14, 15, 16 and 17 emulator images and one Galaxy S24 Ultra (Android 16). Input was scripted on emulators and made by one person on the phone. <b>No game was tested, no anti-cheat was probed or bypassed, and nothing here is a vulnerability in any particular game.</b></p>
+
+<h2>Four things worth knowing</h2>
+<h3>1. The platform protection does not cover every input path</h3>
+<p>With a control marked <code>accessibilityDataSensitive</code>, injected taps from an app that is not a declared accessibility tool were rejected at views on Android 16 and 17, but still reached an <code>Activity.dispatchTouchEvent</code> override, parent and Activity fallback handlers, and native code reading the input queue. On Android 14 and 15 no injected touch was rejected.</p>
+<figure><img src="figures/fig2_coverage.svg" alt="Matrix of input path against Android version showing where injected taps were blocked or reached"></figure>
+
+<h3>2. Rejecting the tap does not protect the player's touch</h3>
+<p>On Android 16, 17 and the phone, no rejected tap acted on the control, yet the user's own gesture in the same window was still cancelled: always when already held (120 of 120 emulator trials on 16 and 17), and in most or all trials when begun during injection (111 of 120 on emulators, 17 of 17 on the phone). That injection cancels touches is documented by Android; that filtering does not prevent it is what we measured.</p>
+<!--F1-->
+
+<div class="page2">
+<h3>3. One popular marker is unsafe on older versions</h3>
+<p>Injected events carry a hidden accessibility flag. On the Android 14 and 15 images, <b>real touches carried it too</b> whenever any gesture-capable service was enabled, even one doing nothing (all 300 touch-downs recorded that way; none of 100 with no service). A rule that bans on this flag would hit legitimate players. The flag combined with an unknown tool type matched every accessibility-injected touch-down and no real one in these tests. That reflects how the platform labels events; it is not a measured accuracy against someone trying to evade.</p>
+
+<h3>4. Two traps for implementers</h3>
+<ul>
+<li>A control can be activated through accessibility with <b>no touch event at all</b>. Touch filtering cannot see it; the platform setting stopped it for non-tool services.</li>
+<li>On Android 16, 17 and the phone, cancel events from a service that is <b>not</b> a declared tool carried the "tool" flag. Code that trusts that flag on any event will misread them.</li>
+</ul>
+
+<h2>What to do</h2>
+<table>
+<tr><th style="width:34%">Action</th><th>Detail</th></tr>
+<tr><td>Mark sensitive controls</td><td>Set <code>accessibilityDataSensitive</code> on the fire control (API 34 and later). It rejects injected touches only from Android 16.</td></tr>
+<tr><td>Test your real input path</td><td>Run a small non-tool test service against your own build and count what reaches game logic. Engines were not tested; assume nothing.</td></tr>
+<tr><td>Check events yourself where needed</td><td>Flag <code>0x800</code> <b>and</b> unknown tool type. Never the flag alone. Make sure your input layer keeps both.</td></tr>
+<tr><td>Neutralise, then corroborate</td><td>Ignore the injected tap. Do not penalise for one event, an enabled service or fast tapping.</td></tr>
+<tr><td>Handle cancels deliberately</td><td>Release held inputs without acting. A cancel coinciding with a virtual-device tap is worth logging.</td></tr>
+<tr><td>Protect accessibility users</td><td>Test assistive tools first, log before blocking, offer an appeal route.</td></tr>
+</table>
+
+<h2>How far to trust this</h2>
+<ul>
+<li>Mostly emulators; one phone, one person; no assistive technology; no game engine.</li>
+<li>Counts of events from a few sessions, not independent trials: no error rates or detection accuracy are claimed.</li>
+<li>Covers accessibility injection only, not root, modified clients, external input devices or hardware triggers.</li>
+<li>The markers and the protection are documented or previously described by others. We did not find the coverage, side-effect and labelling measurements in a targeted search; that search was not systematic.</li>
+</ul>
+
+<h2>Available on request</h2>
+<p>Full technical report, implementation recommendations with code, test applications and raw logs. [Author to confirm what may be shared, and how.]</p>
+</div>
+</body>
+</html>
