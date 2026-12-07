@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InputGuard</string>
+    <string name="target_label">Test target</string>
+    <string name="mode_observe">Observe</string>
+    <string name="mode_block_untrusted">Block non-tool accessibility</string>
+    <string name="mode_block_synthetic">Block all synthetic</string>
+    <string name="platform_protection">Android sensitive-view protection</string>
+    <string name="reset">Reset</string>
+    <string name="save">Save log</string>
+    <string name="saved">Saved %s</string>
+</resources>
