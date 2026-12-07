@@ -4,7 +4,7 @@
 
 Deliberately shares no code with `harness/analyze.py` and ignores the app's own `origin` column wherever a rule can be
 evaluated from the raw event fields, so that agreement between the two means something. Writes `audit.json` next to
-this file. The runs read are `data/e1` (emulators) and `data/s24u-1` (Galaxy S24 Ultra).
+this file. The runs read are `data/e1` (emulators), `data/s24u-1` (Galaxy S24 Ultra) and the follow-up `data/f1`.
 """
 
 import csv
@@ -254,6 +254,27 @@ def performance(folder):
             "max": round(later[-1], 1), "first_event_median": round(sorted(first)[len(first) // 2], 1)}
 
 
+def window_scope(folder):
+    """The follow-up, recounted with a stricter rule than `followup.py`: an injected event must fall inside the
+    gesture, with no allowance. Counts are [cancelled, gestures] by whether injection reached the finger's window."""
+    out = defaultdict(lambda: [0, 0])
+    for name in sorted(os.listdir(full(folder))):
+        if not (name.startswith("x_") and name.endswith(".overlay.csv")):
+            continue
+        _, finger, target, _ = name[: -len(".overlay.csv")].split("_")
+        activity = [r for r in read(folder / (name[: -len(".overlay.csv")] + ".csv")) if r["consumer"] == "window"]
+        overlay = read(folder / name)
+        injected = [int(r["eventNs"]) for r in activity + overlay if r["toolType"] == "0"]
+        rows = activity if finger == "activity" else overlay
+        mine = gestures([dict(r, consumer="w", action=r["action"].replace("ACTION_", "")) for r in rows], "w")
+        if target != "none":
+            mine = [g for g in mine if any(g[0] <= at <= g[1] for at in injected)]
+        case = "no injection" if target == "none" else "same window" if target == finger else "other window"
+        out[case][0] += sum(g[2] == "CANCEL" for g in mine)
+        out[case][1] += len(mine)
+    return out
+
+
 def main():
     result = {}
     for run, apis in RUNS.items():
@@ -274,6 +295,8 @@ def main():
                 "cancel_flags": cancel_flags(folder),
                 "performance": performance(folder),
             }
+    for folder in sorted((DATA / "f1").glob("api*")):
+        result[f"f1/{folder.name}"] = {"window_scope": window_scope(folder)}
     (HERE / "audit.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8",
                                      newline="\n")
     return result

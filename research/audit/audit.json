@@ -3413,6 +3413,38 @@
    6383
   ]
  },
+ "f1/api36": {
+  "window_scope": {
+   "no injection": [
+    0,
+    60
+   ],
+   "other window": [
+    0,
+    120
+   ],
+   "same window": [
+    115,
+    119
+   ]
+  }
+ },
+ "f1/api37": {
+  "window_scope": {
+   "no injection": [
+    0,
+    60
+   ],
+   "other window": [
+    0,
+    102
+   ],
+   "same window": [
+    116,
+    117
+   ]
+  }
+ },
  "s24u-1/api36": {
   "actions": {},
   "blocking": {
