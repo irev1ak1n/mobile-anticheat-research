@@ -8,12 +8,22 @@ import android.os.HandlerThread
 import android.os.Process
 import android.view.accessibility.AccessibilityEvent
 import dev.rapidfire.diagnostics.SessionRecorder
+import dev.rapidfire.engine.TapEngine
+import dev.rapidfire.overlay.TriggerOverlay
 import dev.rapidfire.settings.TriggerSettings
 
+/**
+ * Hosts the overlay and the tap engine on a dedicated high-priority thread, so work on the main
+ * thread cannot delay a release.
+ *
+ * The system stores the enabled service by class name: renaming or moving this class disables it
+ * for existing users.
+ */
 class FireService : AccessibilityService() {
 
     private var inputThread: HandlerThread? = null
     private var inputHandler: Handler? = null
+    @Volatile private var overlay: TriggerOverlay? = null
 
     override fun onServiceConnected() {
         TriggerSettings.load(this)
@@ -28,6 +38,10 @@ class FireService : AccessibilityService() {
         val handler = Handler(thread.looper)
         inputThread = thread
         inputHandler = handler
+        handler.post {
+            val engine = TapEngine(this, handler)
+            overlay = TriggerOverlay(this, engine).also { it.refresh() }
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) = Unit
@@ -49,7 +63,11 @@ class FireService : AccessibilityService() {
         val handler = inputHandler
         inputThread = null
         inputHandler = null
-        handler?.post { thread.quitSafely() }
+        handler?.post {
+            overlay?.remove()
+            overlay = null
+            thread.quitSafely()
+        }
     }
 
     private val Configuration.isLandscape get() = orientation == Configuration.ORIENTATION_LANDSCAPE
