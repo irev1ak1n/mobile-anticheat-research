@@ -976,7 +976,9 @@
         "move_arrived": 9,
         "no_end": 0,
         "outside_injection": 1,
-        "trials": 10
+        "trials": 10,
+        "with_injected_down": 9,
+        "with_injected_down_cancelled": 9
       },
       "mixed/elsewhere": {
         "ended_cancel": 8,
@@ -987,7 +989,9 @@
         "move_arrived": 8,
         "no_end": 0,
         "outside_injection": 2,
-        "trials": 10
+        "trials": 10,
+        "with_injected_down": 8,
+        "with_injected_down_cancelled": 8
       }
     },
     "timing": {

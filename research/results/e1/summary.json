@@ -1419,7 +1419,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "finger-first/elsewhere": {
         "ended_cancel": 30,
@@ -1430,7 +1432,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "injection-first/control": {
         "ended_cancel": 0,
@@ -1441,7 +1445,9 @@
         "move_arrived": 30,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
       },
       "injection-first/elsewhere": {
         "ended_cancel": 0,
@@ -1452,7 +1458,9 @@
         "move_arrived": 30,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
       }
     },
     "timing": {
@@ -2925,7 +2933,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "finger-first/elsewhere": {
         "ended_cancel": 30,
@@ -2936,7 +2946,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "injection-first/control": {
         "ended_cancel": 0,
@@ -2947,18 +2959,22 @@
         "move_arrived": 30,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
       },
       "injection-first/elsewhere": {
         "ended_cancel": 0,
-        "ended_up": 30,
-        "finger_downs": 30,
+        "ended_up": 29,
+        "finger_downs": 29,
         "injected_downs_at_control": 0,
         "injected_downs_at_window": 210,
-        "move_arrived": 30,
+        "move_arrived": 29,
         "no_end": 0,
-        "outside_injection": 0,
-        "trials": 30
+        "outside_injection": 1,
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
       }
     },
     "timing": {
@@ -4429,7 +4445,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "finger-first/elsewhere": {
         "ended_cancel": 30,
@@ -4440,7 +4458,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "injection-first/control": {
         "ended_cancel": 30,
@@ -4451,7 +4471,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "injection-first/elsewhere": {
         "ended_cancel": 30,
@@ -4462,7 +4484,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       }
     },
     "timing": {
@@ -5931,7 +5955,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "finger-first/elsewhere": {
         "ended_cancel": 30,
@@ -5942,7 +5968,9 @@
         "move_arrived": 0,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
       },
       "injection-first/control": {
         "ended_cancel": 25,
@@ -5953,7 +5981,9 @@
         "move_arrived": 5,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 25,
+        "with_injected_down_cancelled": 25
       },
       "injection-first/elsewhere": {
         "ended_cancel": 26,
@@ -5964,7 +5994,9 @@
         "move_arrived": 4,
         "no_end": 0,
         "outside_injection": 0,
-        "trials": 30
+        "trials": 30,
+        "with_injected_down": 26,
+        "with_injected_down_cancelled": 26
       }
     },
     "timing": {

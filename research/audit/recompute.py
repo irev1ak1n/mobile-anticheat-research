@@ -4,7 +4,7 @@
 
 Deliberately shares no code with `harness/analyze.py` and ignores the app's own `origin` column wherever a rule can be
 evaluated from the raw event fields, so that agreement between the two means something. Writes `audit.json` next to
-this file. The runs read are `data/e1` (emulators), `data/s24u-1` (Galaxy S24 Ultra) and the follow-up `data/f1`.
+this file. The runs read are `data/e1` (emulators), `data/s24u-1` (Galaxy S24 Ultra), the follow-up `data/f1` and the repeat `data/r1`.
 """
 
 import csv
@@ -157,14 +157,17 @@ def gestures(rows, consumer):
 
 
 def residual(folder):
-    """Finger outcomes, and how close each cancellation was to an injected touch-down."""
+    """Finger outcomes, and how close each cancellation was to an injected touch-down.
+
+    A gesture is `during` the injection if some injected event lies within it, 100 ms allowed. The first analysis
+    compared against the session's whole injection span instead, which also counted late gestures no tap ever met."""
     out = {}
     for label, rows in logs(folder, "residual_"):
         injected = sorted(int(r["eventNs"]) for r in rows
                           if r["consumer"] == "window" and r["toolType"] == "0" and r["action"] == "DOWN")
         fingers = gestures(rows, "control")
-        during = [g for g in fingers if injected and g[0] <= injected[-1] + 100_000_000
-                  and g[1] >= injected[0] - 100_000_000]
+        events = [int(r["eventNs"]) for r in rows if r["toolType"] == "0"]
+        during = [g for g in fingers if any(g[0] - 100_000_000 <= at <= g[1] + 100_000_000 for at in events)]
         gaps = [min(abs(end - at) for at in injected) / 1e6 for _, end, how in during if how == "CANCEL"]
         out[label[9:]] = {
             "during": len(during),
@@ -189,6 +192,20 @@ def held_finger(folder):
         during = [g for g in fingers if injected and g[0] <= injected[-1] + 100_000_000
                   and g[1] >= injected[0] - 100_000_000]
         out[label[13:]] = [sum(g[2] == "CANCEL" for g in during), len(during)]
+    return out
+
+
+def by_injected_down(folder):
+    """Residual gestures split by whether an injected touch-down happened while the finger was down, each side as
+    [cancelled, gestures]. A gesture that survived such a touch-down would show up in `with_down`."""
+    out = {"with_down": [0, 0], "without_down": [0, 0]}
+    for _, rows in logs(folder, "residual_"):
+        downs = [int(r["eventNs"]) for r in rows
+                 if r["consumer"] == "window" and r["toolType"] == "0" and r["action"] == "DOWN"]
+        for start, end, how in gestures(rows, "control"):
+            side = out["with_down" if any(start <= at <= end for at in downs) else "without_down"]
+            side[0] += how == "CANCEL"
+            side[1] += 1
     return out
 
 
@@ -289,6 +306,7 @@ def main():
                 "actions": actions(folder),
                 "coverage": coverage(folder),
                 "residual": residual(folder),
+                "by_injected_down": by_injected_down(folder),
                 "held_finger": held_finger(folder),
                 "finger_cancels_without_injection": finger_cancels_without_injection(folder),
                 "drags_without_injection": drags_without_injection(folder),
@@ -297,6 +315,24 @@ def main():
             }
     for folder in sorted((DATA / "f1").glob("api*")):
         result[f"f1/{folder.name}"] = {"window_scope": window_scope(folder)}
+    # The repeat of coverage and residual on fresh boots, set against the same cells of the first run.
+    for api in ("api36", "api37"):
+        if (DATA / "r1" / api).exists():
+            again = {"coverage": coverage(DATA / "r1" / api), "residual": residual(DATA / "r1" / api),
+                     "by_injected_down": by_injected_down(DATA / "r1" / api)}
+            first = result[f"e1/{api}"]
+            cells = sorted(first["coverage"])
+            # A cell agrees when every consumer's count matches session by session, ignoring session order.
+            same = [cell for cell in cells if sorted(map(sorted, (d.items() for d in first["coverage"][cell])))
+                    == sorted(map(sorted, (d.items() for d in again["coverage"].get(cell, []))))]
+            verdicts = [cell for cell in cells
+                        if {k for d in first["coverage"][cell] for k, v in d.items() if v}
+                        == {k for d in again["coverage"].get(cell, []) for k, v in d.items() if v}]
+            again["compared_with_e1"] = {"cells": len(cells), "same_consumers_reached": len(verdicts),
+                                         "identical_counts": len(same),
+                                         "differing": {cell: [first["coverage"][cell], again["coverage"].get(cell)]
+                                                       for cell in cells if cell not in same}}
+            result[f"r1/{api}"] = again
     (HERE / "audit.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n", encoding="utf-8",
                                      newline="\n")
     return result

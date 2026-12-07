@@ -183,6 +183,21 @@ def injection_span(rows):
     return (min(times), max(times)) if times else None
 
 
+def injected_presses(events):
+    """(down time, up time) of each injected press, from (time, action) pairs; a lone event counts as an instant."""
+    presses, start = [], None
+    for at, action in sorted(set(events)):
+        action = action.replace("ACTION_", "")
+        if action == "DOWN":
+            start = at
+        elif action in ("UP", "CANCEL"):
+            presses.append((at if start is None else start, at))
+            start = None
+    if start is not None:
+        presses.append((start, start))
+    return presses
+
+
 def untouched(rows):
     """Activations that no finger release on the control explains.
 
@@ -398,17 +413,23 @@ def residual(folder, trials=30):
                 current["to"] = int(row["eventNs"])
                 current = None
         _, order, place = label.split("_")
-        # Only a finger that was down while the injector was working says anything about the two together.
-        span = injection_span(rows)
+        # Only a finger that was down while the injector was working says anything about the two together. Each trial
+        # has its own short burst, so this is judged gesture by gesture, not against the session's whole span.
+        injected = [(int(row["eventNs"]), row["action"]) for row in rows if row.get("toolType") == "0"
+                    and row.get("eventNs")]
+        presses = injected_presses(injected)
         overlapping = [g for g in gestures
-                       if span and g["from"] <= span[1] + SLACK_NS and g["to"] >= span[0] - SLACK_NS]
+                       if any(down <= g["to"] + SLACK_NS and up >= g["from"] - SLACK_NS for down, up in presses)]
         outside, gestures = len(gestures) - len(overlapping), overlapping
+        hit = [g for g in gestures if any(action == "DOWN" and g["from"] <= at <= g["to"] for at, action in injected)]
         result[f"{order}/{place}"] = {
             "trials": trials,
             "outside_injection": outside,
             "finger_downs": len(gestures),
             "ended_up": sum(1 for g in gestures if g["end"] == "UP"),
             "ended_cancel": sum(1 for g in gestures if g["end"] == "CANCEL"),
+            "with_injected_down": len(hit),
+            "with_injected_down_cancelled": sum(1 for g in hit if g["end"] == "CANCEL"),
             "no_end": sum(1 for g in gestures if g["end"] == "none"),
             "move_arrived": sum(1 for g in gestures if g["moved"]),
             "injected_downs_at_window": consumer_downs(rows, "window", True),
@@ -652,9 +673,11 @@ def markdown(results):
 
     out += ["## Finger on a protected control during injection", "", table(
         ["API", "Order/injection at", "Finger downs", "Ended UP", "Ended CANCEL", "No end", "Move arrived",
-         "Injected downs at window", "Injected downs at control", "Fingers outside the injection (not counted)"],
+         "Injected downs at window", "Injected downs at control", "Fingers outside the injection (not counted)",
+         "Cancelled, of those with an injected down while the finger was down"],
         [[api, name, v["finger_downs"], v["ended_up"], v["ended_cancel"], v["no_end"], v["move_arrived"],
-          v["injected_downs_at_window"], v["injected_downs_at_control"], v["outside_injection"]]
+          v["injected_downs_at_window"], v["injected_downs_at_control"], v["outside_injection"],
+          fraction(v["with_injected_down_cancelled"], v["with_injected_down"])]
          for api in apis for name, v in results[api]["residual"].items()])]
 
     out += ["## Assistive tools (compatibility observations, not rates)", "", table(

@@ -207,10 +207,10 @@ Downs at the window and at the final consumer, one number per session. Receivers
 
 ## Finger on a protected control during injection
 
-| API | Order/injection at | Finger downs | Ended UP | Ended CANCEL | No end | Move arrived | Injected downs at window | Injected downs at control | Fingers outside the injection (not counted) |
-|---|---|---|---|---|---|---|---|---|---|
-| 36 | mixed/control | 9 | 0 | 9 | 0 | 9 | 60 | 0 | 1 |
-| 36 | mixed/elsewhere | 8 | 0 | 8 | 0 | 8 | 60 | 0 | 2 |
+| API | Order/injection at | Finger downs | Ended UP | Ended CANCEL | No end | Move arrived | Injected downs at window | Injected downs at control | Fingers outside the injection (not counted) | Cancelled, of those with an injected down while the finger was down |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 36 | mixed/control | 9 | 0 | 9 | 0 | 9 | 60 | 0 | 1 | 9/9 |
+| 36 | mixed/elsewhere | 8 | 0 | 8 | 0 | 8 | 60 | 0 | 2 | 8/8 |
 
 ## Assistive tools (compatibility observations, not rates)
 

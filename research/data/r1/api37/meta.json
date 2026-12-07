@@ -1,0 +1,33 @@
+{
+  "sdk": 37,
+  "release": "17",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.019/15611780:userdebug/dev-keys",
+  "model": "sdk_gphone64_x86_64",
+  "screen": [
+    1080,
+    2340
+  ],
+  "source_commit": "35199e5f3c1a899808cbf56b49bccfaf27cbdade",
+  "uncommitted_changes": false,
+  "started": "2026-12-07T17:45:02-0500",
+  "talkback_installed": true,
+  "touch_device": [
+    "/dev/input/event2",
+    32767,
+    32767
+  ],
+  "touch_input": "scripted",
+  "failures": {},
+  "notes": {},
+  "invocations": [
+    {
+      "started": "2026-12-07T17:45:02-0500",
+      "source_commit": "35199e5f3c1a899808cbf56b49bccfaf27cbdade",
+      "uncommitted_changes": false,
+      "experiments": [
+        "coverage",
+        "residual"
+      ]
+    }
+  ]
+}

@@ -562,24 +562,24 @@ Downs at the window and at the final consumer, one number per session. Receivers
 
 ## Finger on a protected control during injection
 
-| API | Order/injection at | Finger downs | Ended UP | Ended CANCEL | No end | Move arrived | Injected downs at window | Injected downs at control | Fingers outside the injection (not counted) |
-|---|---|---|---|---|---|---|---|---|---|
-| 34 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 | 0 |
-| 34 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
-| 34 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 125 | 125 | 0 |
-| 34 | injection-first/elsewhere | 30 | 30 | 0 | 0 | 30 | 125 | 0 | 0 |
-| 35 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 | 0 |
-| 35 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
-| 35 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 212 | 212 | 0 |
-| 35 | injection-first/elsewhere | 30 | 30 | 0 | 0 | 30 | 210 | 0 | 0 |
-| 36 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
-| 36 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
-| 36 | injection-first/control | 30 | 0 | 30 | 0 | 0 | 240 | 0 | 0 |
-| 36 | injection-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 240 | 0 | 0 |
-| 37 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
-| 37 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 |
-| 37 | injection-first/control | 30 | 5 | 25 | 0 | 5 | 240 | 0 | 0 |
-| 37 | injection-first/elsewhere | 30 | 4 | 26 | 0 | 4 | 240 | 0 | 0 |
+| API | Order/injection at | Finger downs | Ended UP | Ended CANCEL | No end | Move arrived | Injected downs at window | Injected downs at control | Fingers outside the injection (not counted) | Cancelled, of those with an injected down while the finger was down |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 34 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 | 0 | 30/30 |
+| 34 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30/30 |
+| 34 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 125 | 125 | 0 | 0/0 |
+| 34 | injection-first/elsewhere | 30 | 30 | 0 | 0 | 30 | 125 | 0 | 0 | 0/0 |
+| 35 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 30 | 0 | 30/30 |
+| 35 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30/30 |
+| 35 | injection-first/control | 30 | 30 | 0 | 0 | 30 | 212 | 212 | 0 | 0/0 |
+| 35 | injection-first/elsewhere | 29 | 29 | 0 | 0 | 29 | 210 | 0 | 1 | 0/0 |
+| 36 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30/30 |
+| 36 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30/30 |
+| 36 | injection-first/control | 30 | 0 | 30 | 0 | 0 | 240 | 0 | 0 | 30/30 |
+| 36 | injection-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 240 | 0 | 0 | 30/30 |
+| 37 | finger-first/control | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30/30 |
+| 37 | finger-first/elsewhere | 30 | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30/30 |
+| 37 | injection-first/control | 30 | 5 | 25 | 0 | 5 | 240 | 0 | 0 | 25/25 |
+| 37 | injection-first/elsewhere | 30 | 4 | 26 | 0 | 4 | 240 | 0 | 0 | 26/26 |
 
 ## Assistive tools (compatibility observations, not rates)
 

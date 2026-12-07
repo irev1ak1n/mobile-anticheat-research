@@ -144,6 +144,16 @@
     "window": 90
    }
   },
+  "by_injected_down": {
+   "with_down": [
+    60,
+    60
+   ],
+   "without_down": [
+    0,
+    60
+   ]
+  },
   "cancel_flags": {
    "block/rapidfire/0x820": 12,
    "interference/plain/0x820": 4,
@@ -1001,6 +1011,16 @@
     "window": 90
    }
   },
+  "by_injected_down": {
+   "with_down": [
+    60,
+    60
+   ],
+   "without_down": [
+    0,
+    60
+   ]
+  },
   "cancel_flags": {
    "block/rapidfire/0x820": 11,
    "interference/plain/0x820": 1,
@@ -1682,10 +1702,10 @@
    "injection-first_elsewhere": {
     "cancel_to_injected_down_ms": null,
     "cancelled": 0,
-    "completed": 30,
-    "during": 30,
+    "completed": 29,
+    "during": 29,
     "injected_at_control": 0,
-    "outside": 0,
+    "outside": 1,
     "outside_cancelled": 0
    }
   },
@@ -1855,6 +1875,16 @@
     "sessions": 3,
     "window": 90
    }
+  },
+  "by_injected_down": {
+   "with_down": [
+    120,
+    120
+   ],
+   "without_down": [
+    0,
+    0
+   ]
   },
   "cancel_flags": {
    "block/rapidfire/0x1820": 2,
@@ -2707,6 +2737,16 @@
     "window": 90
    }
   },
+  "by_injected_down": {
+   "with_down": [
+    111,
+    111
+   ],
+   "without_down": [
+    0,
+    9
+   ]
+  },
   "cancel_flags": {
    "block/rapidfire/0x1820": 2,
    "interference/plain/0x820": 3,
@@ -3477,6 +3517,1145 @@
    ]
   }
  },
+ "r1/api36": {
+  "by_injected_down": {
+   "with_down": [
+    119,
+    119
+   ],
+   "without_down": [
+    1,
+    1
+   ]
+  },
+  "compared_with_e1": {
+   "cells": 32,
+   "differing": {},
+   "identical_counts": 32,
+   "same_consumers_reached": 32
+  },
+  "coverage": {
+   "P1/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P1/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P2/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P3/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware-idle": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware-idle": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/plain": [
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    }
+   ],
+   "P5/tool": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P6/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P8/hardware": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/hardware-idle": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/plain": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/tool": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P9/hardware": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/hardware-idle": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P9/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ]
+  },
+  "residual": {
+   "finger-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "finger-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   }
+  }
+ },
+ "r1/api37": {
+  "by_injected_down": {
+   "with_down": [
+    102,
+    102
+   ],
+   "without_down": [
+    0,
+    18
+   ]
+  },
+  "compared_with_e1": {
+   "cells": 32,
+   "differing": {
+    "P1/hardware": [
+     [
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 30,
+       "window": 30
+      }
+     ],
+     [
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 29,
+       "window": 29
+      },
+      {
+       "view": 30,
+       "window": 30
+      }
+     ]
+    ],
+    "P2/hardware": [
+     [
+      {
+       "listener": 28,
+       "window": 28
+      },
+      {
+       "listener": 28,
+       "window": 28
+      },
+      {
+       "listener": 30,
+       "window": 30
+      }
+     ],
+     [
+      {
+       "listener": 28,
+       "window": 28
+      },
+      {
+       "listener": 29,
+       "window": 29
+      },
+      {
+       "listener": 30,
+       "window": 30
+      }
+     ]
+    ],
+    "P4/hardware": [
+     [
+      {
+       "listener": 28,
+       "window": 28
+      },
+      {
+       "listener": 28,
+       "window": 28
+      },
+      {
+       "listener": 30,
+       "window": 30
+      }
+     ],
+     [
+      {
+       "listener": 28,
+       "window": 28
+      },
+      {
+       "listener": 29,
+       "window": 29
+      },
+      {
+       "listener": 30,
+       "window": 30
+      }
+     ]
+    ],
+    "P6/hardware": [
+     [
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 30,
+       "window": 30
+      }
+     ],
+     [
+      {
+       "view": 29,
+       "window": 29
+      },
+      {
+       "view": 29,
+       "window": 29
+      },
+      {
+       "view": 30,
+       "window": 30
+      }
+     ]
+    ],
+    "P9/hardware-idle": [
+     [
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 30,
+       "window": 30
+      }
+     ],
+     [
+      {
+       "view": 28,
+       "window": 28
+      },
+      {
+       "view": 27,
+       "window": 27
+      },
+      {
+       "view": 30,
+       "window": 30
+      }
+     ]
+    ]
+   },
+   "identical_counts": 27,
+   "same_consumers_reached": 32
+  },
+  "coverage": {
+   "P1/hardware": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 29,
+     "window": 29
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/hardware-idle": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P1/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P1/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 29,
+     "window": 29
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/hardware-idle": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P2/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P2/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/hardware-idle": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P3/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P3/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 29,
+     "window": 29
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/hardware-idle": [
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 28,
+     "window": 28
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/plain": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P4/tool": [
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    },
+    {
+     "listener": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware": [
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/hardware-idle": [
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 28,
+     "window": 28
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P5/plain": [
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    },
+    {
+     "activity": 30,
+     "parent": 30,
+     "window": 30
+    }
+   ],
+   "P5/tool": [
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    },
+    {
+     "child": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware": [
+    {
+     "view": 29,
+     "window": 29
+    },
+    {
+     "view": 29,
+     "window": 29
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/hardware-idle": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P6/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P6/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P8/hardware": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/hardware-idle": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/plain": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P8/tool": [
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    },
+    {
+     "native": 30
+    }
+   ],
+   "P9/hardware": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/hardware-idle": [
+    {
+     "view": 28,
+     "window": 28
+    },
+    {
+     "view": 27,
+     "window": 27
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ],
+   "P9/plain": [
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    },
+    {
+     "window": 30
+    }
+   ],
+   "P9/tool": [
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    },
+    {
+     "view": 30,
+     "window": 30
+    }
+   ]
+  },
+  "residual": {
+   "finger-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "finger-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 30,
+    "completed": 0,
+    "during": 30,
+    "injected_at_control": 0,
+    "outside": 0,
+    "outside_cancelled": 0
+   },
+   "injection-first_control": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 26,
+    "completed": 3,
+    "during": 29,
+    "injected_at_control": 0,
+    "outside": 1,
+    "outside_cancelled": 0
+   },
+   "injection-first_elsewhere": {
+    "cancel_to_injected_down_ms": [
+     0.0,
+     0.0
+    ],
+    "cancelled": 16,
+    "completed": 8,
+    "during": 24,
+    "injected_at_control": 0,
+    "outside": 6,
+    "outside_cancelled": 0
+   }
+  }
+ },
  "s24u-1/api36": {
   "actions": {},
   "blocking": {
@@ -3534,6 +4713,16 @@
     "sessions": 1,
     "window": 30
    }
+  },
+  "by_injected_down": {
+   "with_down": [
+    17,
+    17
+   ],
+   "without_down": [
+    0,
+    3
+   ]
   },
   "cancel_flags": {
    "origin/rapidfire/0x1820": 1,
