@@ -5,6 +5,16 @@
     <string name="service_label">RapidFire trigger</string>
     <string name="service_summary">Floating rapid-fire trigger</string>
     <string name="service_description">Draws a floating trigger over other apps and, while you hold it, taps repeatedly at the point you chose. It does not read screen content or collect any data.</string>
+    <string name="service_running">Service: running</string>
+    <string name="service_off">Service: OFF — turn it on below</string>
+    <string name="turn_on_service">Turn on the accessibility service</string>
+    <string name="open_app_info">App info (⋮ → Allow restricted settings, battery: Unrestricted)</string>
+    <string name="trigger_enabled">Trigger enabled</string>
+
+    <string name="disclosure_title">Accessibility permission</string>
+    <string name="disclosure_message">RapidFire uses Android\'s accessibility service API for two things only:\n\n• drawing the floating trigger over other apps, and\n• performing taps at the point you choose while you hold the trigger.\n\nIt does not read screen content, collect data or use the network.\n\nOn the next screen open \"Installed apps\" → RapidFire and turn it on. If Android says the setting is restricted, open App info → ⋮ → Allow restricted settings first.</string>
+    <string name="disclosure_accept">Agree, open settings</string>
+    <string name="disclosure_decline">Not now</string>
 
     <string name="pill_on">ON</string>
     <string name="pill_off">OFF</string>

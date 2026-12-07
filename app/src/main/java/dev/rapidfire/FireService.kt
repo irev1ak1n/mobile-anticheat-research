@@ -49,6 +49,8 @@ class FireService : AccessibilityService() {
         handler.post {
             val engine = TapEngine(this, handler)
             overlay = TriggerOverlay(this, engine).also { it.refresh() }
+            instance = this
+            notifyStateChanged()
         }
         registerReceiver(
             screenOffReceiver,
@@ -85,6 +87,8 @@ class FireService : AccessibilityService() {
         super.onDestroy()
     }
 
+    fun setEnabled(enabled: Boolean) = withOverlay { setEnabled(enabled) }
+
     private fun withOverlay(action: TriggerOverlay.() -> Unit) {
         inputHandler?.post { overlay?.action() }
     }
@@ -94,6 +98,7 @@ class FireService : AccessibilityService() {
         val handler = inputHandler
         inputThread = null
         inputHandler = null
+        instance = null
         try {
             unregisterReceiver(screenOffReceiver)
         } catch (_: IllegalArgumentException) {
@@ -103,12 +108,17 @@ class FireService : AccessibilityService() {
             overlay = null
             thread.quitSafely()
         }
+        notifyStateChanged()
     }
 
     private val Configuration.isLandscape get() = orientation == Configuration.ORIENTATION_LANDSCAPE
 
     companion object {
         private val mainHandler = Handler(Looper.getMainLooper())
+
+        @Volatile
+        var instance: FireService? = null
+            private set
 
         /** Invoked on the main thread. */
         @Volatile var onStateChanged: (() -> Unit)? = null
