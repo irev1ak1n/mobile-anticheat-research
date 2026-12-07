@@ -7,7 +7,7 @@ A case study of RapidFire, an overlay trigger that injects repeated taps through
 - **Android labels injected taps, and the label held on all four versions.** The accessibility flag together with an unknown tool type matched every accessibility-injected touch-down (1,476 to 2,821 per version) and none of 400 scripted touchscreen touch-downs per version. These markers are set by the platform, so this shows consistent platform behaviour on these images, not detector skill against an adversary.
 - **The flag alone is unsafe on Android 14 and 15.** While any gesture-capable service was enabled, even idle, every recorded touchscreen event carried the accessibility flag: all 300 touch-downs recorded with a service enabled, and none of the 100 recorded without one. On Android 16 and 17 none were.
 - **Android's own protection works from Android 16, with gaps.** Marking a view as accessibility-data-sensitive stopped non-tool injected taps on 16 and 17 and did nothing to injected touches on 14 and 15. Taps still reached an `Activity.dispatchTouchEvent` override, parent and Activity fallback handlers, and native code reading the input queue.
-- **Blocking a tap does not undo its side effect.** On Android 16 and 17 a blocked injected tap still cancelled the player's own finger on the same window, in most or all trials.
+- **Blocking a tap does not undo its side effect.** On Android 16 and 17 a blocked injected tap still cancelled the player's own finger on the same window whenever it landed while the finger was down.
 - **Touch checks do not see everything.** A service can activate a control without any touch event. The app's touch filter did not stop that; Android's protection stopped it for non-tool services on all four versions.
 - **Declared accessibility tools pass.** Both Android's protection and the detector's blocking of untrusted injection trust a service that declares itself a tool. The declaration is made by the service.
 - **A real phone agreed with the Android 16 emulator** on every check it ran: markers, protection by input path, blocking and cancelled finger touches. It was one Galaxy S24 Ultra, one person, mostly one session per condition ([phone results](#galaxy-s24-ultra-android-16-phone)).
@@ -151,6 +151,7 @@ Touch Origin has no permissions and no `<queries>` entry, and on all four versio
 - Taps from the tool fixture reached every consumer on every version.
 - Scripted touchscreen touches reached every consumer, with and without an idle service, so the protection blocked no real input here.
 - On the 14 and 17 images, 35 and 56 of 1,260 scripted contacts per image never reached the window of the view-based receivers. The unprotected control lost them too. The cause was not identified.
+- A repeat on fresh boots of 16 and 17 (run `r1`) reached the same consumers in all 32 receiver-and-input cells. Counts were identical on 16; on 17, five cells of scripted touch differed by one contact in one or two sessions.
 - The predictions in `research/EXPERIMENT_PLAN.md`, written before the run, held for every receiver built. P7 (Jetpack GameActivity) was not built.
 
 P5, P6 and P8 follow from Android's dispatch order: the filter belongs to a view, and these consumers run before it, beside it or without it. We read this as a limit developers need to know, not as a platform defect. The reference describes the setting as allowing interactions only from tool services, and does not mention these paths. **[Documented]**
@@ -193,10 +194,12 @@ The result was the same on all four versions. No touch event was produced, so a 
 | | 14 | 15 | 16 | 17 |
 |---|---|---|---|---|
 | Finger held, then injection: finger cancelled | 30/30 | 30/30 | 30/30 | 30/30 |
-| Injection running, then finger: finger cancelled | 0/30 | 0/30 | 30/30 | 25/30 and 26/30 |
+| Injection running, then finger: finger cancelled | 0/30 | 0/30 and 0/29 | 30/30 | 25/30 and 26/30 |
 | Injected downs at the protected control (aimed at it, finger first) | 30 | 30 | 0 | 0 |
 
 The finger was on a control with Android's protection set. Finger outcomes were the same whether the injection was aimed at that control or elsewhere, except on 17 with injection first, where the two figures are those two aiming points. So on 16 and 17 the protection stops the injected tap from acting, but the player's own gesture is still cancelled: view filtering did not prevent it.
+
+**The share on Android 17 is about timing, not survival.** On 16, 17 and the phone, every finger gesture that had a new injected touch-down while the finger was down was cancelled: 120/120 and 111/111 in `e1`, 119/119 and 102/102 in the repeat `r1`, 17/17 on the phone. The gestures that completed had none: the finger arrived late in the burst of taps or after it. With injection first, the repeat gave 60/60 on 16 and 42/53 on 17 for that reason. This measure was added after the repeat showed the variation. The first analysis also judged overlap against a whole session's injection rather than gesture by gesture; correcting that changed one count, on 15. **[Measured]**
 
 **How far the cancellation reaches (follow-up run `f1`).** Two windows were on screen, the test activity and an overlay strip from another app, and the injector tapped one, the other or neither. Finger already down, 60 gestures per cell:
 
@@ -368,6 +371,7 @@ Suppose 1% of players use injection, a detector catches 99% of them, and it wron
 | Windows | 14 conditions of 30 touches |
 | Residual harm | 4 conditions of 30 trials |
 | Window scope (follow-up `f1`, added after the audit) | 10 conditions of 30 trials |
+| Repeat (`r1`) | Coverage and residual harm again, on fresh boots of 16 and 17 |
 | Actions, interference | 5 per cell; 10 trials per order |
 
 Raw logs are in `research/data/e1/`, one CSV and one JSON per session. `research/README.md` gives the commands. Tables are generated by `research/harness/analyze.py` into `research/results/e1/`.
@@ -399,7 +403,7 @@ Three bursts of 1,000 injected taps, 4 ms apart, per version: 6,000 events, run 
 - The analysis pairs each activation with a finger release itself, because the app's own column is wrong when a new touch overtakes a click.
 - On the phone, an Android compatibility popup covered the first attempt's test screen; it was dismissed and the run restarted.
 - The first two phone sliding attempts had little or no overlap with the injected taps, because the script's order of steps was unclear. They are kept in `research/data/x2/` and `x3/`. The script now counts down before tapping, and the step was repeated.
-- The analysis now counts a finger only if it was down while the injector was working, allowing 100 ms. Emulator counts did not change. The check also showed that the injecting window conditions on 14 and 15 had not overlapped (F3).
+- The analysis now counts a finger only if it was down while the injector was working, allowing 100 ms. For the finger-cancellation conditions this is judged gesture by gesture, which changed one emulator count (F9). The check also showed that the injecting window conditions on 14 and 15 had not overlapped (F3).
 
 ### 7.4 Proposed human comparison
 
@@ -500,7 +504,7 @@ None of these mentions accessibility services, injected touches, auto-clickers o
 | F1, F2, F4 | `origin_*` | `core/Origin.kt`; `InputDispatcher.cpp`; `Input.h` |
 | F3 | `origin_hardware_idle-*`, `win_*`, `overlay_*` | `MotionEventInjector.onMotionEvent` |
 | F5 | any session's `.json` (`gestureServices`) | `AccessibilityManagerService.getEnabledAccessibilityServiceList` |
-| F6 | `cov_*` | `coverage/CoverageActivity.kt`, `cpp/probe.c`; `View.java` |
+| F6 | `cov_*`, also in `research/data/r1/` | `coverage/CoverageActivity.kt`, `cpp/probe.c`; `View.java` |
 | F7 | `block_*`, `mixed_*` | `core/BlockPolicy.kt` |
 | F8 | `action_*`, notes in `meta.json` | `injector/` |
 | F9 | `interference_*`, `residual_*`; `research/data/f1/` | `MotionEventInjector.java`, `InputDispatcher.cpp` |

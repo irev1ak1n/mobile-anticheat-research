@@ -57,12 +57,13 @@
 <tr><td>Blocking</td><td>3 sessions of 30 per source and guard</td></tr>
 <tr><td>Cancellation</td><td>4 conditions of 30: finger first or injection first, aimed at the protected control or elsewhere</td></tr>
 <tr><td>Window scope (follow-up)</td><td>10 conditions of 30: finger on an activity or on an overlay window, injection into either or none</td></tr>
+<tr><td>Repeat</td><td>Coverage and cancellation again, on fresh boots of Android 16 and 17 only</td></tr>
 <tr><td>Actions without touch</td><td>5 per cell with <code>ACTION_CLICK</code></td></tr>
 <tr><td>Performance</td><td>3 bursts of 1,000 injected taps, 4 ms apart</td></tr>
 </table>
 <p>Predictions for the coverage matrix were written before the main run. The window-scope experiment was added afterwards, to give the cancellation result a matched control without injection.</p>
 <h3>4.4 Analysis and checks</h3>
-<p>Results are counts. Events within a session are not independent and the input is scripted or from one person, so we give no confidence intervals, significance tests or error rates. A cancellation is counted only for gestures that overlapped injected events, allowing 100 ms. The headline figures were recomputed from the raw logs by a second script that shares no code with the main analysis.</p>
+<p>Results are counts. Events within a session are not independent and the input is scripted or from one person, so we give no confidence intervals, significance tests or error rates. A cancellation is counted only for gestures that overlapped injected events, allowing 100 ms. We also count the gestures during which a new injected touch-down occurred; we added that measure after the repeat showed that some counted gestures had begun too late to meet one. The headline figures were recomputed from the raw logs by a second script that shares no code with the main analysis.</p>
 
 <h2>5. Results</h2>
 <h3>5.1 Coverage of the protection by input path</h3>
@@ -74,12 +75,13 @@
 <li><b>Fallback handlers.</b> A protected child refuses the event, which Android then offers to its parent and to <code>Activity.onTouchEvent</code>. Both received every tap.</li>
 <li><b>Native input queue.</b> A <code>NativeActivity</code> receives events without view dispatch. Marking its decor view had no effect.</li>
 </ul>
-<p>Taps from the declared tool, and real touches, reached every consumer. On Android 14 and 15 the setting rejected no injected touch. We read the three cases as limits that follow from Android's dispatch order, not as a platform defect.</p>
+<p>Taps from the declared tool, and real touches, reached every consumer. On Android 14 and 15 the setting rejected no injected touch. We read the three cases as limits that follow from Android's dispatch order, not as a platform defect. A repeat on fresh boots of 16 and 17 reached the same consumers in all 32 receiver-and-input combinations.</p>
 
 <h3>5.2 The player's own touch</h3>
 <figure><img src="figures/fig3_cancellation.svg" alt="Bar chart of finger gestures cancelled during injection by Android version">
 <figcaption>Figure 3. The finger was on a control with the protection set.</figcaption></figure>
 <p>A finger already down was cancelled in every trial on every version. A finger put down during injection was cancelled on Android 16 in every trial, on 17 in 51 of 60, and on the phone in 17 of 17. On 14 and 15 it was not cancelled; there the new touch ended the injected gesture.</p>
+<p>The lower share on 17 does not mean a finger survived a tap. On 16, 17 and the phone, every gesture with a new injected touch-down during it was cancelled: 120 of 120 and 111 of 111 in the first run, 119 of 119 and 102 of 102 in the repeat, 17 of 17 on the phone. The gestures that completed had none, having begun late in a burst of taps or after it. For the same reason the repeat on 17 cancelled 42 of 53 with the finger put down during injection.</p>
 <p>On 16, 17 and the phone no injected tap reached the protected control, and the finger was cancelled anyway. Finger-gesture cancellations coincided with an injected touch-down, mostly within a millisecond. In sessions without injection, 0 of 760 touches per emulator version were cancelled.</p>
 <p><b>How far it reaches.</b> The follow-up put two windows on screen, a test activity and an overlay strip belonging to another app, and aimed the injector at one, the other or neither (Figure 4). Without injection, none of 60 identical finger gestures was cancelled on any version. With the finger already down, taps into its own window cancelled all 60 on every version. Taps into the other window cancelled none on Android 15 to 17, and all 60 on Android 14.</p>
 <figure><img src="figures/fig4_window_scope.svg" alt="Bar chart of cancellations by whether injection reached the finger's window">
@@ -148,7 +150,7 @@
 <li>Mostly emulator images with scripted input. One phone model and build, one person.</li>
 <li>No assistive technology. “Tool” means a test app that declares itself one.</li>
 <li>No game, game engine or Jetpack GameActivity. The native receiver is a minimal <code>NativeActivity</code>.</li>
-<li>Samples within a session are not independent; most conditions ran in one session block on one boot.</li>
+<li>Samples within a session are not independent. Coverage and cancellation were repeated once on Android 16 and 17; the other experiments ran once.</li>
 <li>Android 16 behaviour depends on platform flags whose state on other retail builds is unknown.</li>
 <li>Some contacts (35 and 56 of 1,260 on the 14 and 17 images) never reached the test window, protected or not, for reasons not identified.</li>
 <li>The markers concern accessibility injection only. Other automation methods need separate study, and client-side checks can be tampered with.</li>

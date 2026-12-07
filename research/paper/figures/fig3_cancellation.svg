@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 314" width="680" height="314" font-family="Segoe UI, system-ui, sans-serif">
-<rect width="680" height="314" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 329" width="680" height="329" font-family="Segoe UI, system-ui, sans-serif">
+<rect width="680" height="329" fill="#ffffff"/>
 <text x="8.0" y="16.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Share of finger gestures cancelled while a non-tool service injected into the same window</text>
 <rect x="8.0" y="30.0" width="11.0" height="11.0" rx="2" fill="#257de0" stroke="none"/>
 <text x="24.0" y="40.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">finger already down when injection began</text>
@@ -22,7 +22,7 @@
 <text x="110.4" y="270.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">emulator</text>
 <path d="M206.2,238.0 V72.0 Q206.2,68.0 210.2,68.0 H226.2 Q230.2,68.0 230.2,72.0 V238.0 Z" fill="#257de0"/>
 <text x="218.2" y="63.0" font-size="10" fill="#191919" text-anchor="middle" font-weight="400">60/60</text>
-<text x="252.2" y="233.0" font-size="10" fill="#191919" text-anchor="middle" font-weight="400">0/60</text>
+<text x="252.2" y="233.0" font-size="10" fill="#191919" text-anchor="middle" font-weight="400">0/59</text>
 <text x="235.2" y="256.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="600">Android 15</text>
 <text x="235.2" y="270.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">emulator</text>
 <path d="M331.0,238.0 V72.0 Q331.0,68.0 335.0,68.0 H351.0 Q355.0,68.0 355.0,72.0 V238.0 Z" fill="#257de0"/>
@@ -45,4 +45,5 @@
 <text x="609.6" y="270.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">S24 Ultra</text>
 <text x="8.0" y="292.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Counts are gestures, not independent samples. Emulators pool two aiming points; the phone's blue bar is a single gesture.</text>
 <text x="8.0" y="307.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">On Android 14 and 15 a new finger touch ended the injected gesture chain instead.</text>
+<text x="8.0" y="322.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">On Android 17, the gestures not cancelled had no new injected touch-down while the finger was down.</text>
 </svg>

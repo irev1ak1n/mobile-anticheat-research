@@ -82,7 +82,7 @@ def pipeline():
              arrow(115, 58, 115, 148), arrow(365, 58, 365, 80), arrow(365, 126, 365, 148),
              box(20, 222, 460, 36, "The window's app process"),
              arrow(250, 194, 250, 220)]
-    stops = [(20, "Native input queue", "NativeActivity", True), (180, "Activity.dispatchTouchEvent", "override", True),
+    stops = [(20, "Native input queue", "NativeActivity", True), (180, "dispatchTouchEvent", "Activity override", True),
              (340, "View hierarchy", "security filter here", False)]
     for x, title, detail, exposed in stops:
         parts.append(box(x, 292, 140, 46, title, detail, REACHED_FILL if exposed else BLOCKED_FILL,
@@ -133,7 +133,7 @@ def coverage(audit):
 
 
 def cancellation(audit):
-    width, height, left, base, plot = 680, 314, 48, 238, 170
+    width, height, left, base, plot = 680, 329, 48, 238, 170
     parts = [text(8, 16, "Share of finger gestures cancelled while a non-tool service injected into the same window", 13,
                   INK, weight=600),
              rect(8, 30, 11, 11, BLUE, "none", 2), text(24, 40, "finger already down when injection began", 11, MUTED),
@@ -160,10 +160,10 @@ def cancellation(audit):
             parts.append(text(centre + offset + 12, base - share * plot - 5, f"{cancelled}/{total}", 10, INK, "middle"))
         parts += [text(centre, base + 18, android, 11.5, INK, "middle", 600),
                   text(centre, base + 32, device, 10.5, MUTED, "middle")]
-    parts += [text(8, height - 22, "Counts are gestures, not independent samples. Emulators pool two aiming points; the "
-                   "phone's blue bar is a single gesture.", 10.5, MUTED),
-              text(8, height - 7, "On Android 14 and 15 a new finger touch ended the injected gesture chain instead.", 10.5,
-                   MUTED)]
+    notes = ("Counts are gestures, not independent samples. Emulators pool two aiming points; the phone's blue bar is "
+             "a single gesture.", "On Android 14 and 15 a new finger touch ended the injected gesture chain instead.",
+             "On Android 17, the gestures not cancelled had no new injected touch-down while the finger was down.")
+    parts += [text(8, height - 37 + 15 * i, note, 10.5, MUTED) for i, note in enumerate(notes)]
     save("fig3_cancellation", width, height, parts)
 
 

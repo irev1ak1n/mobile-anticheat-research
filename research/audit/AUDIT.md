@@ -1,19 +1,19 @@
 # Final audit
 
-7 December 2026. Covers the emulator run `e1`, the Galaxy S24 Ultra run `s24u-1`, the follow-up run `f1`, the report (`ANTI_CHEAT_RESEARCH.md`), the method and the prior-art comparison.
+7 December 2026. Covers the emulator run `e1`, the Galaxy S24 Ultra run `s24u-1`, the follow-up run `f1`, the repeat run `r1`, the report (`ANTI_CHEAT_RESEARCH.md`), the method and the prior-art comparison.
 
 "Independent" here means a second script and a second reading, by the same author as the study. It is not a review by another person, and that is still worth getting.
 
 ## 1. Verdict
 
-The measurements stand. No stored result had to be withdrawn and no count was found to be wrong. The problems were in how some results were described, in one rule the report recommended without having measured it as described, and in one missing control. All are corrected or listed below.
+The measurements stand and no stored log had to be withdrawn. The problems were in how some results were described, in one rule the report recommended without having measured it as described, in one missing control, and in how overlap was judged for finger cancellation (one count changes). All are corrected or listed below.
 
 ## 2. What was checked
 
 | Check | How |
 |---|---|
 | Headline counts | `recompute.py` reads the raw CSVs, shares no code with the main analysis and applies each rule to raw event fields. Output in `audit.json` |
-| Integrity of stored logs | `check.py` passes for `e1` and `s24u-1` |
+| Integrity of stored logs | `check.py` passes for `e1`, `s24u-1` and `r1` |
 | Code references in report section 2 | Compared with the source; `app/` is unchanged since the commit cited |
 | Prior art | The closest official pages and third-party sources were read again, with new targeted searches |
 
@@ -31,7 +31,7 @@ The measurements stand. No stored result had to be withdrawn and no count was fo
 | F6 coverage | Confirmed, qualified | See 4.4 |
 | F7 blocking | Confirmed, **completed** | `adb` rows were missing: Android's protection does not stop `adb` |
 | F8 action activation | Confirmed | Five per cell; not run on the phone |
-| F9 finger cancellation | Confirmed, **extended** | See 4.5 and section 6 |
+| F9 finger cancellation | Confirmed, **extended and reworded** | See 4.5, 4.6, sections 6 and 7 |
 | F10 cancel labelling | Confirmed, **narrowed** | Only an injector's own cancel carried the tool flag; cancels caused by a finger did not |
 | F11 timing | Confirmed for `e1` and the phone | Six Android 14 sessions had too few taps for a verdict |
 | Performance table | Confirmed | Recomputed to the same values |
@@ -44,6 +44,7 @@ The measurements stand. No stored result had to be withdrawn and no count was fo
 3. **Intervals were misleading.** Wilson intervals over thousands of clustered events look precise and are not. They are gone from the report and the generated tables.
 4. **P6 is not a separate experiment.** It reads the point every receiver already logs. It is an internal control for the view-based receivers.
 5. **Cancellation lacked a matched control.** Earlier data had no cancellations without injection (0 of 760 touch-downs and 0 of 76 moving gestures per emulator version, 0 of 286 on the phone), but from different gestures and timing. The follow-up adds the control.
+6. **Overlap was judged too loosely.** A finger counted as "during injection" if it fell anywhere between a session's first and last injected event, although each trial had its own short burst. It is now judged gesture by gesture. Of the first run's counts, one changes: Android 15, injection first and aimed elsewhere, 30 gestures become 29. My first audit pass missed this; the repeat run exposed it.
 
 ## 5. Method and statistical validity
 
@@ -59,7 +60,7 @@ The measurements stand. No stored result had to be withdrawn and no count was fo
 
 - **No inferential statistics are justified.** The unit that varies is the device, build or person, and there are four emulator images, one phone and one person. Results are existence observations: "this happened on these builds".
 - **Not out-of-sample.** The classification rule was designed from Android source and earlier runs on the same platform. Its 100% match describes platform labelling.
-- **One experimenter, no blinding, fixed condition order**, most conditions in one block on one boot.
+- **One experimenter, no blinding, fixed condition order.** Only coverage and residual harm were repeated on a second boot, on 16 and 17.
 - **Scripted touches are mechanical.** They test event metadata, not behaviour.
 - **Debug builds**, and emulator timings are not phone timings.
 - **The phone's auto-fire app** was the installed copy, not built from the audited commit.
@@ -85,7 +86,23 @@ A stricter recount in `recompute.py`, requiring an injected event strictly insid
 
 **Effect on claims:** the matched control is clean. F9 now reads: within the injected window on Android 15 to 17, wider on 14. Why 14 differs is untested.
 
-## 7. Contributions, separated from known results
+## 7. Repeat run `r1`
+
+Coverage and residual harm, run again on fresh boots of Android 16 and 17, same system images. No failures.
+
+| | Android 16 | Android 17 |
+|---|---|---|
+| Coverage cells reaching the same consumers as `e1` | 32 of 32 | 32 of 32 |
+| Cells with identical counts | 32 | 27; the other five are scripted touch, off by one contact in one or two sessions |
+| Held finger cancelled | 60/60 | 60/60 |
+| Finger put down during injection, cancelled | 60/60 | 42/53 (first run: 51/60) |
+| Cancelled, of gestures with an injected touch-down during them | 119/119 | 102/102 |
+
+The one figure that moved, on 17, is explained by the last row: the gestures that completed never met a new injected tap. The share cancelled "during injection" therefore depends on timing and should not be quoted as a rate. The measure in the last row was chosen after seeing the difference, so read it as an explanation, not a prediction. One further cancellation on 16 had no touch-down strictly inside it.
+
+The lost scripted contacts on 17 did not repeat exactly, so they are not purely a property of the generated touches.
+
+## 8. Contributions, separated from known results
 
 **Strongest, as measurements not found in a targeted search**
 
@@ -98,20 +115,20 @@ A stricter recount in `recompute.py`, requiring an injected event strictly insid
 
 Details and sources are in `../PRIOR_ART_REVIEW.md`. None of the four should be called new or first without a systematic search.
 
-## 8. Remaining experiments
+## 9. Remaining experiments
 
 | Experiment | Class | Needs | State |
 |---|---|---|---|
 | Matched no-injection control for cancellation | **Essential** | Emulator | **Done** (`f1`) |
 | Whether cancellation stays within a window | **Essential**, to word F9 correctly | Emulator | **Done** (`f1`) |
-| Repeat coverage on fresh boots | Optional: the phone and four images already agree | Emulator, mains power, about an hour per version | Not run |
+| Repeat coverage and cancellation on fresh boots | Optional: the phone and four images already agree | Emulator, mains power | **Done** for 16 and 17 (`r1`); not for 14 and 15 |
 | Assistive tools | Optional for the measurements; **essential before advising anyone to block in production** | Your phone | Not run |
 | More phones and manufacturers | Optional; essential before saying "Android 16 phones" | Other devices | Not run |
 | Jetpack GameActivity, Unity, Unreal | Optional; essential before any statement about game engines | Downloads and installs, with your permission | Not run |
 | Human tapping study | Essential before any behaviour accuracy claim; none is made | Participants and consent | Not run |
 | Play Integrity app access risk | Optional | A Play Console app | Not run |
 
-## 9. Before sending anything out
+## 10. Before sending anything out
 
 - Fill in the author name, contact and availability statement in `../paper/`.
 - Have someone else read the method.

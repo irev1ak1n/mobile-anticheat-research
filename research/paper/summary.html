@@ -25,11 +25,11 @@
 
 <h2>Four things worth knowing</h2>
 <h3>1. The platform protection does not cover every input path</h3>
-<p>With a control marked <code>accessibilityDataSensitive</code>, injected taps from an app that is not a declared accessibility tool were rejected at views on Android 16 and 17, but still reached an <code>Activity.dispatchTouchEvent</code> override, parent and Activity fallback handlers, and native code reading the input queue. On Android 14 and 15 no injected touch was rejected.</p>
+<p>With a control marked <code>accessibilityDataSensitive</code>, injected taps from an app that is not a declared accessibility tool were rejected at views on Android 16 and 17, but still reached an <code>Activity.dispatchTouchEvent</code> override, parent and Activity fallback handlers, and native code reading the input queue. On Android 14 and 15 no injected touch was rejected. A repeat on fresh boots of 16 and 17 gave the same result.</p>
 <figure><img src="figures/fig2_coverage.svg" alt="Matrix of input path against Android version showing where injected taps were blocked or reached"></figure>
 
 <h3>2. Rejecting the tap does not protect the player's touch</h3>
-<p>On Android 16, 17 and the phone, no rejected tap acted on the control, yet the user's own gesture in the same window was still cancelled: always when already held (120 of 120 emulator trials on 16 and 17), and in most or all trials when begun during injection (111 of 120 on emulators, 17 of 17 on the phone). That injection cancels touches is documented by Android; that filtering does not prevent it is what we measured.</p>
+<p>On Android 16, 17 and the phone, no rejected tap acted on the control, yet the user's own gesture in the same window was still cancelled whenever an injected tap landed while the finger was down: with no exception on the emulators (231 of 231, and 221 of 221 in a repeat run) or the phone (17 of 17). That injection cancels touches is documented by Android; that filtering does not prevent it is what we measured.</p>
 <p>With the finger already down, a follow-up found that taps into a <i>different</i> window left it alone on Android 15, 16 and 17 (none of 60 on each) but cancelled it on Android 14 (all 60). Without injection, none was cancelled.</p>
 
 <div class="page2">

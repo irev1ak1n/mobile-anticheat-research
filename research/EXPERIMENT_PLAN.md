@@ -132,5 +132,6 @@ Details are in `ANTI_CHEAT_RESEARCH.md`, `results/e1/summary.md` and `results/s2
 | Phases 2b and 2c | Not done; the assistive tools were skipped in the phone run |
 | Phase 3 | Done |
 | Phase 4 | Deferred |
+| Added later: window scope (`f1`) and a repeat of coverage and cancellation on 16 and 17 (`r1`) | Done |
 
 The "before any novelty claim" checklist is still open.

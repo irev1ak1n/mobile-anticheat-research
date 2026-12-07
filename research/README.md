@@ -15,7 +15,8 @@ other third-party service.
 | `audit/` | The final audit, and a second recomputation of the figures from the raw logs |
 | `paper/` | Technical paper, executive summary, recommendations, and the scripts that draw and print them |
 
-`data/e1/` is the run the report uses, and `data/f1/` the follow-up on window scope. Two folders are kept for the record and are not analysed: `data/x1/` is an
+`data/e1/` is the run the report uses, `data/f1/` the follow-up on window scope, and `data/r1/` a repeat of `coverage` and `residual` on fresh boots of
+Android 16 and 17. Two folders are kept for the record and are not analysed: `data/x1/` is an
 aborted first run in which some logs were never written, and `data/p0/` holds timings taken on a draining battery.
 Their `NOTE.md` files say what happened.
 
