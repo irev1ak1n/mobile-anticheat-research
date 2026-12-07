@@ -102,7 +102,7 @@ RECEIVERS = (("P1", "view", "Ordinary view"), ("P2", "listener", "SurfaceView to
 
 
 def coverage(audit):
-    left, top, cell, row = 230, 44, 90, 26
+    left, top, cell, row = 230, 52, 90, 26
     parts = [text(8, 16, "Injected taps from a non-tool service, with Android's protection set", 13, INK, weight=600)]
     for i, (_, android, device) in enumerate(PLATFORMS):
         parts.append(text(left + i * cell + cell / 2, top - 14, android, 11, INK, "middle", 600))
