@@ -1,0 +1,6 @@
+kind,origin,blocked,deliveredNs,eventNs,action,pointerCount,pointerId,toolType,deviceId,source,flags,x,y,pressure,size,touchMajor,xPrecision,yPrecision,classifyNs,verifyNs,verified,verifiedDeviceId,verifiedAccessibility,touchBacked
+click,,,1373546559145,,,,,,,,,,,,,,,,,,,,,false
+click,,,1374025369986,,,,,,,,,,,,,,,,,,,,,false
+click,,,1374495733269,,,,,,,,,,,,,,,,,,,,,false
+click,,,1374962640891,,,,,,,,,,,,,,,,,,,,,false
+click,,,1375412707280,,,,,,,,,,,,,,,,,,,,,false
