@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.content.res.Configuration
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.Looper
 import android.os.Process
 import android.view.accessibility.AccessibilityEvent
 import dev.rapidfire.diagnostics.SessionRecorder
@@ -105,4 +106,15 @@ class FireService : AccessibilityService() {
     }
 
     private val Configuration.isLandscape get() = orientation == Configuration.ORIENTATION_LANDSCAPE
+
+    companion object {
+        private val mainHandler = Handler(Looper.getMainLooper())
+
+        /** Invoked on the main thread. */
+        @Volatile var onStateChanged: (() -> Unit)? = null
+
+        fun notifyStateChanged() {
+            mainHandler.post { onStateChanged?.invoke() }
+        }
+    }
 }

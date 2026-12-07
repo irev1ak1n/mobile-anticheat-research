@@ -15,6 +15,13 @@ class TriggerView(context: Context) : View(context) {
             invalidate()
         }
 
+    var isEditing = false
+        set(value) {
+            if (field == value) return
+            field = value
+            invalidate()
+        }
+
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -31,8 +38,12 @@ class TriggerView(context: Context) : View(context) {
         val radius = minOf(centerX, centerY) - ringPaint.strokeWidth
         val crosshair = radius * 0.25f
 
-        fillPaint.color = if (isFiring) FIRING_COLOR else IDLE_COLOR
-        ringPaint.color = Color.WHITE
+        fillPaint.color = when {
+            isEditing -> EDITING_COLOR
+            isFiring -> FIRING_COLOR
+            else -> IDLE_COLOR
+        }
+        ringPaint.color = if (isEditing) Color.YELLOW else Color.WHITE
 
         canvas.drawCircle(centerX, centerY, radius, fillPaint)
         canvas.drawCircle(centerX, centerY, radius, ringPaint)
@@ -41,6 +52,7 @@ class TriggerView(context: Context) : View(context) {
     }
 
     private companion object {
+        const val EDITING_COLOR = 0xFF2979FF.toInt()
         const val FIRING_COLOR = 0xFFFF1744.toInt()
         const val IDLE_COLOR = 0xFF9E9E9E.toInt()
     }

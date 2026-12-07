@@ -20,6 +20,10 @@ import kotlin.math.roundToInt
 @SuppressLint("ClickableViewAccessibility")
 class TriggerOverlay(private val service: FireService, private val engine: TapEngine) {
 
+    @Volatile
+    var isEditing = false
+        private set
+
     private val windowManager = service.getSystemService(WindowManager::class.java)
     private val density get() = service.resources.displayMetrics.density
 
@@ -27,10 +31,7 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
     private val targetView = TargetMarkerView(service)
 
     private val triggerWindow = OverlayWindow(windowManager, triggerView)
-    private val targetWindow = OverlayWindow(windowManager, targetView).apply {
-        alpha = TARGET_ALPHA
-        isTouchable = false
-    }
+    private val targetWindow = OverlayWindow(windowManager, targetView).apply { alpha = TARGET_ALPHA }
 
     private var heldPointerId = MotionEvent.INVALID_POINTER_ID
 
@@ -41,19 +42,29 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
 
     init {
         triggerView.setOnTouchListener { _, event -> onTriggerTouch(event) }
+        targetView.setOnTouchListener { _, event -> isEditing && onEditDrag(targetWindow, event, ::onTargetMoved) }
     }
 
     fun refresh() {
         if (engine.isFiring) stopFiring("settings changed")
         updateBounds()
         triggerWindow.alpha = TriggerSettings.opacityPercent / 100f
+        targetWindow.isTouchable = isEditing
 
         val enabled = TriggerSettings.enabled
+        triggerView.isEditing = isEditing
         if (enabled) triggerWindow.show() else triggerWindow.hide()
         if (enabled && TriggerSettings.useSeparateTarget) targetWindow.show() else targetWindow.hide()
 
         updateTapPoint()
         triggerView.post(::measureScreenOffset)
+    }
+
+    fun setEditing(editing: Boolean) {
+        if (editing) stopFiring("edit mode")
+        isEditing = editing
+        refresh()
+        FireService.notifyStateChanged()
     }
 
     fun stopFiring(reason: String) = stopFiring(System.nanoTime(), reason)
@@ -122,7 +133,7 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
     private fun updateTouchableRegion(tapX: Int, tapY: Int) {
         val surfaceControl = triggerView.rootSurfaceControl ?: return
         val bounds = Rect(0, 0, triggerWindow.width, triggerWindow.height)
-        if (!bounds.contains(tapX, tapY)) {
+        if (isEditing || !bounds.contains(tapX, tapY)) {
             surfaceControl.setTouchableRegion(null)
             return
         }
@@ -136,6 +147,7 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
         val isDown = action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN
         when {
             event.isInjected(event.actionIndex) -> if (isDown) SessionRecorder.selfHits++
+            isEditing -> onEditDrag(triggerWindow, event, ::onTriggerMoved)
             TriggerSettings.fireMode == FireMode.TOGGLE -> if (isDown) toggleFiring(event)
             else -> onHoldTouch(event)
         }
@@ -159,6 +171,27 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
             MotionEvent.ACTION_UP -> stopFiring(event.eventTimeNanos, "finger up")
             MotionEvent.ACTION_CANCEL -> stopFiring(event.eventTimeNanos, "touch cancelled by system")
         }
+    }
+
+    private fun onEditDrag(window: OverlayWindow, event: MotionEvent, onFinished: () -> Unit): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> window.beginDrag(event)
+            MotionEvent.ACTION_MOVE -> window.continueDrag(event)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> onFinished()
+        }
+        return true
+    }
+
+    private fun onTriggerMoved() {
+        TriggerSettings.triggerPosition.set(triggerWindow.centerX, triggerWindow.centerY)
+        TriggerSettings.save()
+        triggerView.post(::measureScreenOffset)
+    }
+
+    private fun onTargetMoved() {
+        TriggerSettings.targetPosition.set(targetWindow.centerX, targetWindow.centerY)
+        TriggerSettings.save()
+        updateTapPoint()
     }
 
     private companion object {

@@ -3,19 +3,27 @@ package dev.rapidfire.overlay
 import android.annotation.SuppressLint
 import android.graphics.PixelFormat
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import kotlin.math.roundToInt
 
-/** An accessibility overlay window positioned by its centre. */
+/** A draggable accessibility overlay window positioned by its centre. */
 class OverlayWindow(private val windowManager: WindowManager, private val view: View) {
 
     private val params = createLayoutParams()
+    private var dragStartRawX = 0f
+    private var dragStartRawY = 0f
+    private var dragStartLeft = 0
+    private var dragStartTop = 0
+
     val left: Int get() = params.x
     val top: Int get() = params.y
     val width: Int get() = params.width
     val height: Int get() = params.height
+    val centerX: Float get() = params.x + params.width / 2f
+    val centerY: Float get() = params.y + params.height / 2f
 
     var alpha: Float
         get() = params.alpha
@@ -50,6 +58,19 @@ class OverlayWindow(private val windowManager: WindowManager, private val view: 
 
     fun removeImmediately() {
         if (view.parent != null) windowManager.removeViewImmediate(view)
+    }
+
+    fun beginDrag(event: MotionEvent) {
+        dragStartRawX = event.rawX
+        dragStartRawY = event.rawY
+        dragStartLeft = params.x
+        dragStartTop = params.y
+    }
+
+    fun continueDrag(event: MotionEvent) {
+        params.x = dragStartLeft + (event.rawX - dragStartRawX).roundToInt()
+        params.y = dragStartTop + (event.rawY - dragStartRawY).roundToInt()
+        windowManager.updateViewLayout(view, params)
     }
 
     // Positions are absolute screen coordinates, so they must not be mirrored in RTL locales.
