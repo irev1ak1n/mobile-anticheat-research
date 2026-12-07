@@ -58,7 +58,14 @@ def prepare(api):
     return name
 
 
-def boot(api, timeout=600):
+def booted(device):
+    try:
+        return device.shell("getprop sys.boot_completed", check=False, timeout=30).strip() == "1"
+    except subprocess.TimeoutExpired:  # a busy host can make a booting emulator this slow to answer
+        return False
+
+
+def boot(api, timeout=900):
     name = prepare(api)
     lab = lab_root()
     environment = dict(
@@ -81,7 +88,7 @@ def boot(api, timeout=600):
     while time.time() < deadline:
         if process.poll() is not None:
             raise RuntimeError(f"emulator exited; see {log.name}")
-        if device.shell("getprop sys.boot_completed", check=False, timeout=30).strip() == "1":
+        if booted(device):
             # A freshly created emulator keeps working for minutes after boot, and its "not responding"
             # dialogs would take the focus from the detector.
             device.shell("settings put global hide_error_dialogs 1")
