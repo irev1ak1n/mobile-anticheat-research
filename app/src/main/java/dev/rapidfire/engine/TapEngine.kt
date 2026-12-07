@@ -27,6 +27,7 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
 
     private val maxTapsPerGesture = GestureDescription.getMaxStrokeCount().coerceIn(1, 20)
     private val gesturesBySize = arrayOfNulls<GestureDescription>(maxTapsPerGesture + 1)
+    private var abortGesture: GestureDescription? = null
 
     private var x = 0f
     private var y = 0f
@@ -53,13 +54,14 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
         val newPress = pressMs.toLong().coerceAtLeast(1)
         val newPeriod = periodMs.toLong().coerceAtLeast(newPress + 1)
         val unchanged = newX == x && newY == y && newPress == this.pressMs && newPeriod == this.periodMs
-        if (unchanged) return
+        if (unchanged && abortGesture != null) return
 
         x = newX
         y = newY
         this.pressMs = newPress
         this.periodMs = newPeriod
         gesturesBySize.fill(null)
+        abortGesture = createAbortGesture()
     }
 
     fun start(downNs: Long) {
@@ -76,7 +78,11 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
         handler.removeCallbacks(resultTimeout)
         SessionRecorder.releaseNs = releaseNs
         SessionRecorder.stopReason = reason
-        awaitingResult = false
+        if (awaitingResult) {
+            abortGesture?.let { service.dispatchGesture(it, null, null) }
+            SessionRecorder.pendingTapsAborted = true
+            awaitingResult = false
+        }
         generation++
         SessionRecorder.stopNs = System.nanoTime()
         onSessionEnd?.invoke()
@@ -146,6 +152,18 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
             val path = tapPath()
             repeat(size) { addStroke(StrokeDescription(path, it * periodMs, pressMs)) }
         }.build().also { gesturesBySize[size] = it }
+
+    /**
+     * Continuing a stroke the system has never seen fails validation and drops every pending tap
+     * without injecting a new one.
+     */
+    private fun createAbortGesture(): GestureDescription {
+        val path = tapPath()
+        val undispatchedStroke = StrokeDescription(path, 0, 1, true)
+        return GestureDescription.Builder()
+            .addStroke(undispatchedStroke.continueStroke(path, 0, 1, false))
+            .build()
+    }
 
     private fun tapPath() = Path().apply { moveTo(x, y) }
 
