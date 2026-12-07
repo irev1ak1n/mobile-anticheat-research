@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /** A draggable accessibility overlay window positioned by its centre. */
@@ -72,6 +73,9 @@ class OverlayWindow(private val windowManager: WindowManager, private val view: 
         params.y = dragStartTop + (event.rawY - dragStartRawY).roundToInt()
         windowManager.updateViewLayout(view, params)
     }
+
+    fun isDraggedBeyond(slop: Int, event: MotionEvent): Boolean =
+        abs(event.rawX - dragStartRawX) > slop || abs(event.rawY - dragStartRawY) > slop
 
     // Positions are absolute screen coordinates, so they must not be mirrored in RTL locales.
     @SuppressLint("RtlHardcoded")

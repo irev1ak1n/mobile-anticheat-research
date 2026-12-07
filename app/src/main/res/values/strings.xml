@@ -5,4 +5,9 @@
     <string name="service_label">RapidFire trigger</string>
     <string name="service_summary">Floating rapid-fire trigger</string>
     <string name="service_description">Draws a floating trigger over other apps and, while you hold it, taps repeatedly at the point you chose. It does not read screen content or collect any data.</string>
+
+    <string name="pill_on">ON</string>
+    <string name="pill_off">OFF</string>
+    <string name="pill_edit">EDIT</string>
+    <string name="pill_done">DONE</string>
 </resources>
