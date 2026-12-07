@@ -5,3 +5,4 @@ build/
 *.apk
 *.iml
 local.properties
+__pycache__/
