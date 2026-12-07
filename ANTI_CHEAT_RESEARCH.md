@@ -112,7 +112,7 @@ With 0 of 400 independent trials the 95% upper bound would be about 0.9%. These 
 
 ### F3. Real touches are marked on Android 14 and 15 **[Measured]**
 
-With no gesture service enabled, none of 210 touchscreen events carried `0x800`. With RapidFire, a non-tool service or a tool service enabled and idle, all 210 did, on both versions. The same held on an activity window, an ordinary app overlay and an accessibility overlay, with the service idle or injecting elsewhere (every one of about 30 downs per condition). Device ID and tool type kept their hardware values. On 16 and 17 no condition marked them.
+With no gesture service enabled, none of 210 touchscreen events carried `0x800`. With RapidFire, a non-tool service or a tool service enabled and idle, all 210 did, on both versions. The same held on an activity window, an ordinary app overlay and an accessibility overlay (every one of about 30 downs per condition). The conditions meant to have the service injecting elsewhere did not achieve that on 14 and 15: the first real touch cancelled the injected gesture after 3 to 7 taps, so those runs are in effect more idle runs. On 16 and 17 the injection continued (145 to 150 taps per condition). Device ID and tool type kept their hardware values. On 16 and 17 no condition marked them.
 
 The source explains it: on 14 and 15 `MotionEventInjector.onMotionEvent` adds the marker to real events that pass through it, and it is active whenever an enabled service can perform gestures. Android 16 retains this path when certain platform flags are off (section 8). **[AOSP]** A retail phone could therefore differ from the 16 image.
 
