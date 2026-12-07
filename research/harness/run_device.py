@@ -56,9 +56,12 @@ class Phone:
         input("    Press Enter here when you are done. ")
 
     def ready(self, instruction):
-        """Waits before anything starts, so reading the instruction does not use up the time."""
+        """Counts down after the instruction is read, so it is clear when the touching should begin."""
         self.say(instruction)
-        input("    Read that first. Press Enter here to START, then do it at once. ")
+        input("    Do NOT touch the phone yet. Press Enter here, then wait for GO. ")
+        for left in (3, 2, 1):
+            print(f"    {left}...", flush=True)
+            time.sleep(1)
 
     def optional(self, instruction):
         self.say(instruction)
@@ -312,7 +315,7 @@ def residual_section(device, session, person, accessibility):
                          "finger on the left side of the bottom blue area, slide it slowly for 2 seconds, lift.")
             started = time.time()
             device.command("plain", "tap", x=point[0], y=point[1], count=60, period=500, press=50)
-            person.act("The phone is tapping now. Slide your finger.", script if screen else None)
+            person.act("GO. The phone is tapping now: slide your finger.", script if screen else None)
             # Leaving the test screen early would let the remaining taps land elsewhere on the phone.
             time.sleep(max(0.0, 31 - (time.time() - started)))
 
