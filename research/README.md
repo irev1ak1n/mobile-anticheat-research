@@ -33,12 +33,17 @@ later, and Python 3.10 or later. No Python packages.
    under `<lab>/sdk/system-images/`, where `<lab>` is `D:/android-lab` or the `ANDROID_LAB` variable. Allow
    about 10 GB per emulator.
 
-3. Run and analyse. One emulator boots at a time.
+3. Run, check and analyse. The runner boots one emulator at a time; two at once did not fit on the 32 GB computer
+   used here.
 
    ```
    python research/harness/run_experiments.py --run <name> --api 34 35 36 37
+   python research/harness/check.py research/data/<name>
    python research/harness/analyze.py research/data/<name> research/results/<name>
    ```
+
+   Keep `<name>` short. Windows paths are limited to 260 characters, and committing from a deep folder may need
+   `git -c core.longpaths=true`.
 
 ## What the experiments do
 
@@ -71,7 +76,9 @@ python research/harness/run_experiments.py --run <name> --only coverage windows 
   cover event metadata only, not the timing analyser.
 - **Events are not independent.** Intervals are computed over events; the number of sessions is shown beside them.
 - Log columns are defined in `detector/src/main/java/dev/touchorigin/EventLog.kt`.
-- `meta.json` records the system build and the source commit of the apps. It holds no device serial number.
+- `meta.json` records the system build, and for each invocation the experiments, the source commit and whether the
+  apps or harness had uncommitted changes. It holds no device serial number. A commit that only adds logs or
+  documents also changes the recorded commit; compare `app/`, `detector/`, `injector/` and `research/harness/`.
 
 ## Galaxy S24 Ultra (SM-S928U1)
 
