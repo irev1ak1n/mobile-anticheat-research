@@ -13,6 +13,7 @@ from pathlib import Path
 
 import analyze
 import stats
+from run_experiments import merge_meta
 from adb import Device, long_path
 from touchscreen import EVENT, Touchscreen
 
@@ -89,6 +90,17 @@ class MissingFileTest(unittest.TestCase):
         device = self.device("cat: files/a.csv: No such file or directory\n")
         with self.assertRaises(RuntimeError):
             device.wait_for_app_file("x", "a.csv", lambda text: True, timeout=0)
+
+
+class MetaTest(unittest.TestCase):
+    def test_a_later_invocation_keeps_earlier_failures_and_sources(self):
+        first = merge_meta({}, {"source_commit": "a"}, ["origins", "prevention"], {"origins": "x"}, {"n": 1})
+        second = merge_meta(first, {"source_commit": "b"}, ["performance"], {}, {})
+        self.assertEqual(second["failures"], {"origins": "x"})
+        self.assertEqual(second["notes"], {"n": 1})
+        self.assertEqual([i["source_commit"] for i in second["invocations"]], ["a", "b"])
+        rerun = merge_meta(second, {"source_commit": "c"}, ["origins"], {}, {})
+        self.assertEqual(rerun["failures"], {})
 
 
 class AnalysisTest(unittest.TestCase):

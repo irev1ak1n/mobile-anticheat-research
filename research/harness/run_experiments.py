@@ -272,6 +272,18 @@ def metadata(device):
     }
 
 
+def merge_meta(old, new, chosen, failures, notes):
+    """One folder can be filled by several invocations; none may hide another's failures or source."""
+    kept = {name: error for name, error in old.get("failures", {}).items() if name not in chosen}
+    invocation = {key: new.get(key) for key in ("started", "source_commit", "uncommitted_changes")}
+    return {
+        **new,
+        "failures": {**kept, **failures},
+        "notes": {**old.get("notes", {}), **notes},
+        "invocations": old.get("invocations", []) + [{**invocation, "experiments": list(chosen)}],
+    }
+
+
 def run_on(device, run, chosen):
     folder = long_path(REPOSITORY / "research" / "data" / run / f"api{device.property('ro.build.version.sdk')}")
     folder.mkdir(parents=True, exist_ok=True)
@@ -295,11 +307,8 @@ def run_on(device, run, chosen):
     finally:
         device.set_services()
         previous = folder / "meta.json"
-        if previous.exists():
-            old = json.loads(previous.read_text(encoding="utf-8"))
-            info.setdefault("notes", {}).update(old.get("notes", {}))
-        info.setdefault("notes", {}).update(session.notes)
-        info["failures"] = failures
+        old = json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else {}
+        info = merge_meta(old, info, chosen, failures, session.notes)
         previous.write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8", newline="\n")
     return failures
 
