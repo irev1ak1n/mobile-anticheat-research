@@ -13,6 +13,10 @@ other third-party service.
 | `data/baseline-api37/` | The earlier Android 17 measurements, with the probe app and scripts that made them |
 | `results/<run>/` | `summary.md` and `summary.json`, generated from `data/<run>/` |
 
+`data/e1/` is the run the report uses. Two folders are kept for the record and are not analysed: `data/x1/` is an
+aborted first run in which some logs were never written, and `data/p0/` holds timings taken on a draining battery.
+Their `NOTE.md` files say what happened.
+
 The apps under test are the modules `detector` (Touch Origin), `injector` (test fixture) and `app` (RapidFire).
 Touch Origin was called InputGuard until after the first emulator run, so that run's logs use the old package names. It
 was renamed because an unrelated, older repository already uses that name.
@@ -44,6 +48,13 @@ later, and Python 3.10 or later. No Python packages.
 
    Keep `<name>` short. Windows paths are limited to 260 characters, and committing from a deep folder may need
    `git -c core.longpaths=true`.
+
+   Keep the computer on mains power, awake and otherwise idle. A sleep or an empty battery stops a run part way,
+   and a throttled processor makes timings meaningless. Run `performance` on its own:
+
+   ```
+   python research/harness/run_experiments.py --run <name> --api 34 35 36 37 --only performance
+   ```
 
 ## What the experiments do
 
@@ -83,7 +94,8 @@ python research/harness/run_experiments.py --run <name> --only coverage windows 
 ## Galaxy S24 Ultra (SM-S928U1)
 
 This is the one part that needs a person. The sections can be run separately; allow about 45 minutes for all of
-them. None of this has been run on a phone yet.
+them. None of this has been run on a phone yet. All five sections were rehearsed on the Android 16 emulator on
+7 December 2026 with scripted touches standing in for the person, which tests the script, not the phone.
 
 | Section | Your part |
 |---|---|
@@ -111,6 +123,8 @@ python research/harness/run_device.py --run s24u-1
 python research/harness/run_device.py --run s24u-1 --only coverage assistive
 python research/harness/analyze.py research/data/s24u-1 research/results/s24u-1
 ```
+
+A rehearsal on an emulator takes the same options: `--dry-run --serial emulator-5564`.
 
 The script checks the model number and asks before changing anything. It keeps your own accessibility services
 enabled, adds the test services only while a step needs them, and restores the original list at the end. If the
