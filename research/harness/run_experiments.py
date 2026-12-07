@@ -70,7 +70,7 @@ class Session:
         print("   ", label, flush=True)
 
     def _bounds(self):
-        deadline = time.time() + 20
+        deadline = time.time() + 45
         while time.time() < deadline:
             time.sleep(1)
             parts = self.device.app_file(DETECTOR, "target.txt").split()
