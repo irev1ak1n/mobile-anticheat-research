@@ -23,6 +23,16 @@ class OverlayWindow(private val windowManager: WindowManager, private val view: 
             params.alpha = value
         }
 
+    var isTouchable: Boolean
+        get() = params.flags and LayoutParams.FLAG_NOT_TOUCHABLE == 0
+        set(value) {
+            params.flags = if (value) {
+                params.flags and LayoutParams.FLAG_NOT_TOUCHABLE.inv()
+            } else {
+                params.flags or LayoutParams.FLAG_NOT_TOUCHABLE
+            }
+        }
+
     fun setBounds(centerX: Float, centerY: Float, width: Int, height: Int) {
         params.width = width
         params.height = height

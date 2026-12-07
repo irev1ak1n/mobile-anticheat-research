@@ -14,7 +14,7 @@ import dev.rapidfire.settings.TriggerSettings
 import kotlin.math.roundToInt
 
 /**
- * Owns the trigger window and starts or stops the [engine] from
+ * Owns the trigger and target marker windows and starts or stops the [engine] from
  * touches on the trigger. Confined to the service's input thread.
  */
 @SuppressLint("ClickableViewAccessibility")
@@ -24,8 +24,13 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
     private val density get() = service.resources.displayMetrics.density
 
     private val triggerView = TriggerView(service)
+    private val targetView = TargetMarkerView(service)
 
     private val triggerWindow = OverlayWindow(windowManager, triggerView)
+    private val targetWindow = OverlayWindow(windowManager, targetView).apply {
+        alpha = TARGET_ALPHA
+        isTouchable = false
+    }
 
     private var heldPointerId = MotionEvent.INVALID_POINTER_ID
 
@@ -45,6 +50,7 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
 
         val enabled = TriggerSettings.enabled
         if (enabled) triggerWindow.show() else triggerWindow.hide()
+        if (enabled && TriggerSettings.useSeparateTarget) targetWindow.show() else targetWindow.hide()
 
         updateTapPoint()
         triggerView.post(::measureScreenOffset)
@@ -55,6 +61,7 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
     fun remove() {
         stopFiring("overlay removed")
         triggerWindow.removeImmediately()
+        targetWindow.removeImmediately()
     }
 
     private fun startFiring(downNs: Long, pointerId: Int) {
@@ -74,10 +81,14 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
         val screen = windowManager.currentWindowMetrics.bounds
         val radius = (TriggerSettings.radiusDp * density).roundToInt().coerceAtLeast(MIN_RADIUS_PX)
         val trigger = TriggerSettings.triggerPosition
+        val target = TriggerSettings.targetPosition
 
         if (!trigger.isSet) trigger.set(screen.width() * 0.8f, screen.height() * 0.7f)
+        if (!target.isSet) target.set(trigger.x, trigger.y + radius + TARGET_GAP_DP * density)
 
+        val targetRadius = (TARGET_RADIUS_DP * density).roundToInt()
         triggerWindow.setBounds(trigger.x, trigger.y, 2 * radius, 2 * radius)
+        targetWindow.setBounds(target.x, target.y, 2 * targetRadius, 2 * targetRadius)
     }
 
     private fun measureScreenOffset() {
@@ -91,8 +102,15 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
     private fun updateTapPoint() {
         val left = triggerWindow.left + screenOffsetX
         val top = triggerWindow.top + screenOffsetY
-        val tapX = left + triggerWindow.width / 2
-        val tapY = top + triggerWindow.height / 2
+        val tapX: Int
+        val tapY: Int
+        if (TriggerSettings.useSeparateTarget) {
+            tapX = (TriggerSettings.targetPosition.x + screenOffsetX).roundToInt()
+            tapY = (TriggerSettings.targetPosition.y + screenOffsetY).roundToInt()
+        } else {
+            tapX = left + triggerWindow.width / 2
+            tapY = top + triggerWindow.height / 2
+        }
         engine.configure(tapX.toFloat(), tapY.toFloat(), TriggerSettings.pressMs, TriggerSettings.periodMs)
         updateTouchableRegion(tapX - left, tapY - top)
     }
@@ -145,5 +163,8 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
 
     private companion object {
         const val MIN_RADIUS_PX = 8
+        const val TARGET_RADIUS_DP = 14
+        const val TARGET_GAP_DP = 16
+        const val TARGET_ALPHA = 0.9f
     }
 }
