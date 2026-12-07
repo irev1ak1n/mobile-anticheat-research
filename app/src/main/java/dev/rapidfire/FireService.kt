@@ -87,6 +87,8 @@ class FireService : AccessibilityService() {
         super.onDestroy()
     }
 
+    fun applySettings() = withOverlay { refresh() }
+
     fun setEnabled(enabled: Boolean) = withOverlay { setEnabled(enabled) }
 
     private fun withOverlay(action: TriggerOverlay.() -> Unit) {

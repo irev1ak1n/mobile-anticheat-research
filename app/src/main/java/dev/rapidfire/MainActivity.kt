@@ -10,17 +10,23 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ScrollView
+import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
+import dev.rapidfire.settings.FireMode
 import dev.rapidfire.settings.TriggerSettings
 import dev.rapidfire.ui.applySystemBarPadding
+import kotlin.reflect.KMutableProperty0
 
 class MainActivity : Activity() {
 
     private lateinit var content: LinearLayout
     private lateinit var statusText: TextView
     private lateinit var enabledSwitch: Switch
+    private val controlUpdaters = mutableListOf<() -> Unit>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,6 +44,8 @@ class MainActivity : Activity() {
         setContentView(scrollView)
 
         addServiceSection()
+        addBehaviourSection()
+        addAppearanceSection()
     }
 
     override fun onResume() {
@@ -68,10 +76,32 @@ class MainActivity : Activity() {
         content.addView(enabledSwitch)
     }
 
+    private fun addBehaviourSection() {
+        addHeader(R.string.section_behaviour)
+        addRadioGroup(
+            listOf(R.string.mode_hold, R.string.mode_toggle),
+            selectedIndex = { TriggerSettings.fireMode.ordinal },
+            onSelected = { TriggerSettings.fireMode = FireMode.entries[it] },
+        )
+        addHeader(R.string.section_tap_point)
+        addRadioGroup(
+            listOf(R.string.tap_point_under_trigger, R.string.tap_point_separate),
+            selectedIndex = { if (TriggerSettings.useSeparateTarget) 1 else 0 },
+            onSelected = { TriggerSettings.useSeparateTarget = it == 1 },
+        )
+    }
+
+    private fun addAppearanceSection() {
+        addHeader(R.string.section_appearance)
+        addSlider(R.string.trigger_radius, 16..120, TriggerSettings::radiusDp) { getString(R.string.value_dp, it) }
+        addSlider(R.string.opacity, 5..100, TriggerSettings::opacityPercent) { getString(R.string.value_percent, it) }
+    }
+
     private fun refresh() {
         val service = FireService.instance
         statusText.setText(if (service != null) R.string.service_running else R.string.service_off)
         enabledSwitch.isChecked = TriggerSettings.enabled
+        controlUpdaters.forEach { it() }
     }
 
     private fun setTriggerEnabled(enabled: Boolean) {
@@ -83,6 +113,11 @@ class MainActivity : Activity() {
             TriggerSettings.enabled = enabled
             TriggerSettings.save()
         }
+    }
+
+    private fun applySettings() {
+        TriggerSettings.save()
+        FireService.instance?.applySettings()
     }
 
     private fun openAppInfo() {
@@ -98,6 +133,59 @@ class MainActivity : Activity() {
             }
             .setNegativeButton(R.string.disclosure_decline, null)
             .show()
+    }
+
+    private fun addHeader(text: Int) {
+        content.addView(createText(text, textSize = 18f).apply { setPadding(0, dp(20), 0, dp(4)) })
+    }
+
+    private fun addRadioGroup(options: List<Int>, selectedIndex: () -> Int, onSelected: (Int) -> Unit) {
+        val group = RadioGroup(this)
+        val buttonIds = options.map { option ->
+            val button = RadioButton(this).apply {
+                id = View.generateViewId()
+                setText(option)
+            }
+            group.addView(button)
+            button.id
+        }
+        group.setOnCheckedChangeListener { _, checkedId ->
+            val index = buttonIds.indexOf(checkedId)
+            if (index >= 0 && index != selectedIndex()) {
+                onSelected(index)
+                applySettings()
+            }
+        }
+        controlUpdaters += { group.check(buttonIds[selectedIndex()]) }
+        content.addView(group)
+    }
+
+    private fun addSlider(label: Int, range: IntRange, setting: KMutableProperty0<Int>, format: (Int) -> String) {
+        val labelView = createText(textSize = 15f)
+        val seekBar = SeekBar(this).apply { max = range.last - range.first }
+        fun updateLabel() {
+            labelView.text = getString(R.string.slider_label, getString(label), format(setting.get()))
+        }
+        seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
+                if (!fromUser) return
+                setting.set(progress + range.first)
+                updateLabel()
+            }
+
+            override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
+
+            override fun onStopTrackingTouch(seekBar: SeekBar) {
+                applySettings()
+                refresh()
+            }
+        })
+        controlUpdaters += {
+            seekBar.progress = setting.get() - range.first
+            updateLabel()
+        }
+        content.addView(labelView)
+        content.addView(seekBar)
     }
 
     private fun createText(text: Int? = null, textSize: Float) = TextView(this).apply {
