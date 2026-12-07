@@ -19,6 +19,8 @@ def problems(folder):
     if not meta_file.exists():
         return ["meta.json is missing: the run did not finish"]
     meta = json.loads(meta_file.read_text(encoding="utf-8"))
+    if "sdk" not in meta:
+        return ["meta.json has no device details: the run did not finish"]
     found = [f"experiment failed: {name}: {error}" for name, error in (meta.get("failures") or {}).items()]
     if any(invocation.get("uncommitted_changes") for invocation in meta.get("invocations", [meta])):
         found.append("made with uncommitted changes to the apps or the harness")

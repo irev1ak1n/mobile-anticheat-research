@@ -611,9 +611,15 @@ def markdown(results):
     return "\n".join(out)
 
 
+def finished(folder):
+    """The runner writes the device's details only when an invocation ends."""
+    meta = folder / "meta.json"
+    return meta.exists() and "sdk" in json.loads(meta.read_text(encoding="utf-8"))
+
+
 def analyze(data):
     return {int(folder.name[3:]): analyze_device(folder)
-            for folder in sorted(data.glob("api*")) if (folder / "meta.json").exists()}
+            for folder in sorted(data.glob("api*")) if finished(folder)}
 
 
 def main():
