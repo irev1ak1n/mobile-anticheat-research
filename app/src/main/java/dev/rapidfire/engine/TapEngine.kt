@@ -7,12 +7,15 @@ import android.graphics.Path
 import android.os.Handler
 import android.os.SystemClock
 import dev.rapidfire.diagnostics.SessionRecorder
+import dev.rapidfire.settings.TriggerSettings
 
 /**
- * Chains single-tap gestures for as long as the trigger is active. Confined to the
+ * Chains gestures of one or more taps for as long as the trigger is active. Confined to the
  * thread of [handler].
  *
  * Dispatching a gesture cancels the one in flight, so each gesture waits for the previous result.
+ * Up to Android 15 any real touch event also cancels pending taps; automatic batching therefore
+ * falls back to a single tap after a cancellation and doubles again after each success.
  */
 class TapEngine(private val service: AccessibilityService, private val handler: Handler) {
 
@@ -22,7 +25,8 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
     var isFiring = false
         private set
 
-    private var gesture: GestureDescription? = null
+    private val maxTapsPerGesture = GestureDescription.getMaxStrokeCount().coerceIn(1, 20)
+    private val gesturesBySize = arrayOfNulls<GestureDescription>(maxTapsPerGesture + 1)
 
     private var x = 0f
     private var y = 0f
@@ -31,6 +35,8 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
 
     private var generation = 0
     private var awaitingResult = false
+    private var autoBatchSize = 1
+    private var lastBatchSize = 1
     private var lastDispatchMs = 0L
 
     private val dispatchNext = Runnable { dispatchNextGesture() }
@@ -53,13 +59,13 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
         y = newY
         this.pressMs = newPress
         this.periodMs = newPeriod
-        gesture = null
+        gesturesBySize.fill(null)
     }
 
     fun start(downNs: Long) {
         if (isFiring) return
         isFiring = true
-        SessionRecorder.begin(downNs, maxTapsPerGesture = 1)
+        SessionRecorder.begin(downNs, maxTapsPerGesture)
         dispatchNextGesture()
     }
 
@@ -78,12 +84,15 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
 
     private fun dispatchNextGesture() {
         if (!isFiring || awaitingResult) return
-        val tap = gesture ?: createGesture().also { gesture = it }
+        val requestedSize = TriggerSettings.tapsPerGesture
+        val size = (if (requestedSize == TriggerSettings.AUTO_BATCH) autoBatchSize else requestedSize)
+            .coerceIn(1, maxTapsPerGesture)
+        val gesture = gestureOf(size)
         val callback = resultCallback(++generation)
 
         val dispatchNs = System.nanoTime()
         awaitingResult = true
-        val accepted = service.dispatchGesture(tap, callback, handler)
+        val accepted = service.dispatchGesture(gesture, callback, handler)
         lastDispatchMs = SystemClock.uptimeMillis()
         if (!accepted) {
             awaitingResult = false
@@ -91,9 +100,11 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
             handler.postAtTime(dispatchNext, lastDispatchMs + REJECTED_RETRY_MS)
             return
         }
-        SessionRecorder.onDispatched(dispatchNs, 1)
+        lastBatchSize = size
+        SessionRecorder.onDispatched(dispatchNs, size)
         handler.removeCallbacks(resultTimeout)
-        handler.postAtTime(resultTimeout, lastDispatchMs + pressMs + RESULT_TIMEOUT_MS)
+        val gestureDurationMs = (size - 1) * periodMs + pressMs
+        handler.postAtTime(resultTimeout, lastDispatchMs + gestureDurationMs + RESULT_TIMEOUT_MS)
     }
 
     private fun resultCallback(gestureGeneration: Int) = object : AccessibilityService.GestureResultCallback() {
@@ -111,12 +122,15 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
 
     private fun scheduleNext(cancelled: Boolean) {
         if (!isFiring) return
+        if (TriggerSettings.tapsPerGesture == TriggerSettings.AUTO_BATCH) {
+            autoBatchSize = if (cancelled) 1 else minOf(maxTapsPerGesture, autoBatchSize * 2)
+        }
         val now = SystemClock.uptimeMillis()
         if (cancelled) {
             handler.postAtTime(dispatchNext, nextSlotAfter(now + CANCELLED_RETRY_MS))
             return
         }
-        val due = lastDispatchMs + periodMs
+        val due = lastDispatchMs + lastBatchSize * periodMs
         if (due > now) handler.postAtTime(dispatchNext, due) else dispatchNextGesture()
     }
 
@@ -127,8 +141,11 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
         return slot + missedPeriods * periodMs
     }
 
-    private fun createGesture(): GestureDescription =
-        GestureDescription.Builder().addStroke(StrokeDescription(tapPath(), 0, pressMs)).build()
+    private fun gestureOf(size: Int): GestureDescription =
+        gesturesBySize[size] ?: GestureDescription.Builder().apply {
+            val path = tapPath()
+            repeat(size) { addStroke(StrokeDescription(path, it * periodMs, pressMs)) }
+        }.build().also { gesturesBySize[size] = it }
 
     private fun tapPath() = Path().apply { moveTo(x, y) }
 
