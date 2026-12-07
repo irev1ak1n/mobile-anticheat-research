@@ -1,34 +1,34 @@
-# Detecting accessibility-based auto-fire on Android
+# Detecting and blocking accessibility-based auto-fire on Android
 
-A case study of RapidFire, an overlay trigger that injects repeated taps through an accessibility service. Source references are to commit `6bab6b8`. Measurements were taken on 6 December 2026.
+A case study of RapidFire, an overlay trigger that injects repeated taps through an accessibility service. It is measured with Touch Origin, a separate offline detector written for this study, on Android 14 to 17 emulators on 7 December 2026.
 
 ## 1. Executive summary
 
-RapidFire is detectable by an ordinary foreground app. No root access, special permission or statistical model is needed.
+- **Android labels injected taps, and the label held on all four versions.** A rule using the accessibility flag, device ID and tool type caught every synthetic touch-down (1,526 to 2,871 per version) and flagged none of 400 scripted touchscreen touch-downs per version. These markers are set by the platform, so this shows consistent platform behaviour on these images, not detector skill against an adversary.
+- **The flag alone is unsafe on Android 14 and 15.** While any gesture-capable service was enabled, even idle, every recorded touchscreen event carried the accessibility flag. 300 of 400 touch-downs would have been wrongly flagged. On Android 16 and 17 none were.
+- **Android's own protection works from Android 16, with gaps.** Marking a view as accessibility-data-sensitive stopped non-tool injected taps on 16 and 17 and did nothing to injected touches on 14 and 15. Taps still reached an `Activity.dispatchTouchEvent` override, parent and Activity fallback handlers, and native code reading the input queue.
+- **Blocking a tap does not undo its side effect.** On Android 16 and 17 a blocked injected tap still cancelled the player's own finger on the same window, in most or all trials.
+- **Touch checks do not see everything.** A service can activate a control without any touch event. The app's touch filter did not stop that; Android's protection stopped it for non-tool services on all four versions.
+- **Declared accessibility tools pass.** Both Android's protection and the detector's blocking of untrusted injection trust a service that declares itself a tool. The declaration is made by the service.
 
-- **Android labels the taps.** All 15,916 injected events recorded by an unprivileged test app carried the accessibility flag `0x800`, device ID `-1` and tool type `UNKNOWN`. None of the 406 events from the emulator's touchscreen did.
-- **The label can be authenticated.** `InputManager.verifyInputEvent()` confirmed the flag and device ID for all 361 injected DOWN and UP events checked.
-- **The service is visible.** The test app could list the enabled service and its gesture capability, even when Android hid the RapidFire package from it.
-- **The taps can be blocked.** Marking the receiving view as accessibility-data-sensitive blocked every injected tap on the Android 17 emulator (0 delivered, against 364 without it). Real touches still arrived.
-- **Timing is a weaker, secondary signal.** The event timestamps are machine-regular, but no human baseline was collected, so this report makes no measured claim about separating RapidFire from skilled players by timing alone.
+**Main recommendation:** block non-tool injected taps on the fire control, and check every path your input actually takes. Never penalise on the flag alone or on an enabled service alone.
 
-**Main recommendation:** prefer blocking injected taps on the fire control over banning accounts. If enforcement is needed, require several independent signals. Accessibility services are legitimate, and on Android 15 the `0x800` flag alone can also appear on real touches (section 6.1).
-
-**Main limitation:** nothing was tested in PUBG Mobile, on a Samsung device, or on a running Android 15 or 16 system. What PUBG Mobile's anti-cheat collects today is unknown.
+**Main limitations:** emulators only, scripted touches in place of people, no assistive technology, no physical phone, no game engine. Nothing was tested in PUBG Mobile, and what its anti-cheat collects today is unknown.
 
 ### Evidence labels
 
 | Label | Meaning |
 |---|---|
-| **[Code]** | Verified fact: read directly in this repository |
-| **[AOSP]** | Verified in public Android source; assumes the device vendor has not changed it |
-| **[Measured]** | Experimental finding: observed on the Android 17 emulator described in section 7 |
+| **[Code]** | Read directly in this repository |
+| **[AOSP]** | Read in public Android source; assumes the device vendor has not changed it |
+| **[Measured]** | Observed in emulator run `e1` (section 7) |
+| **[Earlier run]** | Observed in the first Android 17 measurements (`research/data/baseline-api37/`) |
 | **[Documented]** | Stated in official documentation |
 | **[Hypothesis]** | Untested |
 
 ## 2. Architecture and input pipeline
 
-Kotlin paths are relative to `app/src/main/java/dev/rapidfire/`.
+Kotlin paths are relative to `app/src/main/java/dev/rapidfire/`. Line numbers refer to commit `6bab6b8`.
 
 ### 2.1 Components
 
@@ -41,9 +41,7 @@ Kotlin paths are relative to `app/src/main/java/dev/rapidfire/`.
 | Service configuration | `canPerformGestures="true"`, `isAccessibilityTool="false"` | `app/src/main/res/xml/accessibility_service_config.xml:4,7` |
 | Manifest | Exported service guarded by `BIND_ACCESSIBILITY_SERVICE` | `app/src/main/AndroidManifest.xml:19-30` |
 
-The manifest requests no permissions, not even internet access or `SYSTEM_ALERT_WINDOW`. The build declares no third-party libraries. The service handles no accessibility events (`FireService.kt:79`) and cannot read window content. **[Code]**
-
-It does not use root, `/dev/uinput`, shell injection, hooking or game memory access. **[Code]**
+The manifest requests no permissions, not even internet access or `SYSTEM_ALERT_WINDOW`. The build declares no third-party libraries. The service handles no accessibility events (`FireService.kt:79`) and cannot read window content. It does not use root, `/dev/uinput`, shell injection, hooking or game memory access. **[Code]**
 
 ### 2.2 From finger to injected tap
 
@@ -65,47 +63,141 @@ finger on trigger overlay
 
 When the tap point is under the trigger, `updateTouchableRegion` cuts a 3 x 3 pixel hole in the overlay's touch area so taps reach the app below (`overlay/TriggerOverlay.kt:158-168`). **[Code]**
 
-## 3. Confirmed findings
+### 2.3 The detector
 
-### F1. Injected taps carry explicit system markers
+Touch Origin (`detector/`) is a separate app with no permissions and no network access. It classifies each touch (`core/Origin.kt`), can block (`core/BlockPolicy.kt`), measures timing regularity (`core/TimingAnalyzer.kt`) and logs every event. **[Code]**
 
-| Property | Injected (15,916 events) | Emulator touchscreen (406 events) |
+| Origin | Rule |
+|---|---|
+| Accessibility service | Flag `0x800` and unknown tool type |
+| Accessibility tool | The same plus flag `0x1000`, except on cancel events |
+| Flagged hardware | Flag `0x800` with a real tool type; not treated as injection |
+| Virtual device | Device ID `-1` without the flag, for example `adb shell input` |
+| Hardware | None of the above |
+
+| Mode | Blocks |
+|---|---|
+| Observe | Nothing |
+| Block untrusted accessibility | Non-tool injected touches. Where the tool flag is absent, injection is trusted only if every enabled gesture service declares itself a tool |
+| Block all synthetic | All accessibility and virtual-device touches |
+
+## 3. Findings
+
+Counts are touch-downs unless stated. Events within one session are not independent, so no figure here is a population error rate.
+
+### F1. Injected taps carry system markers **[Measured]**
+
+| Property | Injected through accessibility | Emulator touchscreen | `adb shell input` |
+|---|---|---|---|
+| Flag `0x800` | Always set | Set on 14 and 15 while a gesture service is enabled; otherwise clear | Clear |
+| Flag `0x1000` | Tool services on 16 and 17 only | Clear | Clear |
+| `getDeviceId()` | `-1` | `4` or `12`, by image | `-1` |
+| `getToolType()` | `0` (unknown) | `1` (finger) | `1` (finger) |
+| Event times | Whole milliseconds | Not aligned, apart from a few events | Whole milliseconds |
+
+Android hard-codes the unknown tool type, pressure and size of 1.0 and precision of 1 in `MotionEventInjector.java`, and `InputDispatcher.cpp` adds the flag (section 8). **[AOSP]**
+
+### F2. How well each rule separates them **[Measured]**
+
+| Version | Synthetic detected, combined rule | Touchscreen wrongly flagged, combined rule | Touchscreen wrongly flagged, `0x800` alone |
+|---|---|---|---|
+| 14 | 1526/1526 | 0/400 | 300/400 |
+| 15 | 2871/2871 | 0/400 | 300/400 |
+| 16 | 2813/2813 | 0/400 | 0/400 |
+| 17 | 2793/2793 | 0/400 | 0/400 |
+
+The combined rule is flag, tool type and device ID together. Device ID `-1` alone gave the same result on these emulators; phones may have other virtual devices, so this is not a recommendation to use it alone. The synthetic touches are the two test injectors, RapidFire in two modes at two settings, and `adb`.
+
+With 0 of 400 independent trials the 95% upper bound would be about 0.9%. These trials are not independent and not human, so the real bound is wider and unknown.
+
+### F3. Real touches are marked on Android 14 and 15 **[Measured]**
+
+With no gesture service enabled, none of 210 touchscreen events carried `0x800`. With RapidFire, a non-tool service or a tool service enabled and idle, all 210 did, on both versions. The same held on an activity window, an ordinary app overlay and an accessibility overlay, with the service idle or injecting elsewhere (every one of about 30 downs per condition). Device ID and tool type kept their hardware values. On 16 and 17 no condition marked them.
+
+The source explains it: on 14 and 15 `MotionEventInjector.onMotionEvent` adds the marker to real events that pass through it, and it is active whenever an enabled service can perform gestures. Android 16 retains this path when certain platform flags are off (section 8). **[AOSP]** A retail phone could therefore differ from the 16 image.
+
+### F4. The markers can be authenticated **[Measured]**
+
+`InputManager.verifyInputEvent()` returned a verified event for all 3839, 6534, 6420 and 6383 events checked on 14 to 17, and its flag and device ID agreed with the event every time. A call typically took 1 to 3 ms, with 99th percentiles of 37 to 97 ms (host load was not controlled for these timings), so it belongs off the latency-critical path.
+
+On 14 and 15 a verified flag on a real touch is still a real touch: verification confirms what the system set, not that the touch was injected. The tool flag `0x1000` is not part of the signed subset. **[AOSP]** A `null` result is not evidence of cheating: the API documentation says verification can fail during normal operation. **[Documented]**
+
+### F5. The enabled service is visible without permissions **[Measured]**
+
+Touch Origin has no permissions and no `<queries>` entry, and on all four versions it listed `dev.rapidfire/.FireService`, allowed to perform gestures and not an accessibility tool. The platform method applies no package-visibility filter. **[AOSP]** This shows capability, not use.
+
+### F6. Android's protection by input path **[Measured]**
+
+`setAccessibilityDataSensitive(ACCESSIBILITY_DATA_SENSITIVE_YES)`, 3 sessions of 30 injected taps per cell, non-tool service. "Blocked" means the intended consumer received none; "delivered" means it received all 90.
+
+| | Input path | Protection set on | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|
+| P1 | Ordinary `View` | the view | delivered | delivered | blocked | blocked |
+| P2 | `SurfaceView` with `OnTouchListener` | the SurfaceView | delivered | delivered | blocked | blocked |
+| P3 | Same | a parent | delivered | delivered | blocked | blocked |
+| P4 | Same | nothing (control) | delivered | delivered | delivered | delivered |
+| P5 | Sensitive child; parent and Activity also read | the child | delivered | delivered | **child blocked; parent and Activity received all** | same |
+| P6 | `Activity.dispatchTouchEvent` override | content view | delivered | delivered | **delivered** | **delivered** |
+| P8 | `NativeActivity` input queue (NDK) | window decor view | delivered | delivered | **delivered** | **delivered** |
+| P9 | `filterTouchesWhenObscured` only | the view | delivered | delivered | blocked | blocked |
+
+- Taps from the tool fixture reached every consumer on every version.
+- Scripted touchscreen touches reached every consumer, with and without an idle service, so the protection blocked no real input here.
+- On the 14 and 17 images, 35 and 56 of 1,260 scripted contacts per image never reached the window of the view-based receivers. The unprotected control lost them too. The cause was not identified.
+- The predictions in `research/EXPERIMENT_PLAN.md`, written before the run, held for every receiver built. P7 (Jetpack GameActivity) was not built.
+
+P5, P6 and P8 follow from Android's dispatch order: the filter belongs to a view, and these consumers run before it, beside it or without it. We read this as a limit developers need to know, not as a platform defect. The reference describes the setting as allowing interactions only from tool services, and does not mention these paths. **[Documented]**
+
+### F7. Blocking compared **[Measured]**
+
+Injected downs reaching the protected control, of those that reached its window. Non-tool fixture and tool fixture: 3 sessions of 30 each.
+
+| Source and guard | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|
+| Non-tool, no guard | 90/90 | 90/90 | 90/90 | 90/90 |
+| Non-tool, Android's protection | 90/90 | 90/90 | 0/90 | 0/90 |
+| Non-tool, app block mode | 0/90 | 0/90 | 0/90 | 0/90 |
+| RapidFire, Android's protection | 200/200 | 267/267 | 0/160 | 0/197 |
+| RapidFire, app block mode | 0/196 | 0/220 | 0/171 | 0/275 |
+| Tool, Android's protection | 90/90 | 90/90 | 90/90 | 90/90 |
+| Tool, app block mode | 90/90 | 90/90 | 90/90 | 90/90 |
+| Tool with a non-tool service also enabled, app block mode | 0/30 | 0/30 | 30/30 | 30/30 |
+| Touchscreen, any guard | 90/90 | 90/90 | 90/90 | 90/90 |
+
+"App block mode" is "block untrusted accessibility". On 14 and 15 it cannot tell which service injected, so enabling any non-tool service also blocks the user's assistive tool. The stricter "block all synthetic" mode blocked every injected and `adb` touch, including the tool's.
+
+### F8. Activation without a touch **[Measured]**
+
+A test service used `ACTION_CLICK` on the control, five times per cell.
+
+| Guard | Non-tool service | Tool service |
 |---|---|---|
-| Flag `0x800` | Always set | Never set |
-| `getDeviceId()` | `-1` (virtual) | `4` (touchscreen) |
-| `getToolType()` | `0` (unknown) | `1` (finger) |
-| `getSource()` | `0x1002` | `0x5002` |
-| `getPressure()` / `getSize()` | `1.0` / `1.0` | `0.39` / near 0 |
-| `getTouchMajor()` | `0.0` | `0.31` |
-| X / Y precision | `1.0` / `1.0` | `30.34` / `14.00` |
+| None, app block mode, or app strict mode | 5/5 activated | 5/5 activated |
+| Android's protection | 0/5 (the node was not visible to it) | 5/5 activated |
 
-**[Measured]** Pressure, size, contact area, source and precision for real touches depend on the hardware; the emulator's values should not be used as thresholds.
+The result was the same on all four versions. No touch event was produced, so a check based on `MotionEvent` cannot see this. RapidFire does not use it.
 
-The injected values come from Android, not RapidFire. Android 15 and 16 hard-code the unknown tool type, pressure and size of 1.0, precision of 1 and the virtual device ID in `MotionEventInjector.java` (lines 484-494 and 520-530). `InputDispatcher.cpp` adds the flag (lines 4882 and 4879); its comment says this is "to allow apps to distinguish them". **[AOSP]**
+### F9. Injection and the player's finger interfere **[Measured]**
 
-RapidFire relies on the same marker to recognise its own taps (`engine/MotionEvents.kt:6-7`, `isInjected`). **[Code]**
+| | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|
+| Finger held, then injection: finger cancelled | 30/30 | 30/30 | 30/30 | 30/30 |
+| Injection running, then finger: finger cancelled | 0/30 | 0/30 | 30/30 | 25/30 and 26/30 |
+| Injected downs at the protected control (aimed at it, finger first) | 30 | 30 | 0 | 0 |
 
-### F2. The markers can be authenticated
+The finger was on a control with Android's protection set. Finger outcomes were the same whether the injection was aimed at that control or elsewhere, except on 17 with injection first, where the two figures are those two aiming points. So on 16 and 17 the protection stops the injected tap from acting, but the player's own gesture is still cancelled: view filtering did not prevent it.
 
-`InputManager.verifyInputEvent()` returned a verified event for 361 of 361 injected DOWN and UP events, with device ID `-1` and flag `0x800` set. For 402 of 402 touchscreen events it returned device ID `4` with the flag clear. **[Measured]**
+On 14, holding RapidFire's own trigger produced one tap per hold, while it tapped repeatedly on 15 to 17. **[Measured]** Android 14's cancelling between a held finger and an injection (section 8) is the likely cause. **[Hypothesis]**
 
-Android 15 and 16 include this flag in the signed subset (`Input.h`, `VERIFIED_MOTION_EVENT_FLAGS`, lines 127 and 142). **[AOSP]** A `null` result is not evidence of cheating: the API documentation says verification can fail during normal operation. **[Documented]**
+### F10. Cancel events of injected gestures are mislabelled on 16 and 17 **[Measured]**
 
-### F3. The enabled service is visible without permissions
+On 16 and 17, some `ACTION_CANCEL` events of gestures from non-tool services, RapidFire included, carried the tool flag (`0x1820`). On 14 and 15 none did (`0x820`). Source marks an injector's cancellation as tool-originated whoever injected it. **[AOSP]** A rule that trusts any event with `0x1000` would misread these; Touch Origin ignores the flag on cancel events.
 
-| Query from the test app | No `<queries>` entry | With accessibility `<queries>` |
-|---|---|---|
-| `getEnabledAccessibilityServiceList()` | `dev.rapidfire/.FireService`, gestures allowed, not an accessibility tool | Same |
-| `Settings.Secure` enabled-services string | Contains the service | Contains the service |
-| `getPackageInfo("dev.rapidfire")` | Not found | Found |
+### F11. Timing and position are machine-regular
 
-**[Measured]** The Android 15 and 16 implementations of `getEnabledAccessibilityServiceList` contain no package-visibility filter (`AccessibilityManagerService.java`, from lines 1339 and 1493). **[AOSP]**
+With automatic batching, press duration and tap position were constant, and most start-to-start intervals equalled the configured period. The detector's timing verdict was "machine regular" for every RapidFire session with at least 20 taps, on all four versions. **[Measured]** Its thresholds were fixed in advance but never compared with human play, so **no accuracy is claimed for behaviour**.
 
-This shows capability, not use. An enabled service may never touch the game.
-
-### F4. Event timestamps follow an exact grid
-
-`pressMs`, `intervalMs` and the stroke offsets are whole milliseconds with no variation (`settings/TriggerSettings.kt:31`, `engine/TapEngine.kt:152-156`). **[Code]**
+The first measurements give the detail **[Earlier run]**:
 
 | Setting (press / period) | Taps | Intervals exactly on period | Event press SD | Delivered interval SD |
 |---|---|---|---|---|
@@ -114,40 +206,11 @@ This shows capability, not use. An enabled service may never touch the game.
 | Game 60 Hz (17 / 34 ms) | 588 | 95.1% | 0 ms | 3.03 ms |
 | Custom (20 / 100 ms) | 600 | 95.2% | 0 ms | 3.50 ms |
 
-**[Measured]** SD is standard deviation. Every completed tap had exactly the configured press duration.
+Automatic mode doubles the batch after each success, 1, 2, 4, 8, 16 and then 20 (`engine/TapEngine.kt:133-135`) **[Code]**, and a delay of typically 2-3 ms appears between batches. At the three slower settings all 116 completed runs were exactly 20 taps. Each session used one whole-pixel coordinate. Use event time, not arrival time: delivery adds several milliseconds of noise.
 
-All 15,916 injected events had timestamps on a whole millisecond. None of the 404 touchscreen events other than cancellations did. Two system-generated `ACTION_CANCEL` events did, so cancellations must be excluded from this test. **[Measured]**
+### F12. The overlay is not revealed by the obscured-touch flag **[Earlier run]**
 
-Use event time, not arrival time. Delivery adds several milliseconds of noise: at the 120 Hz setting only 56% of *arrival* intervals were within 1 ms of the period.
-
-### F5. Batching leaves a repeating pattern
-
-Automatic mode doubles the batch after each success: 1, 2, 4, 8, 16, then 20 (`engine/TapEngine.kt:133-135`). A small extra delay can appear between batches because the next one waits for a result. The batch size is kept between sessions until the service restarts. **[Code]**
-
-- The first session showed runs of 1, 2, 4, 8, 16 and then 20 taps.
-- At the three slower settings, all 116 completed runs were exactly 20 taps long.
-- The delay between batches was typically 2-3 ms longer than the period, ranging from 1 to 10 ms at those settings.
-
-**[Measured]** The 95% figure in F4 follows from this: 19 of every 20 intervals are inside a batch.
-
-This pattern is specific to the current implementation and automatic setting. On Android 15, real finger movement cancels pending injected events, so shorter and irregular runs are expected there. **[AOSP]** for the cancellation, **[Hypothesis]** for the resulting pattern.
-
-### F6. Coordinates never vary
-
-Each session used one whole-pixel coordinate, with no `ACTION_MOVE` events and pointer ID 0 throughout. **[Measured]** The path is a single point (`engine/TapEngine.kt:170`), calculated from rounded window positions (`overlay/TriggerOverlay.kt:138-152`). **[Code]**
-
-### F7. Injected taps cancel the player's other touches
-
-| Scenario | Result in the test app |
-|---|---|
-| Finger already held, trigger then pressed | Finger received `ACTION_CANCEL` 1.1 ms before the first injected tap |
-| Trigger held, second finger then pressed | Finger received `ACTION_CANCEL` 5.7 ms after touching |
-
-**[Measured]**, one run each. The cancelled finger produced no further events even though it stayed down and moved. A repeated pattern of real-touch cancellation followed at once by a virtual-device tap is therefore a useful corroborating signal. Cancellation alone is common and proves nothing.
-
-### F8. The overlay is not revealed by the obscured-touch flag
-
-Touches beside the overlay had no obscured flag, with or without the service running. **[Measured]** Android also lists accessibility windows among the trusted windows exempt from its untrusted-touch blocking. **[Documented]** ([Android 12 behaviour changes](https://developer.android.com/about/versions/12/behavior-changes-all)) `filterTouchesWhenObscured` should therefore not be relied on here. A real touch passing directly through the overlay was not tested.
+Touches beside the overlay had no obscured flag, with or without the service. Android also lists accessibility windows among the trusted windows exempt from its untrusted-touch blocking. **[Documented]** `filterTouchesWhenObscured` does not detect this overlay. On 16 and 17 it does block non-tool injected taps (P9), because it also makes the view sensitive.
 
 ## 4. Observable fingerprints
 
@@ -156,52 +219,37 @@ Touches beside the overlay had no obscured flag, with or without the service run
 | Flag `0x800`, device ID, tool type | Any accessibility-injected gesture | The app receiving the touch |
 | Verified flag and device ID | Any accessibility-injected gesture | The app receiving the touch |
 | Enabled service with gesture capability | Any such service, used or not | Any app |
-| Whole-millisecond event times | Android's gesture injector | The app receiving the touch |
+| Whole-millisecond event times | Android's gesture injector, and `adb` | The app receiving the touch |
 | Constant press, period and coordinate | Simple auto-clickers | The app receiving the touch |
 | Runs of 20, or 1-2-4-8-16-20 | RapidFire in automatic mode | The app receiving the touch |
 | Touch cancelled before a virtual tap | Injection during multi-touch | The app receiving the touch |
-| Package name, service name | RapidFire builds with unchanged names | Any app, subject to F3 |
+| Package name, service name | RapidFire builds with unchanged names | Any app, through the enabled-service list |
 
 An ordinary app cannot see RapidFire's threads, its calls to `dispatchGesture`, its settings or touches sent to its overlay. Those need system privileges.
 
-**Native games.** The NDK exposes `AMotionEvent_getFlags`, `AInputEvent_getDeviceId`, `AMotionEvent_getToolType` and `AMotionEvent_getEventTime`, so a native engine can read the main markers. `AInputEvent_toJava`, needed to pass a native event to `verifyInputEvent`, was added in API 35 (`include/android/input.h`). **[AOSP]** The native path was not run. Whether PUBG Mobile's input layer keeps these fields is unknown.
+**Native games.** The NDK exposes flags, device ID, tool type and event time. The native probe (P8) read the same flag, device ID and tool type as the Java receivers on all four versions. **[Measured]** `AInputEvent_toJava`, needed to pass a native event to `verifyInputEvent`, was added in API 35. **[AOSP]** Whether PUBG Mobile's input layer keeps these fields is unknown.
 
 ## 5. Detection and prevention options
 
-### 5.1 Block injected taps on the fire control
+### 5.1 Platform protection first
 
-`View.setAccessibilityDataSensitive(ACCESSIBILITY_DATA_SENSITIVE_YES)` is a public API. In Android 16 source, such a view drops touches from services that do not declare themselves accessibility tools (`View.java:16674`, `onFilterTouchEventForSecurity`). The check depends on a platform flag and is absent from the Android 15 source. **[AOSP]**
-
-| Run | Normal view: injected taps | Sensitive view: injected taps | Real touch delivered |
-|---|---|---|---|
-| 1 | 121 | 0 | Yes, both |
-| 2 | 122 | 0 | Yes, both |
-| 3 | 121 | 0 | Yes, both |
-
-**[Measured]** on Android 17, with one real touch per view per run.
-
-Limits:
-
-- It works in Android's view dispatch. A game that reads a native input queue directly may bypass it and would need its own check.
-- It also hides the view's content from services that are not declared accessibility tools.
-- The tool declaration is made by the service itself, so this is a policy boundary rather than proof of purpose.
+Set `ACCESSIBILITY_DATA_SENSITIVE_YES` on the fire control, then test the path your input really takes (F6). It has no effect on injected touches before Android 16. It also hides the control from non-tool services that read the screen.
 
 ### 5.2 Classify each tap
 
-On API 30 and later, for taps on the fire control only:
+Needed for older versions and for the paths the platform does not cover. For taps on the fire control only:
 
 1. Record tool type, device ID, flags and event time.
-2. Verify a sample of DOWN events with `verifyInputEvent()`, away from latency-critical code.
-3. Treat a tap as *injected* only if it has flag `0x800`, a virtual device ID **and** an unknown tool type.
-4. Send per-match counts to the server, not raw touch logs.
+2. Treat a tap as injected only if it has flag `0x800`, a virtual device ID **and** an unknown tool type.
+3. On 16 and later, treat `0x1000` as marking a declared tool, except on cancel events.
+4. Verify a sample of downs with `verifyInputEvent()`, away from latency-critical code.
+5. Send per-match counts to the server, not raw touch logs.
 
-The flag constant is hidden in the Android 15 and 16 SDKs, although `getFlags()` is public. Confirm its behaviour on each supported version.
+The flag constants are hidden from the public SDK, although `getFlags()` is public. Confirm their behaviour on each supported version and vendor.
 
 ### 5.3 Play Integrity app access risk
 
-Google's optional `appAccessRiskVerdict` can report `KNOWN_CONTROLLING` or `UNKNOWN_CONTROLLING` when a running app could control the device. `UNKNOWN` covers apps that were not installed by Google Play or preloaded. Verified accessibility services are excluded. **[Documented]** ([Integrity verdicts](https://developer.android.com/google/play/integrity/verdicts))
-
-A sideloaded RapidFire would be expected to produce `UNKNOWN_CONTROLLING`. **[Hypothesis]** It was not tested, and the verdict shows capability rather than use.
+Google's optional `appAccessRiskVerdict` can report `KNOWN_CONTROLLING` or `UNKNOWN_CONTROLLING` when a running app could control the device. Verified accessibility services are excluded. **[Documented]** A sideloaded RapidFire would be expected to produce `UNKNOWN_CONTROLLING`. **[Hypothesis]** It was not tested, and the verdict shows capability rather than use.
 
 ### 5.4 Behavioural analysis
 
@@ -209,25 +257,30 @@ Useful features are the share of intervals equal to the most common value, press
 
 ## 6. Confidence and false positives
 
-Ratings are engineering judgements based on the evidence above, not measured field accuracy.
+Ratings are engineering judgements from the evidence above, not field accuracy.
 
 | Signal | Shows injection? | False-positive risk | Suitable use |
 |---|---|---|---|
 | Flag, virtual device and unknown tool together | High | Legitimate accessibility input | Block or neutralise; corroborate before enforcement |
 | Same, verified by the system | Very high | Legitimate accessibility input | Strongest single item of evidence |
-| Flag `0x800` alone | Medium; unsafe on Android 15 | High for accessibility users | Never alone |
+| Flag `0x800` alone | Unsafe on 14 and 15 | Every touch of anyone with a gesture service enabled there | Never alone |
 | Enabled gesture service | Low; capability only | High | Context |
-| Whole-millisecond timestamps | Medium to high | Unknown across touch hardware | Corroboration |
+| Whole-millisecond timestamps | Medium | Unknown across touch hardware | Corroboration |
 | Exact period and press | Medium | Unknown; needs a human baseline | Corroboration |
 | RapidFire batch pattern | High for this version | Probably low; untested | Tool attribution |
 | Tap rate alone | Low | High | Never alone |
 | Package name | Low | Low | Context |
 
-### 6.1 The Android 15 flag problem
+### 6.1 Accessibility compatibility
 
-In Android 15 source, `MotionEventInjector.onMotionEvent` adds the accessibility marker to **real** events that pass through it (`MotionEventInjector.java:117-139`). The injector is active whenever an enabled service can perform gestures (`AccessibilityManagerService.java:2958-2959`). A person using their own finger while such a service is enabled could therefore produce flagged events. Android 16 retains this path when certain platform flags are off. **[AOSP]**
+**No assistive technology was tested.** What the measurements do show:
 
-The Android 17 emulator did not do this: 0 of 200 real events were flagged while RapidFire was enabled. **[Measured]** Device ID and tool type should still separate the two cases on Android 15, because real events are passed on with their original values. That needs testing on a device.
+- A service declaring itself a tool passed Android's protection and the app's "block untrusted" mode on every version, as long as, on 14 and 15, no non-tool service was also enabled.
+- Anything blocked in "block all synthetic" mode includes assistive tools that inject touches.
+- An assistive tool that does not declare itself a tool would be blocked from the protected control from Android 16.
+- Scripted real touches were never blocked by any mode.
+
+Which of TalkBack, Switch Access, Voice Access or Samsung's Assistant menu inject touches, use actions or declare themselves tools is untested. The phone script has an optional section for it.
 
 ### 6.2 Legitimate sources to protect
 
@@ -237,34 +290,58 @@ The Android 17 emulator did not do this: 0 of 200 real events were flagged while
 | Electronic triggers that tap automatically | Real touchscreen metadata with regular timing; only behaviour could reveal them | **[Hypothesis]** |
 | Phones with built-in trigger mapping | Depends on the manufacturer | **[Hypothesis]** |
 | Skilled players | Real metadata; fast, but with variable press, position and timing | **[Hypothesis]** |
-| Switch Access, Voice Access and similar | May share the injected markers; Android 16 can add a separate tool flag, `0x1000` | **[AOSP]** for the flag |
+| Switch Access, Voice Access and similar | May share the injected markers | **[Hypothesis]** |
 | 60, 120 or 144 Hz displays | May affect delivery and movement batching; event time is the safer basis | **[Hypothesis]** beyond 60 Hz |
 
 ### 6.3 Why small error rates matter
 
 Suppose 1% of players use injection, a detector catches 99% of them, and it wrongly flags 0.1% of everyone else. About 9% of flagged players would be innocent. This is an illustration, not an estimate for any game.
 
-## 7. Experimental methodology
+## 7. Method
 
-### 7.1 What was run
+### 7.1 Setup **[Measured]**
 
-- **Device:** Android 17 (API 37) Google APIs x86_64 emulator, 1080 x 2340, 60 Hz.
-- **Trigger:** debug build of commit `6bab6b8`, hold mode, tap point under the trigger, automatic batching.
-- **Receiver:** a separate app with no permissions that logged every `MotionEvent` (appendix A). One variant added a `<queries>` entry.
-- **Trigger input:** a kernel-level touch written to the emulator's touchscreen with `sendevent`, held for 10 s (Max), 20 s (both game presets) or 60 s (custom).
-- **Control input:** 100 scripted touches with the service on and 100 with it off, also through `sendevent`.
+| Item | Value |
+|---|---|
+| Devices | Google APIs x86_64 emulators, API 34, 35, 36 and 37, 60 Hz, one at a time. Build fingerprints are in `research/results/e1/summary.md` |
+| Apps | Touch Origin, two test injectors (declared tool and non-tool), RapidFire debug build |
+| Touchscreen input | Written to the emulator's kernel touch device, so Android treats it as a panel |
+| Origins | 100 downs per fixture; 12 RapidFire sessions; 50 `adb` taps; 400 touchscreen downs with no, tool, non-tool or RapidFire service idle |
+| Prevention | 3 sessions of 30 per source and guard |
+| Coverage | 8 receivers x 4 inputs x 3 sessions of 30 |
+| Windows | 14 conditions of 30 touches |
+| Residual harm | 4 conditions of 30 trials |
+| Actions, interference | 5 per cell; 10 trials per order |
 
-The control shows how Android reports **touchscreen hardware**. It is scripted, so it says nothing about **human timing**. Events within a session are also not independent samples, so the counts above should not be read as a population error rate.
+Raw logs are in `research/data/e1/`, one CSV and one JSON per session. `research/README.md` gives the commands. Tables are generated by `research/harness/analyze.py` into `research/results/e1/`.
 
-### 7.2 Existing diagnostics
+### 7.2 Performance
 
-`TouchPadView.onTouchEvent` records arrival and event times (`diagnostics/TouchPadView.kt:33-44`), and `DiagnosticsReport` summarises intervals, rate, lag and cancellations (`diagnostics/DiagnosticsReport.kt`). `BenchmarkActivity` in the debug build allows scripted settings. The repository has no automated tests.
+Three bursts of 1,000 injected taps, 4 ms apart, per version: 6,000 events, run on mains power with no sleep or standby. **[Measured]**
 
-The diagnostics screen is not sufficient for this research: it runs inside RapidFire's own process, discards flags, device ID, pressure and coordinates, and exports only summaries.
+| Version | Classification median | p95 | p99 | Longest | First event of a session (median of 3) | Memory (PSS, one sample) |
+|---|---|---|---|---|---|---|
+| 14 | 9.9 µs | 35 µs | 157 µs | 6.8 ms | 0.52 ms | 33 MB |
+| 15 | 2.5 µs | 9 µs | 17 µs | 5.0 ms | 1.29 ms | 47 MB |
+| 16 | 8.9 µs | 27 µs | 146 µs | 17.7 ms | 0.24 ms | 85 MB |
+| 17 | 5.6 µs | 30 µs | 124 µs | 97.7 ms | 0.35 ms | 45 MB |
 
-### 7.3 Proposed human comparison
+- Classifying a touch normally costs far less than a frame (16.7 ms at 60 Hz). Rare long values exist; their cause was not identified.
+- Under this burst of about 500 events a second, median delivery lag was 16 to 223 ms, and on 14 it reached 4.4 s. No run without the detector was made, so how much of that is the detector, its logging or the emulator is unknown.
+- These are debug builds on emulators. The differences between versions should not be read as differences between Android releases, and none of this predicts a phone.
+- `verifyInputEvent` costs milliseconds (F4) and was off for these runs.
 
-Run everything in the offline receiver app. No competitive game is needed.
+### 7.3 Interruptions and changes
+
+- A first run saved error messages in place of 12 logs and reported success. The harness now waits for each log and fails without it, and `check.py` tests stored logs. That run is kept in `research/data/x1/` and is not used.
+- The computer slept during the Android 16 run. Completed experiments were kept and the other seven rerun. A failed Android 15 experiment was rerun alone. Each device's `meta.json` lists every invocation, its source commit and any note.
+- The first performance timings were taken on a draining battery and are set aside in `research/data/p0/`.
+- The Android 17 run, and probably part of the Android 16 run, happened on battery, partly in standby. The counts above do not depend on host speed; the verification latencies may.
+- The analysis pairs each activation with a finger release itself, because the app's own column is wrong when a new touch overtakes a click.
+
+### 7.4 Proposed human comparison
+
+Run everything in the offline detector. No competitive game is needed.
 
 | Item | Design |
 |---|---|
@@ -275,8 +352,6 @@ Run everything in the offline receiver app. No competitive game is needed.
 | Metadata | Flags, device ID, tool type, source, pressure, size, contact axes, verification result |
 | Timing | Event-time interval and press duration; arrival time recorded separately |
 
-**Analysis**
-
 1. Fix the features and thresholds before opening the test data.
 2. Split by participant *and* device, so nobody appears in both training and test sets.
 3. Compare distributions with effect sizes, plus Kolmogorov-Smirnov or Anderson-Darling tests adjusted for repeated measures. Ordinary p-values on thousands of taps from one person are misleading.
@@ -284,15 +359,13 @@ Run everything in the offline receiver app. No competitive game is needed.
 5. Report false positives per player and per session, with confidence intervals from participant-level bootstrapping.
 6. Report accessibility users and electronic-trigger users separately.
 
-**Sample size.** With zero false positives in *n* independent players, the 95% upper bound is about 3 / *n*. Showing a rate below 0.1% needs about 3,000 players, and below 0.01% about 30,000. A 30-person pilot can guide feature choice but cannot justify automatic bans.
+With zero false positives in *n* independent players, the 95% upper bound is about 3 / *n*. Showing a rate below 0.1% needs about 3,000 players, and below 0.01% about 30,000. Published work on 1,519 adults measured tapping rate, button-down time and inter-tap variability ([Hubel et al., 2013](https://pubmed.ncbi.nlm.nih.gov/24175464/)), but not touchscreen games.
 
-Published work offers a starting point: a study of 1,519 adults measured tapping rate, button-down time and inter-tap variability ([Hubel et al., 2013](https://pubmed.ncbi.nlm.nih.gov/24175464/)). It used a tapping test, not touchscreen games, so it does not replace this experiment.
+### 7.5 Next steps
 
-### 7.4 Priority follow-ups
-
-1. Repeat F1 to F7 on a Galaxy S24 Ultra (SM-S928U1) with its current One UI release.
-2. On Android 15, record real touches with a gesture-capable service enabled but idle. This tests the false-positive risk in section 6.1.
-3. Repeat section 5.1 on Android 16, with both a view-based and a native receiver.
+1. Run the guided test on a Galaxy S24 Ultra (SM-S928U1): `research/harness/run_device.py`.
+2. Check assistive tools on that phone.
+3. Build P7 (Jetpack GameActivity) and, if wanted, Unity and Unreal receivers.
 4. Request a Play Integrity app access risk verdict with RapidFire enabled and disabled.
 
 ## 8. Android behaviour by version
@@ -314,28 +387,36 @@ Read from the `android14-release` to `android17-release` branches of [frameworks
 | Enabled services listed without package-visibility filtering (AMS) | 1274 | 1339 | 1493 | 1824 |
 | Injector active while a gesture-capable service is enabled (AMS) | 2590 | 2959 | 3166 | 3617 |
 
+The emulator results agree with every row they test. Where Android 16 depends on platform flags, the image tested behaved like Android 17; a retail phone may not.
+
 Further points:
 
-- On Android 17, `View.dispatchTouchEvent` (16932) applies the filter before any touch listener and reports a dropped event as not handled.
+- On Android 17, `View.dispatchTouchEvent` (16932) applies the filter before any touch listener and reports a dropped event as not handled. That is why P5's parent and Activity then receive it.
 - A view is sensitive if it says so, if it sets `filterTouchesWhenObscured`, or if its parent is sensitive (`View.calculateAccessibilityDataSensitive`, 16184 on Android 17).
-- `ViewRootImpl` offers an event to a window's native input queue before the view hierarchy (Android 17: 8510-8540), and `NativeActivity` takes that queue (`NativeActivity.java:133-134`). The view filter therefore should not protect input that native code reads from the queue.
+- `ViewRootImpl` offers an event to a window's native input queue before the view hierarchy (Android 17: 8510-8540), and `NativeActivity` takes that queue (`NativeActivity.java:133-134`).
 - On Android 14, `InputDispatcher.cpp` cancels one device's gesture when another device touches the same window (around 2672-2698). The same code was not found in the later branches.
-- The NDK exposes device ID, flags and tool type (`android/input.h`); converting a native event for verification needs API 35.
 
 ## 9. Prior work and novelty
 
-The full comparison, with how closely each source was read, is in [research/PRIOR_ART_REVIEW.md](research/PRIOR_ART_REVIEW.md). In short:
+The full comparison, with how closely each source was read, is in [research/PRIOR_ART_REVIEW.md](research/PRIOR_ART_REVIEW.md).
 
 | Finding here | Earlier work | Status |
 |---|---|---|
-| Accessibility flag, virtual device and unknown tool type mark injected taps | [Alibaba Cloud, 2026](https://www.alibabacloud.com/blog/when-ai-agents-take-over-phones-how-to-monitor-on-mobile-devices_603012); [e-Garcia/botlab](https://github.com/e-Garcia/botlab); a comment in AOSP itself | Replication |
-| Gesture-capable services are visible to any app | Same two | Replication |
-| Constant timing and position reveal simple auto-clickers | [Kim and Lee, 2015](https://koreascience.or.kr/article/JAKO201533678768401.page); [Wong and Yiu, 2019](https://isyou.info/jowua/papers/jowua-v10n3-4.pdf); [iCreate-Impact/InputGuard](https://github.com/iCreate-Impact/InputGuard) | Replication |
-| Injected gestures cancel the user's touches | [`dispatchGesture` reference](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService) | Confirmation of documented behaviour |
-| Sensitive views reject non-tool injected touches | [Google, December 2025](https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html) | Confirmation of documented behaviour |
-| Real touches can carry the same markers | [A third-party Android 13 log](https://github.com/ccch1mneyyy/dsh-Go/issues/296) | Reported before, anecdotally |
+| F1, F2: markers of injected taps | [Alibaba Cloud, 2026](https://www.alibabacloud.com/blog/when-ai-agents-take-over-phones-how-to-monitor-on-mobile-devices_603012); [e-Garcia/botlab](https://github.com/e-Garcia/botlab); a comment in AOSP itself | Replication |
+| F5: gesture-capable services are visible to any app | Same two | Replication |
+| F11: constant timing and position reveal simple auto-clickers | [Kim and Lee, 2015](https://koreascience.or.kr/article/JAKO201533678768401.page); [Wong and Yiu, 2019](https://isyou.info/jowua/papers/jowua-v10n3-4.pdf); [iCreate-Impact/InputGuard](https://github.com/iCreate-Impact/InputGuard) | Replication |
+| F9, first row: injected gestures cancel the user's touches | [`dispatchGesture` reference](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService) | Confirmation of documented behaviour |
+| F6, F7: sensitive views reject non-tool injected touches | [Google, December 2025](https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html) | Confirmation of documented behaviour |
+| F3: real touches can carry the same markers | [A third-party Android 13 log](https://github.com/ccch1mneyyy/dsh-Go/issues/296) | Reported before, anecdotally |
 
-Possible contributions are measurements, not mechanisms: which game input paths the platform protection covers, when legitimate input is marked, what blocking does to the player and to assistive tools, and how the cancel events of an injected gesture are labelled. For each, the accurate statement is **not found in a targeted search**. No citation chasing, database search or patent search was done, so none should be called new.
+Possible contributions are measurements, not mechanisms:
+
+- which game-style input paths the protection covers (F6);
+- under which conditions legitimate touches are marked, by version (F3);
+- that blocked injection still cancels the player's touch (F9);
+- how cancel events of injected gestures are labelled (F10).
+
+For each, the accurate statement is **not found in a targeted search**. No citation chasing, database search or patent search was done, so none should be called new. The checklist for that is in `research/EXPERIMENT_PLAN.md`.
 
 Behaviour-only detection should not be presented as a fallback: a [2026 preprint](https://arxiv.org/abs/2608.30038) reports that behavioural detectors often accept input from a privileged executor (abstract only read).
 
@@ -352,96 +433,70 @@ None of these mentions accessibility services, injected touches, auto-clickers o
 
 ## 11. Evidence index
 
-| Finding | Repository evidence | Android evidence |
+| Finding | Logs in `research/data/e1/api*/` | Code and Android source |
 |---|---|---|
-| F1 markers | `engine/MotionEvents.kt:6-7` | `MotionEventInjector.java:484-494` (15), `520-530` (16); `InputDispatcher.cpp:4882` (15), `4879` (16) |
-| F2 verification | None; platform behaviour | `Input.h:127-128` (15), `142-143` (16); `VerifiedMotionEvent.java:120-130` |
-| F3 visibility | `accessibility_service_config.xml:4,7`; `AndroidManifest.xml:19-30` | `AccessibilityManagerService.java:1339` (15), `1493` (16) |
-| F4 timing | `TapEngine.kt:152-156`; `TriggerSettings.kt:31`; `MainActivity.kt:108-110` | `MotionEventInjector.java:217-233` (15), `243-260` (16) |
-| F5 batching | `TapEngine.kt:93-143` | None; app behaviour |
-| F6 coordinates | `TapEngine.kt:170`; `TriggerOverlay.kt:138-152` | None; app behaviour |
-| F7 cancellation | `TouchPadView.kt:55-63` counts it | Measured only |
-| F8 overlay | `OverlayWindow.kt:82-97` | Measured only |
-| Blocking | None; not used by the app | `View.java:16674` (16) |
+| F1, F2, F4 | `origin_*` | `core/Origin.kt`; `InputDispatcher.cpp`; `Input.h` |
+| F3 | `origin_hardware_idle-*`, `win_*`, `overlay_*` | `MotionEventInjector.onMotionEvent` |
+| F5 | any session's `.json` (`gestureServices`) | `AccessibilityManagerService.getEnabledAccessibilityServiceList` |
+| F6 | `cov_*` | `coverage/CoverageActivity.kt`, `cpp/probe.c`; `View.java` |
+| F7 | `block_*`, `mixed_*` | `core/BlockPolicy.kt` |
+| F8 | `action_*`, notes in `meta.json` | `injector/` |
+| F9 | `interference_*`, `residual_*` | `MotionEventInjector.java`, `InputDispatcher.cpp` |
+| F10 | `ACTION_CANCEL` rows with tool type 0 | `MotionEventInjector.java` |
+| F11 | `origin_rapidfire-*`; `baseline-api37/events/` | `engine/TapEngine.kt` |
+| F12 | `baseline-api37/events/ctl_*` | `overlay/OverlayWindow.kt` |
 
-Android line numbers refer to the `android15-release` and `android16-release` branches as read on 6 December 2026, and may move. Sources: [frameworks/base](https://android.googlesource.com/platform/frameworks/base/) and [frameworks/native](https://android.googlesource.com/platform/frameworks/native/).
+## 12. Limitations
 
-Raw event logs are not included in the repository. Appendix A describes how to regenerate them.
+- **Emulators only.** Google APIs x86_64 images, 60 Hz. No physical phone; Samsung may change any of this.
+- **No people.** Touchscreen input is scripted. It tests event metadata, not human timing or placement.
+- **No assistive technology.** "Tool" means a test fixture that declares itself one.
+- **Not independent samples.** Percentages describe the events recorded, from a few sessions on one image per version.
+- **Platform flags.** Android 16 behaviour depends on flags whose state on retail builds is unknown.
+- **Input paths.** No Jetpack GameActivity, Unity or Unreal receiver. The native probe is a minimal `NativeActivity`.
+- **Unexplained:** the contacts lost before the window on the 14 and 17 images.
+- **Host.** One Windows computer; some runs under battery or standby (section 7.3).
+- **Scope.** The markers apply to input injected through accessibility services. Other methods need separate study.
+- **PUBG Mobile** was not installed, run, inspected or reverse engineered. Its engine, telemetry and detections are outside the evidence.
+- Any client-side check can be tampered with on a compromised device, so combine it with server-side evidence and device integrity.
 
-## 12. Technical limitations
-
-- One emulator and one Android version were measured. Samsung may change any of this behaviour.
-- Android 15 and 16 conclusions come from reading source. The state of platform flags on retail devices is unknown.
-- There is no human data, physical-trigger data or accessibility-tool data.
-- Touch interference was measured once per scenario.
-- PUBG Mobile was not installed, run, inspected or reverse engineered. Its engine, telemetry and current detections are outside the evidence.
-- The markers apply to input injected through accessibility services. Other methods need separate study.
-- Any client-side check can be tampered with on a compromised device, so results should be combined with server-side evidence and device integrity.
-
-## 13. Responsible disclosure
+## 13. Recommendations and disclosure
 
 This is **not a vulnerability in PUBG Mobile**. RapidFire uses a documented Android API, and no game protection was tested or bypassed. The report is best submitted as detection and hardening advice.
 
-### Recommendations for the game's developer
+### For a game developer
 
-1. **Block first.** Ignore or neutralise non-tool injected taps on the fire control, using the platform protection where the input path supports it.
-2. **Keep the metadata.** Make sure the engine's input layer preserves flags, device ID, tool type and event time.
-3. **Combine signals.** Require verified injection, sustained use on the fire control and gameplay relevance before any penalty.
-4. **Protect accessibility users.** Never penalise an enabled service by itself. Offer an appeal route and test with assistive-technology users.
-5. **Roll out in stages.** Log only, then measure false positives, then block, and consider penalties last.
-6. **Limit data.** Collect aggregate features for the fire control, not full touch histories or lists of installed services.
+1. **Block first.** Ignore non-tool injected taps on the fire control before considering any penalty.
+2. **Use the platform protection, then test your own input path.** Do not rely on it if input is read in `dispatchTouchEvent`, in a parent or Activity fallback, or from a native queue; check the flags there instead.
+3. **Do not use the flag alone**, above all on Android 14 and 15. Require flag, virtual device and unknown tool type together.
+4. **Keep the metadata.** Make sure the engine preserves flags, device ID, tool type and event time.
+5. **Handle action-based activation.** Set the sensitive property on the control even if you also filter touches.
+6. **Expect cancelled touches.** Treat a cancel followed by a virtual-device tap as a sign of injection, not as the player releasing; do not read `0x1000` on a cancel.
+7. **Protect accessibility users.** Never penalise an enabled service by itself. Offer an appeal route and test with assistive-technology users before blocking.
+8. **Combine signals** before enforcement: verified injection, sustained use on the fire control and gameplay relevance.
+9. **Roll out in stages.** Log only, measure false positives, then block, and consider penalties last.
+10. **Limit data.** Collect aggregate features for the fire control, not full touch histories or lists of installed services.
+
+### For the Android platform (suggestions)
+
+- Document that the sensitive-view filter does not cover `dispatchTouchEvent` overrides, fallback handlers or native input queues.
 
 ### Submission
 
-- Confirm the right recipient first. Tencent publishes a [security response policy](https://en.security.tencent.com/policy), and PUBG has a [HackerOne policy page](https://hackerone.com/pubg/policy_versions). This research did not confirm that either accepts anti-cheat reports for PUBG Mobile; in-game customer support can be asked for the correct contact.
-- Include this report, the commit, the receiver source and fresh logs from a physical device.
+- Confirm the right recipient first. Tencent publishes a [security response policy](https://en.security.tencent.com/policy), and PUBG has a [HackerOne policy page](https://hackerone.com/pubg/policy_versions). This research did not confirm that either accepts anti-cheat reports for PUBG Mobile.
+- Include this report, the commit, the detector source and fresh logs from a physical device.
 - Do not test in live matches or on other people's accounts.
 - Agree a publication date with the recipient before sharing the report publicly.
 
-## Appendix A. Reproducing the measurements
+## 14. References
 
-Create an app with no permissions and use this view as its whole content. Write the rows to a file in `onPause`.
+Read on 6 December 2026.
 
-```kotlin
-class ProbeView(context: Context) : View(context) {
-    private val inputManager = context.getSystemService(InputManager::class.java)
-    val rows = mutableListOf<String>()
-
-    override fun onTouchEvent(event: MotionEvent): Boolean {
-        val deliveredNs = System.nanoTime()
-        val index = event.actionIndex
-        val action = event.actionMasked
-        val verified = if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_UP) {
-            inputManager.verifyInputEvent(event) as? VerifiedMotionEvent
-        } else {
-            null
-        }
-        rows += listOf(
-            deliveredNs, event.eventTimeNanos, MotionEvent.actionToString(action),
-            event.getPointerId(index), event.getToolType(index), event.deviceId, event.source, event.flags,
-            event.getX(index), event.getY(index), event.getPressure(index), event.getSize(index),
-            event.getTouchMajor(index), event.xPrecision, event.yPrecision,
-            verified?.deviceId, verified?.getFlag(0x800),
-        ).joinToString(",")
-        return true
-    }
-}
-```
-
-`verifyInputEvent` is a blocking system call. Turn it off for the timing runs, as was done here.
-
-1. Install the RapidFire debug build and enable its accessibility service.
-2. Choose the settings, for example:
-
-   ```shell
-   adb shell am start -n dev.rapidfire/.benchmark.BenchmarkActivity --ei mode 0 --ei pressMs 8 --ei intervalMs 17 --ei batch 0 --ez customTarget false
-   ```
-
-3. Open the probe app and hold the trigger, touching it away from its exact centre. Release, leave the app and collect the log.
-4. Repeat with ordinary touches, with the service on and off.
-5. For the blocking test, call `setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)` on the view.
-6. For F3, log `AccessibilityManager.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)`.
-
-Do not capture the screen with `uiautomator` during a run: it temporarily suspends accessibility services.
-
-**Calculations.** Intervals are differences between consecutive DOWN event times. Press duration is UP minus DOWN event time. A run ends at any interval that differs from the configured period. The final, incomplete run of each session is excluded.
+- Android Open Source Project: [frameworks/base](https://android.googlesource.com/platform/frameworks/base/), [frameworks/native](https://android.googlesource.com/platform/frameworks/native/)
+- Android Developers: [`AccessibilityService`](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService); [Android 12 behaviour changes](https://developer.android.com/about/versions/12/behavior-changes-all); [Play Integrity verdicts](https://developer.android.com/google/play/integrity/verdicts)
+- Google, [Enhancing Android security: stop malware](https://android-developers.googleblog.com/2025/12/enhancing-android-security-stop-malware.html), December 2025
+- Alibaba Cloud, [When AI agents take over phones](https://www.alibabacloud.com/blog/when-ai-agents-take-over-phones-how-to-monitor-on-mobile-devices_603012), 2026
+- [e-Garcia/botlab](https://github.com/e-Garcia/botlab); [iCreate-Impact/InputGuard](https://github.com/iCreate-Impact/InputGuard); [dsh-Go issue 296](https://github.com/ccch1mneyyy/dsh-Go/issues/296)
+- Kim and Lee, [2015](https://koreascience.or.kr/article/JAKO201533678768401.page); Wong and Yiu, [2019](https://isyou.info/jowua/papers/jowua-v10n3-4.pdf); Hubel et al., [2013](https://pubmed.ncbi.nlm.nih.gov/24175464/)
+- [arXiv:2608.30038](https://arxiv.org/abs/2608.30038)
+- PUBG Mobile and Tencent pages listed in section 10

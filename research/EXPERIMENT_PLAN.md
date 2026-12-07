@@ -112,3 +112,24 @@ These were written before any coverage run.
 - **Inputs:** a fourth input, touchscreen touches with a gesture service enabled but idle, was added to the safety check.
 - **Phase 2a:** the "activity, no service" and idle cells are repeated with the new receivers so that all cells share one
   method.
+
+## Outcomes (run `e1`, 7 December 2026)
+
+Details are in `ANTI_CHEAT_RESEARCH.md` and `results/e1/summary.md`.
+
+| Item | Outcome |
+|---|---|
+| Phase 0 | Run on API 34-37 |
+| P1, P2, P3, P9 predicted blocked on 36-37 | Confirmed |
+| P4 predicted delivered | Confirmed |
+| P5 predicted blocked at the child, may arrive at the fallbacks | Confirmed; it did arrive at the parent and `Activity.onTouchEvent` |
+| P6 and P8 predicted delivered | Confirmed |
+| API 34-35 expected to deliver | Confirmed |
+| P7, Unity, Unreal | Not built |
+| Safety check: scripted touchscreen input still arrives | Arrived with and without protection; some contacts on 34 and 37 never reached the window, unprotected control included |
+| Phase 2a on emulators | Done. Real-touch marking on 34-35 only |
+| Phases 2b and 2c, and 2a on the S24 Ultra | Not done; need the phone |
+| Phase 3 | Done |
+| Phase 4 | Deferred |
+
+The "before any novelty claim" checklist is still open.
