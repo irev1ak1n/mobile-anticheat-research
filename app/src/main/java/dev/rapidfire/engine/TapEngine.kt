@@ -5,6 +5,7 @@ import android.accessibilityservice.GestureDescription
 import android.accessibilityservice.GestureDescription.StrokeDescription
 import android.graphics.Path
 import android.os.Handler
+import android.os.Process
 import android.os.SystemClock
 import dev.rapidfire.diagnostics.SessionRecorder
 import dev.rapidfire.settings.TriggerSettings
@@ -69,6 +70,7 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
         isFiring = true
         SessionRecorder.begin(downNs, maxTapsPerGesture)
         dispatchNextGesture()
+        raiseMainThreadPriority()
     }
 
     fun stop(releaseNs: Long, reason: String) {
@@ -166,6 +168,17 @@ class TapEngine(private val service: AccessibilityService, private val handler: 
     }
 
     private fun tapPath() = Path().apply { moveTo(x, y) }
+
+    /**
+     * Gesture results pass through the main thread, whose priority the system resets whenever the
+     * app's own UI leaves the foreground.
+     */
+    private fun raiseMainThreadPriority() {
+        try {
+            Process.setThreadPriority(Process.myPid(), Process.THREAD_PRIORITY_URGENT_DISPLAY)
+        } catch (_: SecurityException) {
+        }
+    }
 
     private companion object {
         const val RESULT_TIMEOUT_MS = 300L
