@@ -1,0 +1,99 @@
+{
+  "sdk": 34,
+  "release": "14",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+  "model": "sdk_gphone64_x86_64",
+  "screen": [
+    1080,
+    2340
+  ],
+  "source_commit": "cdf60f26bfe3035986186c4a7f8c6f4c8623b23e",
+  "uncommitted_changes": false,
+  "started": "2026-12-06T23:01:36-0500",
+  "talkback_installed": true,
+  "touch_device": [
+    "/dev/input/event2",
+    32767,
+    32767
+  ],
+  "touch_input": "scripted",
+  "failures": {},
+  "notes": {
+    "accessibility_actions": {
+      "plain_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_platform": [
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible"
+      ],
+      "plain_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_platform": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ]
+    }
+  },
+  "invocations": [
+    {
+      "started": "2026-12-06T23:01:36-0500",
+      "source_commit": "cdf60f26bfe3035986186c4a7f8c6f4c8623b23e",
+      "uncommitted_changes": false,
+      "experiments": [
+        "origins",
+        "prevention",
+        "tool_and_plain_together",
+        "accessibility_actions",
+        "overlay_marking",
+        "interference",
+        "coverage",
+        "windows",
+        "residual"
+      ]
+    }
+  ]
+}

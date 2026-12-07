@@ -1,0 +1,16 @@
+{
+  "label": "block_adb_filter_3",
+  "sdk": 34,
+  "release": "14",
+  "model": "sdk_gphone64_x86_64",
+  "build": "sdk_gphone64_x86_64-userdebug 14 UE1A.230829.050 12077443 dev-keys",
+  "refreshRate": 60.000003814697266,
+  "mode": "BLOCK_UNTRUSTED_ACCESSIBILITY",
+  "gestureServices": [],
+  "activations": 27,
+  "timingTaps": 30,
+  "intervalModeShare": 0.06896551724137931,
+  "pressModeShare": 1,
+  "positionModeShare": 1,
+  "timingVerdict": "NOT_REGULAR"
+}
