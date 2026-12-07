@@ -280,7 +280,9 @@ def windows_section(device, session, person, accessibility):
                    (lambda: screen.taps(HAND_TAPS, area, seed=7, drag_every=0)) if screen else None)
 
     try:
-        windows(session, enable=lambda *names: accessibility.use(person, *names), touch=touch, injections=300)
+        windows(session, enable=lambda *names: accessibility.use(person, *names), touch=touch, injections=300,
+                ready=lambda: person.ready("The phone will tap by itself elsewhere for 30 seconds. Do the next taps "
+                                           "during that time."))
     finally:
         device.shell(f"appops set {INJECTORS['plain']} SYSTEM_ALERT_WINDOW default", check=False)
 

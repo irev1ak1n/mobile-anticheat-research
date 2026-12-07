@@ -48,10 +48,11 @@ def coverage(session):
                        lambda bounds: session.produce(base, bounds, TAPS, seed=200 + repeat))
 
 
-def windows(session, services=(None, "plain", "tool"), enable=None, touch=None, injections=150):
+def windows(session, services=(None, "plain", "tool"), enable=None, touch=None, injections=150, ready=None):
     """RQ2: how are touchscreen touches marked, by window type, enabled service and concurrent injection?
 
-    On a phone, `enable` keeps the person's own services and `touch(area)` asks them to tap.
+    On a phone, `enable` keeps the person's own services, `touch(area)` asks them to tap and `ready()` waits
+    for them before an injection starts.
     """
     device = session.device
     enable = enable or device.set_services
@@ -82,6 +83,8 @@ def windows(session, services=(None, "plain", "tool"), enable=None, touch=None, 
                         if answer != "shown":
                             raise RuntimeError(f"{label}: overlay answered {answer}")
                         time.sleep(1.5)
+                    if load == "injecting" and ready:
+                        ready()
                     started = time.time()
                     if load == "injecting":
                         device.command(service, "tap", x=elsewhere[0], y=elsewhere[1], count=injections,
