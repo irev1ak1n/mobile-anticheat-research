@@ -134,7 +134,7 @@ No data in this run.
 |---|---|---|---|---|
 | 36 | plain | 0/201 (0.0%; 0.0%–1.9%) | 1 ×201 | 6 ×201 |
 
-## Finger and injection together (10 trials each)
+## Finger and injection together
 
 | API | Order | Finger stream | Injected stream |
 |---|---|---|---|
@@ -150,11 +150,11 @@ No data in this run.
 | 36 | rapidfire | MACHINE_REGULAR ×3 |
 | 36 | tool | MACHINE_REGULAR ×1 |
 
-## Performance (emulator, debug build)
+## Performance (debug build)
 
 No data in this run.
 
-## Protection coverage (30 downs sent per session)
+## Protection coverage (30 injected downs sent per session)
 
 Downs at the window and at the final consumer, one number per session. Receivers are defined in `research/EXPERIMENT_PLAN.md`.
 

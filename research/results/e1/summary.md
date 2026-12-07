@@ -313,7 +313,7 @@ Touchscreen input here is scripted through the emulator's kernel touch device, n
 | 37 | plain | 0/60 (0.0%; 0.0%–6.0%) | 1 ×60 | 4 ×60 |
 | 37 | tool | 0/60 (0.0%; 0.0%–6.0%) | 1 ×60 | 4 ×60 |
 
-## Finger and injection together (10 trials each)
+## Finger and injection together
 
 | API | Order | Finger stream | Injected stream |
 |---|---|---|---|
@@ -351,7 +351,7 @@ Touchscreen input here is scripted through the emulator's kernel touch device, n
 | 37 | rapidfire | MACHINE_REGULAR ×12 |
 | 37 | tool | MACHINE_REGULAR ×1 |
 
-## Performance (emulator, debug build)
+## Performance (debug build)
 
 | API | Events | Classify median µs | p95 µs | p99 µs | First event µs (median) | Delivery lag median ms | PSS MB |
 |---|---|---|---|---|---|---|---|
@@ -360,7 +360,7 @@ Touchscreen input here is scripted through the emulator's kernel touch device, n
 | 36 | 5997 | 8.9 | 26.8 | 145.8 | 241 | 16.0 | 85.2 |
 | 37 | 5997 | 5.6 | 29.9 | 123.8 | 349 | 38.5 | 44.9 |
 
-## Protection coverage (30 downs sent per session)
+## Protection coverage (30 injected downs sent per session)
 
 Downs at the window and at the final consumer, one number per session. Receivers are defined in `research/EXPERIMENT_PLAN.md`.
 

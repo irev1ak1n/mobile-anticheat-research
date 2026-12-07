@@ -614,7 +614,7 @@ def markdown(results):
         [[api, name, percent(v["marked"]), counts(v["toolType"]), counts(v["deviceId"])]
          for api in apis for name, v in results[api]["overlay_marking"].items()])]
 
-    out += ["## Finger and injection together (10 trials each)", "", table(
+    out += ["## Finger and injection together", "", table(
         ["API", "Order", "Finger stream", "Injected stream"],
         [[api, order, counts(v["finger"]), counts(v["injected"])]
          for api in apis for order, v in results[api]["interference"].items()])]
@@ -623,7 +623,7 @@ def markdown(results):
         ["API", "Source", "Verdicts"],
         [[api, source, counts(v)] for api in apis for source, v in sorted(results[api]["timing"].items())])]
 
-    out += ["## Performance (emulator, debug build)", "", table(
+    out += ["## Performance (debug build)", "", table(
         ["API", "Events", "Classify median µs", "p95 µs", "p99 µs", "First event µs (median)",
          "Delivery lag median ms", "PSS MB"],
         [[api, p["later_events_microseconds"]["n"], number(p["later_events_microseconds"]["p50"]),
@@ -632,7 +632,7 @@ def markdown(results):
           number(p["total_pss_kb"] / 1024 if p.get("total_pss_kb") else None)]
          for api, p in ((a, results[a]["performance"]) for a in apis) if p["later_events_microseconds"]["n"]])]
 
-    out += ["## Protection coverage (30 downs sent per session)", "",
+    out += ["## Protection coverage (30 injected downs sent per session)", "",
             "Downs at the window and at the final consumer, one number per session. Receivers are defined in "
             "`research/EXPERIMENT_PLAN.md`.", "", table(
                 ["API", "Receiver/input", "Verdict", "At window", "Final consumer", "Other consumers (all sessions)",
