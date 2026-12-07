@@ -113,9 +113,9 @@ These were written before any coverage run.
 - **Phase 2a:** the "activity, no service" and idle cells are repeated with the new receivers so that all cells share one
   method.
 
-## Outcomes (run `e1`, 7 December 2026)
+## Outcomes (runs `e1` and `s24u-1`, 7 December 2026)
 
-Details are in `ANTI_CHEAT_RESEARCH.md` and `results/e1/summary.md`.
+Details are in `ANTI_CHEAT_RESEARCH.md`, `results/e1/summary.md` and `results/s24u-1/summary.md`.
 
 | Item | Outcome |
 |---|---|
@@ -128,7 +128,8 @@ Details are in `ANTI_CHEAT_RESEARCH.md` and `results/e1/summary.md`.
 | P7, Unity, Unreal | Not built |
 | Safety check: scripted touchscreen input still arrives | Arrived with and without protection; some contacts on 34 and 37 never reached the window, unprotected control included |
 | Phase 2a on emulators | Done. Real-touch marking on 34-35 only |
-| Phases 2b and 2c, and 2a on the S24 Ultra | Not done; need the phone |
+| Phase 2a on the S24 Ultra (run `s24u-1`) | Done, one person; no real touch was marked |
+| Phases 2b and 2c | Not done; the assistive tools were skipped in the phone run |
 | Phase 3 | Done |
 | Phase 4 | Deferred |
 

@@ -94,8 +94,9 @@ python research/harness/run_experiments.py --run <name> --only coverage windows 
 ## Galaxy S24 Ultra (SM-S928U1)
 
 This is the one part that needs a person. The sections can be run separately; allow about 45 minutes for all of
-them. None of this has been run on a phone yet. All five sections were rehearsed on the Android 16 emulator on
-7 December 2026 with scripted touches standing in for the person, which tests the script, not the phone.
+them. The sections were rehearsed on the Android 16 emulator and then run on a Galaxy S24 Ultra on 7 December 2026
+(`data/s24u-1/`, `results/s24u-1/`). The assistive tools were skipped. `data/x2/` and `data/x3/` hold two sliding
+attempts that missed the injection and are not analysed.
 
 | Section | Your part |
 |---|---|

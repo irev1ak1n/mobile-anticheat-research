@@ -1,6 +1,6 @@
 # Detecting and blocking accessibility-based auto-fire on Android
 
-A case study of RapidFire, an overlay trigger that injects repeated taps through an accessibility service. It is measured with Touch Origin, a separate offline detector written for this study, on Android 14 to 17 emulators on 7 December 2026.
+A case study of RapidFire, an overlay trigger that injects repeated taps through an accessibility service. It is measured with Touch Origin, a separate offline detector written for this study, on Android 14 to 17 emulators and one Galaxy S24 Ultra on 7 December 2026.
 
 ## 1. Executive summary
 
@@ -10,10 +10,11 @@ A case study of RapidFire, an overlay trigger that injects repeated taps through
 - **Blocking a tap does not undo its side effect.** On Android 16 and 17 a blocked injected tap still cancelled the player's own finger on the same window, in most or all trials.
 - **Touch checks do not see everything.** A service can activate a control without any touch event. The app's touch filter did not stop that; Android's protection stopped it for non-tool services on all four versions.
 - **Declared accessibility tools pass.** Both Android's protection and the detector's blocking of untrusted injection trust a service that declares itself a tool. The declaration is made by the service.
+- **A real phone agreed with the Android 16 emulator** on every check it ran: markers, protection by input path, blocking and cancelled finger touches. It was one Galaxy S24 Ultra, one person, mostly one session per condition ([phone results](#galaxy-s24-ultra-android-16-phone)).
 
 **Main recommendation:** block non-tool injected taps on the fire control, and check every path your input actually takes. Never penalise on the flag alone or on an enabled service alone.
 
-**Main limitations:** emulators only, scripted touches in place of people, no assistive technology, no physical phone, no game engine. Nothing was tested in PUBG Mobile, and what its anti-cheat collects today is unknown.
+**Main limitations:** mostly emulators with scripted touches, one phone used by one person, no assistive technology, no game engine. Nothing was tested in PUBG Mobile, and what its anti-cheat collects today is unknown.
 
 ### Evidence labels
 
@@ -22,6 +23,7 @@ A case study of RapidFire, an overlay trigger that injects repeated taps through
 | **[Code]** | Read directly in this repository |
 | **[AOSP]** | Read in public Android source; assumes the device vendor has not changed it |
 | **[Measured]** | Observed in emulator run `e1` (section 7) |
+| **[Phone]** | Observed in the Galaxy S24 Ultra run `s24u-1` |
 | **[Earlier run]** | Observed in the first Android 17 measurements (`research/data/baseline-api37/`) |
 | **[Documented]** | Stated in official documentation |
 | **[Hypothesis]** | Untested |
@@ -114,7 +116,7 @@ With 0 of 400 independent trials the 95% upper bound would be about 0.9%. These 
 
 With no gesture service enabled, none of 210 touchscreen events carried `0x800`. With RapidFire, a non-tool service or a tool service enabled and idle, all 210 did, on both versions. The same held on an activity window, an ordinary app overlay and an accessibility overlay (every one of about 30 downs per condition). The conditions meant to have the service injecting elsewhere did not achieve that on 14 and 15: the first real touch cancelled the injected gesture after 3 to 7 taps, so those runs are in effect more idle runs. On 16 and 17 the injection continued (145 to 150 taps per condition). Device ID and tool type kept their hardware values. On 16 and 17 no condition marked them.
 
-The source explains it: on 14 and 15 `MotionEventInjector.onMotionEvent` adds the marker to real events that pass through it, and it is active whenever an enabled service can perform gestures. Android 16 retains this path when certain platform flags are off (section 8). **[AOSP]** A retail phone could therefore differ from the 16 image.
+The source explains it: on 14 and 15 `MotionEventInjector.onMotionEvent` adds the marker to real events that pass through it, and it is active whenever an enabled service can perform gestures. Android 16 retains this path when certain platform flags are off (section 8). **[AOSP]** A retail phone could therefore differ from the 16 image. The Galaxy S24 Ultra tested did not mark real touches. **[Phone]**
 
 ### F4. The markers can be authenticated **[Measured]**
 
@@ -212,6 +214,31 @@ Automatic mode doubles the batch after each success, 1, 2, 4, 8, 16 and then 20 
 
 Touches beside the overlay had no obscured flag, with or without the service. Android also lists accessibility windows among the trusted windows exempt from its untrusted-touch blocking. **[Documented]** `filterTouchesWhenObscured` does not detect this overlay. On 16 and 17 it does block non-tool injected taps (P9), because it also makes the view sensitive.
 
+### Galaxy S24 Ultra, Android 16 **[Phone]**
+
+One SM-S928U1 (One UI 8.5, security patch 5 September 2026), used by one person on 7 December 2026. RapidFire was the copy already installed on the phone, not a build from this repository. Counts are touch-downs.
+
+| Check | Result |
+|---|---|
+| Synthetic touches caught by the combined rule (F2) | 4742/4742: both test injectors, `adb` and three RapidFire rounds |
+| Real touches wrongly flagged, by the combined rule or `0x800` alone (F2) | 0/256 |
+| Real events marked `0x800` while a service was idle (F3) | 0/587 with the non-tool fixture, 0/554 with RapidFire |
+| `verifyInputEvent` agreed on flag and device ID (F4) | 9995/9995; median 190 µs, 99th percentile 960 µs |
+| Enabled gesture service listed without permissions (F5) | RapidFire and both fixtures, each with its tool declaration |
+| Non-tool taps by input path, protection on (F6), 30 per path | P1, P2, P3, P9 blocked; P5 child blocked but parent and Activity received all 30; P4, P6, P8 delivered |
+| Tool taps and real touches by input path (F6) | Reached every consumer |
+| Non-tool taps reaching the control (F7) | No guard 30/30; Android's protection, app block mode and strict mode 0/30 |
+| Tool taps reaching the control (F7) | No guard, Android's protection and app block mode 30/30; strict mode 0/30 |
+| Real touches in strict mode (F7) | 30/30 |
+| Finger held, then non-tool injection (F9) | Finger cancelled, 1/1 |
+| Finger slide begun during non-tool injection (F9) | Cancelled 17/17: 9 with taps aimed at the protected control, 8 elsewhere. No injected tap reached the control. 3 slides made after the taps ended completed |
+| Cancel events (F10) | One RapidFire cancel carried `0x1820`; two cancels of the non-tool fixture carried `0x820` |
+| Timing verdict (F11) | "Machine regular" for 3/3 RapidFire rounds (1,019 to 1,938 taps, about 96% of starts exactly 2 ms apart, one position each); "not regular" for 4/4 sessions of the person's own tapping |
+
+Real touches also had device ID `6`, tool type finger, and no whole-millisecond event times (0 of 2425 events). None carried `0x800` in any of the 14 window conditions, or during injection in the sliding test. With the tool fixture injecting elsewhere in the same window, 7 of 11 real taps were cancelled. The matching non-tool condition did not overlap with the injection, and the overlay logs have no times, so those say nothing about touching during injection.
+
+Not run on the phone: activation by accessibility action (F8), RapidFire against either guard, performance, and any assistive tool. Tables are in `research/results/s24u-1/summary.md`.
+
 ## 4. Observable fingerprints
 
 | Signal | Scope | Who can see it |
@@ -265,7 +292,7 @@ Ratings are engineering judgements from the evidence above, not field accuracy.
 | Same, verified by the system | Very high | Legitimate accessibility input | Strongest single item of evidence |
 | Flag `0x800` alone | Unsafe on 14 and 15 | Every touch of anyone with a gesture service enabled there | Never alone |
 | Enabled gesture service | Low; capability only | High | Context |
-| Whole-millisecond timestamps | Medium | Unknown across touch hardware | Corroboration |
+| Whole-millisecond timestamps | Medium | Unknown across touch hardware; none in real touches on the one phone | Corroboration |
 | Exact period and press | Medium | Unknown; needs a human baseline | Corroboration |
 | RapidFire batch pattern | High for this version | Probably low; untested | Tool attribution |
 | Tap rate alone | Low | High | Never alone |
@@ -280,7 +307,7 @@ Ratings are engineering judgements from the evidence above, not field accuracy.
 - An assistive tool that does not declare itself a tool would be blocked from the protected control from Android 16.
 - Scripted real touches were never blocked by any mode.
 
-Which of TalkBack, Switch Access, Voice Access or Samsung's Assistant menu inject touches, use actions or declare themselves tools is untested. The phone script has an optional section for it.
+Which of TalkBack, Switch Access, Voice Access or Samsung's Assistant menu inject touches, use actions or declare themselves tools is untested. The phone script has an optional section for it; all four were skipped in the phone run.
 
 ### 6.2 Legitimate sources to protect
 
@@ -315,6 +342,8 @@ Suppose 1% of players use injection, a detector catches 99% of them, and it wron
 
 Raw logs are in `research/data/e1/`, one CSV and one JSON per session. `research/README.md` gives the commands. Tables are generated by `research/harness/analyze.py` into `research/results/e1/`.
 
+The phone run used the same apps and `research/harness/run_device.py`, with a person doing the touching. Raw logs are in `research/data/s24u-1/`.
+
 ### 7.2 Performance
 
 Three bursts of 1,000 injected taps, 4 ms apart, per version: 6,000 events, run on mains power with no sleep or standby. **[Measured]**
@@ -338,6 +367,9 @@ Three bursts of 1,000 injected taps, 4 ms apart, per version: 6,000 events, run 
 - The first performance timings were taken on a draining battery and are set aside in `research/data/p0/`.
 - The Android 17 run, and probably part of the Android 16 run, happened on battery, partly in standby. The counts above do not depend on host speed; the verification latencies may.
 - The analysis pairs each activation with a finger release itself, because the app's own column is wrong when a new touch overtakes a click.
+- On the phone, an Android compatibility popup covered the first attempt's test screen; it was dismissed and the run restarted.
+- The first two phone sliding attempts had little or no overlap with the injected taps, because the script's order of steps was unclear. They are kept in `research/data/x2/` and `x3/`. The script now counts down before tapping, and the step was repeated.
+- The analysis now counts a finger only if it was down while the injector was working, allowing 100 ms. Emulator counts did not change. The check also showed that the injecting window conditions on 14 and 15 had not overlapped (F3).
 
 ### 7.4 Proposed human comparison
 
@@ -363,8 +395,8 @@ With zero false positives in *n* independent players, the 95% upper bound is abo
 
 ### 7.5 Next steps
 
-1. Run the guided test on a Galaxy S24 Ultra (SM-S928U1): `research/harness/run_device.py`.
-2. Check assistive tools on that phone.
+1. Check assistive tools on the phone: `run_device.py --only assistive`.
+2. Repeat the phone checks with more sessions and people, and add activation by action, RapidFire against each guard, performance and the non-tool injecting window condition.
 3. Build P7 (Jetpack GameActivity) and, if wanted, Unity and Unreal receivers.
 4. Request a Play Integrity app access risk verdict with RapidFire enabled and disabled.
 
@@ -387,7 +419,7 @@ Read from the `android14-release` to `android17-release` branches of [frameworks
 | Enabled services listed without package-visibility filtering (AMS) | 1274 | 1339 | 1493 | 1824 |
 | Injector active while a gesture-capable service is enabled (AMS) | 2590 | 2959 | 3166 | 3617 |
 
-The emulator results agree with every row they test. Where Android 16 depends on platform flags, the image tested behaved like Android 17; a retail phone may not.
+The emulator results agree with every row they test. Where Android 16 depends on platform flags, the image tested behaved like Android 17, and so did the Galaxy S24 Ultra in what it ran: real touches unmarked, the tool flag present and sensitive views filtering. **[Phone]** Other retail builds may not.
 
 Further points:
 
@@ -446,12 +478,14 @@ None of these mentions accessibility services, injected touches, auto-clickers o
 | F11 | `origin_rapidfire-*`; `baseline-api37/events/` | `engine/TapEngine.kt` |
 | F12 | `baseline-api37/events/ctl_*` | `overlay/OverlayWindow.kt` |
 
+The phone logs use the same file names, in `research/data/s24u-1/api36/`.
+
 ## 12. Limitations
 
-- **Emulators only.** Google APIs x86_64 images, 60 Hz. No physical phone; Samsung may change any of this.
-- **No people.** Touchscreen input is scripted. It tests event metadata, not human timing or placement.
+- **Mostly emulators.** Google APIs x86_64 images, 60 Hz. One phone model on one build; other phones and updates may differ.
+- **Little human data.** Emulator touch is scripted. Phone touch comes from one person, which says nothing about how people vary.
 - **No assistive technology.** "Tool" means a test fixture that declares itself one.
-- **Not independent samples.** Percentages describe the events recorded, from a few sessions on one image per version.
+- **Not independent samples.** Percentages describe the events recorded, from a few sessions on one image or phone per version; most phone conditions ran once.
 - **Platform flags.** Android 16 behaviour depends on flags whose state on retail builds is unknown.
 - **Input paths.** No Jetpack GameActivity, Unity or Unreal receiver. The native probe is a minimal `NativeActivity`.
 - **Unexplained:** the contacts lost before the window on the 14 and 17 images.
@@ -484,7 +518,7 @@ This is **not a vulnerability in PUBG Mobile**. RapidFire uses a documented Andr
 ### Submission
 
 - Confirm the right recipient first. Tencent publishes a [security response policy](https://en.security.tencent.com/policy), and PUBG has a [HackerOne policy page](https://hackerone.com/pubg/policy_versions). This research did not confirm that either accepts anti-cheat reports for PUBG Mobile.
-- Include this report, the commit, the detector source and fresh logs from a physical device.
+- Include this report, the commit, the detector source and the logs from the physical device.
 - Do not test in live matches or on other people's accounts.
 - Agree a publication date with the recipient before sharing the report publicly.
 
