@@ -423,10 +423,14 @@ def analyze_device(folder):
     meta = json.loads((folder / "meta.json").read_text(encoding="utf-8"))
     sent = meta.get("sent", {})
     by_hand = meta.get("touch_input") == "human"
+    # A folder filled in steps has logs from several commits, not only the latest one.
+    commits = [invocation["source_commit"] for invocation in meta.get("invocations", [meta])
+               if invocation.get("source_commit")]
     return {
-        "meta": {key: meta.get(key) for key in
-                 ("sdk", "release", "fingerprint", "source_commit", "uncommitted_changes", "started",
-                  "talkback_installed", "failures", "touch_input")},
+        "meta": {**{key: meta.get(key) for key in
+                    ("sdk", "release", "fingerprint", "source_commit", "uncommitted_changes", "started",
+                     "talkback_installed", "failures", "touch_input")},
+                 "source_commits": list(dict.fromkeys(commits))},
         "detection": detection(folder),
         "idle_marking": idle_marking(folder),
         "properties": properties(folder),
@@ -529,8 +533,8 @@ def markdown(results):
     out += across_versions(results)
 
     out += ["## Devices", "", table(
-        ["API", "Android", "Build", "Source commit", "Failed experiments"],
-        [[api, r["meta"]["release"], f"`{r['meta']['fingerprint']}`", f"`{r['meta']['source_commit'][:7]}`",
+        ["API", "Android", "Build", "Source commits", "Failed experiments"],
+        [[api, r["meta"]["release"], f"`{r['meta']['fingerprint']}`", ", ".join(f"`{commit[:7]}`" for commit in r["meta"]["source_commits"]),
           ", ".join(r["meta"]["failures"] or {}) or "none"] for api, r in ((a, results[a]) for a in apis)])]
 
     out += ["## Detection per rule (touch downs)", "", table(

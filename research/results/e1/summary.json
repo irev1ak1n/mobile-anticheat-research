@@ -1063,6 +1063,11 @@
       "release": "14",
       "sdk": 34,
       "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "cdf60f26bfe3035986186c4a7f8c6f4c8623b23e",
+        "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
       "started": "2026-12-07T11:13:26-0500",
       "talkback_installed": true,
       "touch_input": "scripted",
@@ -2525,6 +2530,12 @@
       "release": "15",
       "sdk": 35,
       "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "cdf60f26bfe3035986186c4a7f8c6f4c8623b23e",
+        "011482fd01a3241ddc90b7d9f02a07bf5d634c29",
+        "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
       "started": "2026-12-07T11:18:17-0500",
       "talkback_installed": true,
       "touch_input": "scripted",
@@ -3986,6 +3997,12 @@
       "release": "16",
       "sdk": 36,
       "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "5070525da237156c7194e8c3c69fc3e7eaaea8df",
+        "a2ae49169fdd15dbd69f9513a4620df6c38bcfe0",
+        "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
       "started": "2026-12-07T11:22:42-0500",
       "talkback_installed": true,
       "touch_input": "scripted",
@@ -5446,6 +5463,10 @@
       "release": "17",
       "sdk": 37,
       "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "28af2dd9287214513517e5cf92fc05eaf5bafa59",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
       "started": "2026-12-07T11:26:55-0500",
       "talkback_installed": true,
       "touch_input": "scripted",

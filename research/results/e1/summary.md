@@ -60,12 +60,12 @@ Touchscreen input here is scripted through the emulator's kernel touch device, n
 
 ## Devices
 
-| API | Android | Build | Source commit | Failed experiments |
+| API | Android | Build | Source commits | Failed experiments |
 |---|---|---|---|---|
-| 34 | 14 | `google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys` | `b1e6b72` | none |
-| 35 | 15 | `google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys` | `b1e6b72` | none |
-| 36 | 16 | `google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys` | `b1e6b72` | none |
-| 37 | 17 | `google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.019/15611780:userdebug/dev-keys` | `b1e6b72` | none |
+| 34 | 14 | `google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys` | `cdf60f2`, `64e8e30`, `b1e6b72` | none |
+| 35 | 15 | `google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys` | `cdf60f2`, `011482f`, `64e8e30`, `b1e6b72` | none |
+| 36 | 16 | `google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys` | `5070525`, `a2ae491`, `64e8e30`, `b1e6b72` | none |
+| 37 | 17 | `google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.019/15611780:userdebug/dev-keys` | `28af2dd`, `b1e6b72` | none |
 
 ## Detection per rule (touch downs)
 
