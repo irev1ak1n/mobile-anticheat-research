@@ -1,10 +1,12 @@
 package dev.rapidfire.overlay
 
 import android.annotation.SuppressLint
+import android.graphics.Insets
 import android.graphics.Rect
 import android.graphics.Region
 import android.view.MotionEvent
 import android.view.ViewConfiguration
+import android.view.WindowInsets
 import android.view.WindowManager
 import dev.rapidfire.FireService
 import dev.rapidfire.diagnostics.SessionRecorder
@@ -112,12 +114,16 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
 
     private fun screenBounds() = windowManager.currentWindowMetrics.bounds
 
+    private fun systemBars() = windowManager.currentWindowMetrics.windowInsets
+        .getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+
     /**
      * Saved positions are left untouched, so they come back if the screen returns to its old size.
      * Only the windows are moved onto the screen.
      */
     private fun updateBounds() {
         val screen = screenBounds()
+        val bars = systemBars()
         val radius = (TriggerSettings.radiusDp * density).roundToInt().coerceAtLeast(MIN_RADIUS_PX)
         val trigger = TriggerSettings.triggerPosition
         val target = TriggerSettings.targetPosition
@@ -127,23 +133,29 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
         if (!pill.isSet) pill.set(screen.width() / 2f, PILL_TOP_DP * density)
 
         val triggerSize = 2 * radius
-        val triggerX = ScreenFit.clampCenter(trigger.x, triggerSize, screen.width())
-        val triggerY = ScreenFit.clampCenter(trigger.y, triggerSize, screen.height())
+        val triggerX = fitX(trigger.x, triggerSize, screen, bars)
+        val triggerY = fitY(trigger.y, triggerSize, screen, bars)
         if (!target.isSet) target.set(triggerX, triggerY + radius + TARGET_GAP_DP * density)
 
         val targetSize = 2 * (TARGET_RADIUS_DP * density).roundToInt()
-        targetX = ScreenFit.clampCenter(target.x, targetSize, screen.width())
-        targetY = ScreenFit.clampCenter(target.y, targetSize, screen.height())
+        targetX = fitX(target.x, targetSize, screen, bars)
+        targetY = fitY(target.y, targetSize, screen, bars)
 
         val pillWidth = (PILL_WIDTH_DP * density).roundToInt()
         val pillHeight = (PILL_HEIGHT_DP * density).roundToInt()
-        val pillX = ScreenFit.clampCenter(pill.x, pillWidth, screen.width())
-        val pillY = ScreenFit.clampCenter(pill.y, pillHeight, screen.height())
+        val pillX = fitX(pill.x, pillWidth, screen, bars)
+        val pillY = fitY(pill.y, pillHeight, screen, bars)
 
         triggerWindow.setBounds(triggerX, triggerY, triggerSize, triggerSize)
         targetWindow.setBounds(targetX, targetY, targetSize, targetSize)
         pillWindow.setBounds(pillX, pillY, pillWidth, pillHeight)
     }
+
+    private fun fitX(center: Float, size: Int, screen: Rect, bars: Insets) =
+        ScreenFit.fitCenter(center, size, screen.width(), bars.left, bars.right)
+
+    private fun fitY(center: Float, size: Int, screen: Rect, bars: Insets) =
+        ScreenFit.fitCenter(center, size, screen.height(), bars.top, bars.bottom)
 
     private fun measureScreenOffset() {
         if (triggerView.parent == null) return
