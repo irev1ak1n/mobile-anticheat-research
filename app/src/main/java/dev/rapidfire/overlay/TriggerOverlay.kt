@@ -12,6 +12,7 @@ import dev.rapidfire.engine.TapEngine
 import dev.rapidfire.engine.isInjected
 import dev.rapidfire.settings.FireMode
 import dev.rapidfire.settings.TriggerSettings
+import dev.rapidfire.ui.ScreenFit
 import kotlin.math.roundToInt
 
 /**
@@ -33,12 +34,16 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
     private val targetView = TargetMarkerView(service)
     private val pillView = ControlPillView(service)
 
-    private val triggerWindow = OverlayWindow(windowManager, triggerView)
-    private val targetWindow = OverlayWindow(windowManager, targetView).apply { alpha = TARGET_ALPHA }
-    private val pillWindow = OverlayWindow(windowManager, pillView).apply { alpha = PILL_ALPHA }
+    private val triggerWindow = OverlayWindow(windowManager, triggerView, ::screenBounds)
+    private val targetWindow = OverlayWindow(windowManager, targetView, ::screenBounds).apply { alpha = TARGET_ALPHA }
+    private val pillWindow = OverlayWindow(windowManager, pillView, ::screenBounds).apply { alpha = PILL_ALPHA }
 
     private var heldPointerId = MotionEvent.INVALID_POINTER_ID
     private var isDraggingPill = false
+
+    /** Where the target sits on screen. The saved position may lie outside the current screen. */
+    private var targetX = 0f
+    private var targetY = 0f
 
     /** Difference between the requested and the actual on-screen position of the trigger window. */
     private var screenOffsetX = 0
@@ -105,26 +110,39 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
         triggerView.isFiring = false
     }
 
+    private fun screenBounds() = windowManager.currentWindowMetrics.bounds
+
+    /**
+     * Saved positions are left untouched, so they come back if the screen returns to its old size.
+     * Only the windows are moved onto the screen.
+     */
     private fun updateBounds() {
-        val screen = windowManager.currentWindowMetrics.bounds
+        val screen = screenBounds()
         val radius = (TriggerSettings.radiusDp * density).roundToInt().coerceAtLeast(MIN_RADIUS_PX)
         val trigger = TriggerSettings.triggerPosition
         val target = TriggerSettings.targetPosition
         val pill = TriggerSettings.pillPosition
 
         if (!trigger.isSet) trigger.set(screen.width() * 0.8f, screen.height() * 0.7f)
-        if (!target.isSet) target.set(trigger.x, trigger.y + radius + TARGET_GAP_DP * density)
         if (!pill.isSet) pill.set(screen.width() / 2f, PILL_TOP_DP * density)
 
-        val targetRadius = (TARGET_RADIUS_DP * density).roundToInt()
-        triggerWindow.setBounds(trigger.x, trigger.y, 2 * radius, 2 * radius)
-        targetWindow.setBounds(target.x, target.y, 2 * targetRadius, 2 * targetRadius)
-        pillWindow.setBounds(
-            pill.x,
-            pill.y,
-            (PILL_WIDTH_DP * density).roundToInt(),
-            (PILL_HEIGHT_DP * density).roundToInt(),
-        )
+        val triggerSize = 2 * radius
+        val triggerX = ScreenFit.clampCenter(trigger.x, triggerSize, screen.width())
+        val triggerY = ScreenFit.clampCenter(trigger.y, triggerSize, screen.height())
+        if (!target.isSet) target.set(triggerX, triggerY + radius + TARGET_GAP_DP * density)
+
+        val targetSize = 2 * (TARGET_RADIUS_DP * density).roundToInt()
+        targetX = ScreenFit.clampCenter(target.x, targetSize, screen.width())
+        targetY = ScreenFit.clampCenter(target.y, targetSize, screen.height())
+
+        val pillWidth = (PILL_WIDTH_DP * density).roundToInt()
+        val pillHeight = (PILL_HEIGHT_DP * density).roundToInt()
+        val pillX = ScreenFit.clampCenter(pill.x, pillWidth, screen.width())
+        val pillY = ScreenFit.clampCenter(pill.y, pillHeight, screen.height())
+
+        triggerWindow.setBounds(triggerX, triggerY, triggerSize, triggerSize)
+        targetWindow.setBounds(targetX, targetY, targetSize, targetSize)
+        pillWindow.setBounds(pillX, pillY, pillWidth, pillHeight)
     }
 
     private fun measureScreenOffset() {
@@ -141,8 +159,8 @@ class TriggerOverlay(private val service: FireService, private val engine: TapEn
         val tapX: Int
         val tapY: Int
         if (TriggerSettings.useSeparateTarget) {
-            tapX = (TriggerSettings.targetPosition.x + screenOffsetX).roundToInt()
-            tapY = (TriggerSettings.targetPosition.y + screenOffsetY).roundToInt()
+            tapX = (targetX + screenOffsetX).roundToInt()
+            tapY = (targetY + screenOffsetY).roundToInt()
         } else {
             tapX = left + triggerWindow.width / 2
             tapY = top + triggerWindow.height / 2

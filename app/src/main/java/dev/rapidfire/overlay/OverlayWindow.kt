@@ -2,16 +2,22 @@ package dev.rapidfire.overlay
 
 import android.annotation.SuppressLint
 import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
+import dev.rapidfire.ui.ScreenFit
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** A draggable accessibility overlay window positioned by its centre. */
-class OverlayWindow(private val windowManager: WindowManager, private val view: View) {
+/** A draggable accessibility overlay window positioned by its centre, kept inside [screenBounds]. */
+class OverlayWindow(
+    private val windowManager: WindowManager,
+    private val view: View,
+    private val screenBounds: () -> Rect,
+) {
 
     private val params = createLayoutParams()
     private var dragStartRawX = 0f
@@ -69,8 +75,13 @@ class OverlayWindow(private val windowManager: WindowManager, private val view: 
     }
 
     fun continueDrag(event: MotionEvent) {
-        params.x = dragStartLeft + (event.rawX - dragStartRawX).roundToInt()
-        params.y = dragStartTop + (event.rawY - dragStartRawY).roundToInt()
+        val screen = screenBounds()
+        val left = dragStartLeft + (event.rawX - dragStartRawX).roundToInt()
+        val top = dragStartTop + (event.rawY - dragStartRawY).roundToInt()
+        val centerX = ScreenFit.clampCenter(left + params.width / 2f, params.width, screen.width())
+        val centerY = ScreenFit.clampCenter(top + params.height / 2f, params.height, screen.height())
+        params.x = (centerX - params.width / 2f).roundToInt()
+        params.y = (centerY - params.height / 2f).roundToInt()
         windowManager.updateViewLayout(view, params)
     }
 
