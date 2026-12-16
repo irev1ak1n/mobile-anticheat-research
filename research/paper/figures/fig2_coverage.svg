@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 688 361" width="688" height="361" font-family="Segoe UI, system-ui, sans-serif">
+<rect width="688" height="361" fill="#ffffff"/>
+<text x="8.0" y="16.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Injected taps from a non-tool service, with Android's protection set</text>
+<text x="275.0" y="38.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">Android 14</text>
+<text x="275.0" y="50.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">emulator</text>
+<text x="365.0" y="38.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">Android 15</text>
+<text x="365.0" y="50.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">emulator</text>
+<text x="455.0" y="38.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">Android 16</text>
+<text x="455.0" y="50.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">emulator</text>
+<text x="545.0" y="38.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">Android 17</text>
+<text x="545.0" y="50.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">emulator</text>
+<text x="635.0" y="38.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">Android 16</text>
+<text x="635.0" y="50.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">S24 Ultra</text>
+<text x="8.0" y="74.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P1</text>
+<text x="34.0" y="74.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">Ordinary view</text>
+<rect x="232.0" y="60.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="75.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="60.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="75.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="60.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="455.0" y="75.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="502.0" y="60.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="545.0" y="75.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="592.0" y="60.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="635.0" y="75.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<text x="8.0" y="100.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P2</text>
+<text x="34.0" y="100.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">SurfaceView touch listener</text>
+<rect x="232.0" y="86.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="101.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="86.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="101.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="86.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="455.0" y="101.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="502.0" y="86.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="545.0" y="101.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="592.0" y="86.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="635.0" y="101.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<text x="8.0" y="126.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P3</text>
+<text x="34.0" y="126.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">Same, parent marked sensitive</text>
+<rect x="232.0" y="112.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="127.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="112.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="127.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="112.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="455.0" y="127.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="502.0" y="112.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="545.0" y="127.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="592.0" y="112.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="635.0" y="127.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<text x="8.0" y="152.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P9</text>
+<text x="34.0" y="152.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">filterTouchesWhenObscured</text>
+<rect x="232.0" y="138.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="153.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="138.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="153.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="138.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="455.0" y="153.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="502.0" y="138.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="545.0" y="153.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="592.0" y="138.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="635.0" y="153.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<text x="8.0" y="178.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P5</text>
+<text x="34.0" y="178.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">Sensitive child view</text>
+<rect x="232.0" y="164.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="179.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="164.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="179.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="164.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="455.0" y="179.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="502.0" y="164.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="545.0" y="179.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<rect x="592.0" y="164.0" width="86.0" height="22.0" rx="4" fill="#e3f4e6" stroke="#0aac23"/>
+<text x="635.0" y="179.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✓ blocked</text>
+<text x="8.0" y="204.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P5</text>
+<text x="34.0" y="204.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">… its parent's fallback handler</text>
+<rect x="232.0" y="190.0" width="86.0" height="22.0" rx="4" fill="#f4f4f4" stroke="none"/>
+<text x="275.0" y="205.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">not offered</text>
+<rect x="322.0" y="190.0" width="86.0" height="22.0" rx="4" fill="#f4f4f4" stroke="none"/>
+<text x="365.0" y="205.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">not offered</text>
+<rect x="412.0" y="190.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="455.0" y="205.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="502.0" y="190.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="545.0" y="205.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="592.0" y="190.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="635.0" y="205.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<text x="8.0" y="230.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P5</text>
+<text x="34.0" y="230.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">… Activity.onTouchEvent fallback</text>
+<rect x="232.0" y="216.0" width="86.0" height="22.0" rx="4" fill="#f4f4f4" stroke="none"/>
+<text x="275.0" y="231.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">not offered</text>
+<rect x="322.0" y="216.0" width="86.0" height="22.0" rx="4" fill="#f4f4f4" stroke="none"/>
+<text x="365.0" y="231.0" font-size="10" fill="#666666" text-anchor="middle" font-weight="400">not offered</text>
+<rect x="412.0" y="216.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="455.0" y="231.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="502.0" y="216.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="545.0" y="231.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="592.0" y="216.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="635.0" y="231.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<text x="8.0" y="256.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P6</text>
+<text x="34.0" y="256.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">Activity.dispatchTouchEvent</text>
+<rect x="232.0" y="242.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="257.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="242.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="257.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="242.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="455.0" y="257.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="502.0" y="242.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="545.0" y="257.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="592.0" y="242.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="635.0" y="257.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<text x="8.0" y="282.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P8</text>
+<text x="34.0" y="282.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">NativeActivity input queue</text>
+<rect x="232.0" y="268.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="283.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="268.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="283.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="268.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="455.0" y="283.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="502.0" y="268.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="545.0" y="283.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="592.0" y="268.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="635.0" y="283.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<text x="8.0" y="308.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">P4</text>
+<text x="34.0" y="308.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="400">Unprotected control</text>
+<rect x="232.0" y="294.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="275.0" y="309.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="322.0" y="294.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="365.0" y="309.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="412.0" y="294.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="455.0" y="309.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="502.0" y="294.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="545.0" y="309.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<rect x="592.0" y="294.0" width="86.0" height="22.0" rx="4" fill="#fbe4e4" stroke="#dc3c3d"/>
+<text x="635.0" y="309.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="400">✕ reached</text>
+<text x="8.0" y="336.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">Emulators: 3 sessions of 30 taps per cell. Phone: 1 session of 30. Every cell was all-or-nothing.</text>
+<text x="8.0" y="351.0" font-size="10.5" fill="#666666" text-anchor="start" font-weight="400">A fallback handler runs only when the child refuses a touch; on 14 and 15 the child took every one (“not offered”).</text>
+</svg>

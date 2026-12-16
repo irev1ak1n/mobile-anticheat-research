@@ -1,0 +1,3 @@
+deliveredNs,eventNs,downMs,action,pointerCount,pointerId,toolType,x,y,pressure,size,touchMajor,touchMinor,toolMajor,orientation,deviceId,source,flags,edgeFlags,metaState,buttonState,classification,history,xPrecision,yPrecision,verified,vDeviceId,vObscured,vFlag800
+163304538137887,163304535798000,163304535,ACTION_DOWN,1,0,1,863.9541,1499.9199,0.390625,1.3969839E-9,0.31311035,0.0,0.31311035,0.0,4,0x5002,0x0,0,0,0,0,0,30.34074,14.003419,true,4,false,false
+163304634330503,163304632445000,163304535,ACTION_UP,1,0,1,863.9541,1499.9199,0.390625,1.3969839E-9,0.31311035,0.0,0.31311035,0.0,4,0x5002,0x0,0,0,0,0,0,30.34074,14.003419,true,4,false,false

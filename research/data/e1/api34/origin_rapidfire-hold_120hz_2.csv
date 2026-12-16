@@ -1,0 +1,5 @@
+kind,origin,blocked,deliveredNs,eventNs,action,pointerCount,pointerId,toolType,deviceId,source,flags,x,y,pressure,size,touchMajor,xPrecision,yPrecision,classifyNs,verifyNs,verified,verifiedDeviceId,verifiedAccessibility,touchBacked
+window,ACCESSIBILITY_SERVICE,false,398296548000,398293000000,DOWN,1,0,0,-1,0x1002,0x800,864.0,471.0,1.0,1.0,0.0,1.0,1.0,2227300,1410700,true,-1,true,
+control,,,398302480000,398293000000,ACTION_DOWN,,,0,-1,,0x800,,,,,,,,,,,,,
+window,ACCESSIBILITY_SERVICE,false,398306452300,398298000000,CANCEL,1,0,0,-1,0x1002,0x820,864.0,1638.0,1.0,1.0,0.0,1.0,1.0,25600,,,,,
+control,,,398307249600,398298000000,ACTION_CANCEL,,,0,-1,,0x820,,,,,,,,,,,,,

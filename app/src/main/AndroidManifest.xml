@@ -2,8 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        android:theme="@style/AppTheme">
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -16,6 +17,10 @@
             android:name=".diagnostics.DiagnosticsActivity"
             android:exported="false"
             android:label="@string/diagnostics_label" />
+        <activity
+            android:name=".about.AboutActivity"
+            android:exported="false"
+            android:label="@string/tab_about" />
         <service
             android:name=".FireService"
             android:exported="true"

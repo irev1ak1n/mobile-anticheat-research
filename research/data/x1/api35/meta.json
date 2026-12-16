@@ -1,0 +1,81 @@
+{
+  "sdk": 35,
+  "release": "15",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+  "model": "sdk_gphone64_x86_64",
+  "screen": [
+    1080,
+    2340
+  ],
+  "source_commit": "af209a53b3ccda42e946706dc3e5722aeb162c53",
+  "uncommitted_changes": false,
+  "started": "2026-12-06T22:13:31-0500",
+  "talkback_installed": true,
+  "touch_device": [
+    "/dev/input/event2",
+    32767,
+    32767
+  ],
+  "touch_input": "scripted",
+  "notes": {
+    "accessibility_actions": {
+      "plain_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_platform": [
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible"
+      ],
+      "plain_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_platform": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ]
+    }
+  },
+  "failures": {}
+}

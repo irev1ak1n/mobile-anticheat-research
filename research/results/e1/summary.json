@@ -1,0 +1,6056 @@
+{
+  "34": {
+    "accessibility_actions": {
+      "plain_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_platform": {
+        "activations": 0,
+        "answers": {
+          "node not visible": 5
+        },
+        "touch_events": 0,
+        "without_touch": 0
+      },
+      "plain_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_platform": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      }
+    },
+    "assistive": {},
+    "coverage": {
+      "P1/hardware": {
+        "final": [
+          29,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 87
+        },
+        "others": {
+          "window": 87
+        },
+        "verdict": "delivered",
+        "window": [
+          29,
+          28,
+          30
+        ]
+      },
+      "P1/hardware-idle": {
+        "final": [
+          30,
+          28,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 88
+        },
+        "others": {
+          "window": 88
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          28,
+          30
+        ]
+      },
+      "P1/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/hardware": {
+        "final": [
+          29,
+          29,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 88
+        },
+        "others": {
+          "window": 88
+        },
+        "verdict": "delivered",
+        "window": [
+          29,
+          29,
+          30
+        ]
+      },
+      "P2/hardware-idle": {
+        "final": [
+          29,
+          28,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 87
+        },
+        "others": {
+          "window": 87
+        },
+        "verdict": "delivered",
+        "window": [
+          29,
+          28,
+          30
+        ]
+      },
+      "P2/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/hardware": {
+        "final": [
+          29,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 87
+        },
+        "others": {
+          "window": 87
+        },
+        "verdict": "delivered",
+        "window": [
+          29,
+          28,
+          30
+        ]
+      },
+      "P3/hardware-idle": {
+        "final": [
+          29,
+          28,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 87
+        },
+        "others": {
+          "window": 87
+        },
+        "verdict": "delivered",
+        "window": [
+          29,
+          28,
+          30
+        ]
+      },
+      "P3/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/hardware": {
+        "final": [
+          28,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 88
+        },
+        "others": {
+          "window": 88
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          30,
+          30
+        ]
+      },
+      "P4/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P4/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/hardware": {
+        "final": [
+          30,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 88
+        },
+        "others": {
+          "window": 88
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          28,
+          30
+        ]
+      },
+      "P5/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P5/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/hardware": {
+        "final": [
+          29,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 87
+        },
+        "others": {
+          "view": 87
+        },
+        "verdict": "delivered",
+        "window": [
+          29,
+          28,
+          30
+        ]
+      },
+      "P6/hardware-idle": {
+        "final": [
+          29,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 89
+        },
+        "others": {
+          "view": 89
+        },
+        "verdict": "delivered",
+        "window": [
+          29,
+          30,
+          30
+        ]
+      },
+      "P6/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P8/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P9/hardware": {
+        "final": [
+          30,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 88
+        },
+        "others": {
+          "window": 88
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          28,
+          30
+        ]
+      },
+      "P9/hardware-idle": {
+        "final": [
+          30,
+          29,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 4": 89
+        },
+        "others": {
+          "window": 89
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          29,
+          30
+        ]
+      },
+      "P9/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "detection": {
+      "by_source": {
+        "adb": {
+          "downs": 50,
+          "origins": {
+            "VIRTUAL_DEVICE": 50
+          },
+          "sessions": 1
+        },
+        "hardware": {
+          "downs": 400,
+          "origins": {
+            "FLAGGED_HARDWARE": 300,
+            "HARDWARE": 100
+          },
+          "sessions": 4
+        },
+        "plain": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 100
+          },
+          "sessions": 1
+        },
+        "rapidfire": {
+          "downs": 1276,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 1276
+          },
+          "sessions": 12
+        },
+        "tool": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 100
+          },
+          "sessions": 1
+        }
+      },
+      "physical_sessions": 4,
+      "rules": {
+        "detector's origin classes": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9975,
+              1.0
+            ],
+            "count": 1526,
+            "share": 1.0,
+            "total": 1526
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "device ID -1 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9975,
+              1.0
+            ],
+            "count": 1526,
+            "share": 1.0,
+            "total": 1526
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9571,
+              0.9751
+            ],
+            "count": 1476,
+            "share": 0.9672346002621232,
+            "total": 1526
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.7053,
+              0.7899
+            ],
+            "count": 300,
+            "share": 0.75,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9571,
+              0.9751
+            ],
+            "count": 1476,
+            "share": 0.9672346002621232,
+            "total": 1526
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "tool type unknown alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9571,
+              0.9751
+            ],
+            "count": 1476,
+            "share": 0.9672346002621232,
+            "total": 1526
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        }
+      },
+      "synthetic_sessions": 15
+    },
+    "idle_marking": {
+      "none": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "plain": {
+        "ci95": [
+          0.982,
+          1.0
+        ],
+        "count": 210,
+        "share": 1.0,
+        "total": 210
+      },
+      "rapidfire": {
+        "ci95": [
+          0.982,
+          1.0
+        ],
+        "count": 210,
+        "share": 1.0,
+        "total": 210
+      },
+      "tool": {
+        "ci95": [
+          0.982,
+          1.0
+        ],
+        "count": 210,
+        "share": 1.0,
+        "total": 210
+      }
+    },
+    "injected_cancels": [
+      {
+        "events": 12,
+        "experiment": "block",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 4,
+        "experiment": "interference",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 13,
+        "experiment": "origin",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 7,
+        "experiment": "residual",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 1,
+        "experiment": "win",
+        "flags": "0x820",
+        "tool_flag": false
+      }
+    ],
+    "interference": {
+      "finger-first": {
+        "finger": {
+          "CANCEL": 10,
+          "DOWN": 10
+        },
+        "injected": {
+          "DOWN": 10,
+          "UP": 10
+        }
+      },
+      "injection-first": {
+        "finger": {
+          "DOWN": 10,
+          "MOVE": 10,
+          "UP": 10
+        },
+        "injected": {
+          "CANCEL": 4,
+          "DOWN": 149,
+          "UP": 145
+        }
+      }
+    },
+    "marked_touches": {
+      "a11y-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "activity_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": 0,
+        "load": "injecting",
+        "marked_0x800": 29,
+        "marked_without_tool_flag": 29,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 29,
+        "marked_without_tool_flag": 29,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": 0,
+        "load": "injecting",
+        "marked_0x800": 29,
+        "marked_without_tool_flag": 29,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "app-overlay_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      }
+    },
+    "meta": {
+      "failures": {},
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+      "release": "14",
+      "sdk": 34,
+      "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "cdf60f26bfe3035986186c4a7f8c6f4c8623b23e",
+        "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
+      "started": "2026-12-07T11:13:26-0500",
+      "talkback_installed": true,
+      "touch_input": "scripted",
+      "uncommitted_changes": false
+    },
+    "overlay_marking": {
+      "plain": {
+        "deviceId": {
+          "4": 60
+        },
+        "events": 60,
+        "marked": {
+          "ci95": [
+            0.9398,
+            1.0
+          ],
+          "count": 60,
+          "share": 1.0,
+          "total": 60
+        },
+        "toolType": {
+          "1": 60
+        }
+      },
+      "tool": {
+        "deviceId": {
+          "4": 60
+        },
+        "events": 60,
+        "marked": {
+          "ci95": [
+            0.9398,
+            1.0
+          ],
+          "count": 60,
+          "share": 1.0,
+          "total": 60
+        },
+        "toolType": {
+          "1": 60
+        }
+      }
+    },
+    "performance": {
+      "delivery_lag_milliseconds": {
+        "max": 4367.94684,
+        "n": 6000,
+        "p50": 222.63242200000002,
+        "p95": 4203.084281400001,
+        "p99": 4344.226291970001
+      },
+      "first_event_microseconds": {
+        "max": 744.055,
+        "n": 3,
+        "p50": 519.753,
+        "p95": 721.6247999999999,
+        "p99": 739.56896
+      },
+      "later_events_microseconds": {
+        "max": 6798.414,
+        "n": 5997,
+        "p50": 9.931,
+        "p95": 34.5838,
+        "p99": 157.39651999999978
+      },
+      "total_pss_kb": 34292
+    },
+    "prevention": {
+      "adb/filter": {
+        "activations": 78,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/observe": {
+        "activations": 73,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/platform": {
+        "activations": 72,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/filter": {
+        "activations": 80,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/observe": {
+        "activations": 80,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/platform": {
+        "activations": 83,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/strict": {
+        "activations": 77,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain with both services/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "plain/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/observe": {
+        "activations": 75,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/platform": {
+        "activations": 79,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "rapidfire/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 196
+      },
+      "rapidfire/observe": {
+        "activations": 151,
+        "control_downs": 166,
+        "sessions": 3,
+        "window_downs": 166
+      },
+      "rapidfire/platform": {
+        "activations": 177,
+        "control_downs": 200,
+        "sessions": 3,
+        "window_downs": 200
+      },
+      "rapidfire/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 183
+      },
+      "tool with both services/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "tool/filter": {
+        "activations": 80,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/observe": {
+        "activations": 77,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/platform": {
+        "activations": 72,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      }
+    },
+    "properties": {
+      "adb": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 100
+        },
+        "downUpFlags": {
+          "0x0": 100
+        },
+        "events": 100,
+        "pressure": {
+          "0.0": 50,
+          "1.0": 50
+        },
+        "size": {
+          "1.0": 100
+        },
+        "toolType": {
+          "1": 100
+        },
+        "wholeMillisecond": 100
+      },
+      "hardware": {
+        "cancelFlags": {},
+        "deviceId": {
+          "4": 840
+        },
+        "downUpFlags": {
+          "0x0": 200,
+          "0x800": 600
+        },
+        "events": 840,
+        "pressure": {
+          "0.390625": 840
+        },
+        "size": {
+          "2.7939677E-9": 840
+        },
+        "toolType": {
+          "1": 840
+        },
+        "wholeMillisecond": 2
+      },
+      "plain": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      },
+      "rapidfire": {
+        "cancelFlags": {
+          "0x820": 13
+        },
+        "deviceId": {
+          "-1": 2552
+        },
+        "downUpFlags": {
+          "0x800": 2539
+        },
+        "events": 2552,
+        "pressure": {
+          "1.0": 2552
+        },
+        "size": {
+          "1.0": 2552
+        },
+        "toolType": {
+          "0": 2552
+        },
+        "wholeMillisecond": 2552
+      },
+      "tool": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      }
+    },
+    "residual": {
+      "finger-first/control": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 30,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "finger-first/elsewhere": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "injection-first/control": {
+        "ended_cancel": 0,
+        "ended_up": 30,
+        "finger_downs": 30,
+        "injected_downs_at_control": 125,
+        "injected_downs_at_window": 125,
+        "move_arrived": 30,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
+      },
+      "injection-first/elsewhere": {
+        "ended_cancel": 0,
+        "ended_up": 30,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 125,
+        "move_arrived": 30,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
+      }
+    },
+    "timing": {
+      "adb": {
+        "NOT_REGULAR": 1
+      },
+      "hardware": {
+        "NOT_REGULAR": 4
+      },
+      "plain": {
+        "MACHINE_REGULAR": 5
+      },
+      "rapidfire": {
+        "MACHINE_REGULAR": 6,
+        "NOT_ENOUGH_TAPS": 6
+      },
+      "tool": {
+        "MACHINE_REGULAR": 1
+      }
+    },
+    "verification": {
+      "device_agrees": {
+        "ci95": [
+          0.999,
+          1.0
+        ],
+        "count": 3839,
+        "share": 1.0,
+        "total": 3839
+      },
+      "flag_agrees": {
+        "ci95": [
+          0.999,
+          1.0
+        ],
+        "count": 3839,
+        "share": 1.0,
+        "total": 3839
+      },
+      "microseconds": {
+        "max": 113255.2,
+        "n": 3839,
+        "p50": 1655.0,
+        "p95": 17473.78999999999,
+        "p99": 36783.768
+      },
+      "verified": {
+        "ci95": [
+          0.999,
+          1.0
+        ],
+        "count": 3839,
+        "share": 1.0,
+        "total": 3839
+      }
+    }
+  },
+  "35": {
+    "accessibility_actions": {
+      "plain_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_platform": {
+        "activations": 0,
+        "answers": {
+          "node not visible": 5
+        },
+        "touch_events": 0,
+        "without_touch": 0
+      },
+      "plain_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_platform": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      }
+    },
+    "assistive": {},
+    "coverage": {
+      "P1/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P8/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P9/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "detection": {
+      "by_source": {
+        "adb": {
+          "downs": 50,
+          "origins": {
+            "VIRTUAL_DEVICE": 50
+          },
+          "sessions": 1
+        },
+        "hardware": {
+          "downs": 400,
+          "origins": {
+            "FLAGGED_HARDWARE": 300,
+            "HARDWARE": 100
+          },
+          "sessions": 4
+        },
+        "plain": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 100
+          },
+          "sessions": 1
+        },
+        "rapidfire": {
+          "downs": 2621,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 2621
+          },
+          "sessions": 12
+        },
+        "tool": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 100
+          },
+          "sessions": 1
+        }
+      },
+      "physical_sessions": 4,
+      "rules": {
+        "detector's origin classes": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9987,
+              1.0
+            ],
+            "count": 2871,
+            "share": 1.0,
+            "total": 2871
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "device ID -1 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9987,
+              1.0
+            ],
+            "count": 2871,
+            "share": 1.0,
+            "total": 2871
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9771,
+              0.9868
+            ],
+            "count": 2821,
+            "share": 0.9825844653430861,
+            "total": 2871
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.7053,
+              0.7899
+            ],
+            "count": 300,
+            "share": 0.75,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9771,
+              0.9868
+            ],
+            "count": 2821,
+            "share": 0.9825844653430861,
+            "total": 2871
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "tool type unknown alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9771,
+              0.9868
+            ],
+            "count": 2821,
+            "share": 0.9825844653430861,
+            "total": 2871
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        }
+      },
+      "synthetic_sessions": 15
+    },
+    "idle_marking": {
+      "none": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "plain": {
+        "ci95": [
+          0.982,
+          1.0
+        ],
+        "count": 210,
+        "share": 1.0,
+        "total": 210
+      },
+      "rapidfire": {
+        "ci95": [
+          0.982,
+          1.0
+        ],
+        "count": 210,
+        "share": 1.0,
+        "total": 210
+      },
+      "tool": {
+        "ci95": [
+          0.982,
+          1.0
+        ],
+        "count": 210,
+        "share": 1.0,
+        "total": 210
+      }
+    },
+    "injected_cancels": [
+      {
+        "events": 11,
+        "experiment": "block",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 1,
+        "experiment": "interference",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 8,
+        "experiment": "origin",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 43,
+        "experiment": "residual",
+        "flags": "0x820",
+        "tool_flag": false
+      }
+    ],
+    "interference": {
+      "finger-first": {
+        "finger": {
+          "CANCEL": 10,
+          "DOWN": 10
+        },
+        "injected": {
+          "DOWN": 10,
+          "UP": 10
+        }
+      },
+      "injection-first": {
+        "finger": {
+          "DOWN": 10,
+          "MOVE": 10,
+          "UP": 10
+        },
+        "injected": {
+          "CANCEL": 1,
+          "DOWN": 195,
+          "UP": 194
+        }
+      }
+    },
+    "marked_touches": {
+      "a11y-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "activity_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": 0,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": 0,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "app-overlay_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 30,
+        "marked_without_tool_flag": 30,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      }
+    },
+    "meta": {
+      "failures": {},
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+      "release": "15",
+      "sdk": 35,
+      "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "cdf60f26bfe3035986186c4a7f8c6f4c8623b23e",
+        "011482fd01a3241ddc90b7d9f02a07bf5d634c29",
+        "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
+      "started": "2026-12-07T11:18:17-0500",
+      "talkback_installed": true,
+      "touch_input": "scripted",
+      "uncommitted_changes": false
+    },
+    "overlay_marking": {
+      "plain": {
+        "deviceId": {
+          "12": 58
+        },
+        "events": 58,
+        "marked": {
+          "ci95": [
+            0.9379,
+            1.0
+          ],
+          "count": 58,
+          "share": 1.0,
+          "total": 58
+        },
+        "toolType": {
+          "1": 58
+        }
+      },
+      "tool": {
+        "deviceId": {
+          "12": 60
+        },
+        "events": 60,
+        "marked": {
+          "ci95": [
+            0.9398,
+            1.0
+          ],
+          "count": 60,
+          "share": 1.0,
+          "total": 60
+        },
+        "toolType": {
+          "1": 60
+        }
+      }
+    },
+    "performance": {
+      "delivery_lag_milliseconds": {
+        "max": 814.109566,
+        "n": 6000,
+        "p50": 31.2617075,
+        "p95": 546.9770118499999,
+        "p99": 732.55955034
+      },
+      "first_event_microseconds": {
+        "max": 1514.636,
+        "n": 3,
+        "p50": 1285.314,
+        "p95": 1491.7038,
+        "p99": 1510.04956
+      },
+      "later_events_microseconds": {
+        "max": 4952.722,
+        "n": 5997,
+        "p50": 2.479,
+        "p95": 8.5072,
+        "p99": 16.553719999999995
+      },
+      "total_pss_kb": 47946
+    },
+    "prevention": {
+      "adb/filter": {
+        "activations": 82,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/observe": {
+        "activations": 79,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/platform": {
+        "activations": 80,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/filter": {
+        "activations": 88,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/observe": {
+        "activations": 86,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/platform": {
+        "activations": 87,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/strict": {
+        "activations": 87,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain with both services/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "plain/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/observe": {
+        "activations": 82,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/platform": {
+        "activations": 77,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "rapidfire/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 220
+      },
+      "rapidfire/observe": {
+        "activations": 222,
+        "control_downs": 226,
+        "sessions": 3,
+        "window_downs": 226
+      },
+      "rapidfire/platform": {
+        "activations": 251,
+        "control_downs": 267,
+        "sessions": 3,
+        "window_downs": 267
+      },
+      "rapidfire/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 225
+      },
+      "tool with both services/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "tool/filter": {
+        "activations": 83,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/observe": {
+        "activations": 76,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/platform": {
+        "activations": 83,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      }
+    },
+    "properties": {
+      "adb": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 100
+        },
+        "downUpFlags": {
+          "0x0": 100
+        },
+        "events": 100,
+        "pressure": {
+          "0.0": 50,
+          "1.0": 50
+        },
+        "size": {
+          "1.0": 100
+        },
+        "toolType": {
+          "1": 100
+        },
+        "wholeMillisecond": 100
+      },
+      "hardware": {
+        "cancelFlags": {},
+        "deviceId": {
+          "12": 840
+        },
+        "downUpFlags": {
+          "0x0": 200,
+          "0x800": 600
+        },
+        "events": 840,
+        "pressure": {
+          "0.390625": 840
+        },
+        "size": {
+          "1.3969839E-9": 840
+        },
+        "toolType": {
+          "1": 840
+        },
+        "wholeMillisecond": 3
+      },
+      "plain": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      },
+      "rapidfire": {
+        "cancelFlags": {
+          "0x820": 8
+        },
+        "deviceId": {
+          "-1": 5242
+        },
+        "downUpFlags": {
+          "0x800": 5234
+        },
+        "events": 5242,
+        "pressure": {
+          "1.0": 5242
+        },
+        "size": {
+          "1.0": 5242
+        },
+        "toolType": {
+          "0": 5242
+        },
+        "wholeMillisecond": 5242
+      },
+      "tool": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      }
+    },
+    "residual": {
+      "finger-first/control": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 30,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "finger-first/elsewhere": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "injection-first/control": {
+        "ended_cancel": 0,
+        "ended_up": 30,
+        "finger_downs": 30,
+        "injected_downs_at_control": 212,
+        "injected_downs_at_window": 212,
+        "move_arrived": 30,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
+      },
+      "injection-first/elsewhere": {
+        "ended_cancel": 0,
+        "ended_up": 29,
+        "finger_downs": 29,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 210,
+        "move_arrived": 29,
+        "no_end": 0,
+        "outside_injection": 1,
+        "trials": 30,
+        "with_injected_down": 0,
+        "with_injected_down_cancelled": 0
+      }
+    },
+    "timing": {
+      "adb": {
+        "NOT_REGULAR": 1
+      },
+      "hardware": {
+        "NOT_REGULAR": 4
+      },
+      "plain": {
+        "MACHINE_REGULAR": 5
+      },
+      "rapidfire": {
+        "MACHINE_REGULAR": 12
+      },
+      "tool": {
+        "MACHINE_REGULAR": 1
+      }
+    },
+    "verification": {
+      "device_agrees": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6534,
+        "share": 1.0,
+        "total": 6534
+      },
+      "flag_agrees": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6534,
+        "share": 1.0,
+        "total": 6534
+      },
+      "microseconds": {
+        "max": 194362.552,
+        "n": 6534,
+        "p50": 1294.462,
+        "p95": 15558.812499999996,
+        "p99": 50386.60351
+      },
+      "verified": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6534,
+        "share": 1.0,
+        "total": 6534
+      }
+    }
+  },
+  "36": {
+    "accessibility_actions": {
+      "plain_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_platform": {
+        "activations": 0,
+        "answers": {
+          "node not visible": 5
+        },
+        "touch_events": 0,
+        "without_touch": 0
+      },
+      "plain_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_platform": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      }
+    },
+    "assistive": {},
+    "coverage": {
+      "P1/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "activity": 90,
+          "parent": 90,
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P8/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P9/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 12": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "detection": {
+      "by_source": {
+        "adb": {
+          "downs": 50,
+          "origins": {
+            "VIRTUAL_DEVICE": 50
+          },
+          "sessions": 1
+        },
+        "hardware": {
+          "downs": 400,
+          "origins": {
+            "HARDWARE": 400
+          },
+          "sessions": 4
+        },
+        "plain": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 100
+          },
+          "sessions": 1
+        },
+        "rapidfire": {
+          "downs": 2563,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 2563
+          },
+          "sessions": 12
+        },
+        "tool": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_TOOL": 100
+          },
+          "sessions": 1
+        }
+      },
+      "physical_sessions": 4,
+      "rules": {
+        "detector's origin classes": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9986,
+              1.0
+            ],
+            "count": 2813,
+            "share": 1.0,
+            "total": 2813
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "device ID -1 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9986,
+              1.0
+            ],
+            "count": 2813,
+            "share": 1.0,
+            "total": 2813
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9766,
+              0.9865
+            ],
+            "count": 2763,
+            "share": 0.9822253821542837,
+            "total": 2813
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9766,
+              0.9865
+            ],
+            "count": 2763,
+            "share": 0.9822253821542837,
+            "total": 2813
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "tool type unknown alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9766,
+              0.9865
+            ],
+            "count": 2763,
+            "share": 0.9822253821542837,
+            "total": 2813
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        }
+      },
+      "synthetic_sessions": 15
+    },
+    "idle_marking": {
+      "none": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "plain": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "rapidfire": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "tool": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      }
+    },
+    "injected_cancels": [
+      {
+        "events": 2,
+        "experiment": "block",
+        "flags": "0x1820",
+        "tool_flag": true
+      },
+      {
+        "events": 3,
+        "experiment": "interference",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 6,
+        "experiment": "origin",
+        "flags": "0x1820",
+        "tool_flag": true
+      },
+      {
+        "events": 41,
+        "experiment": "residual",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 6,
+        "experiment": "win",
+        "flags": "0x1820",
+        "tool_flag": true
+      },
+      {
+        "events": 4,
+        "experiment": "win",
+        "flags": "0x820",
+        "tool_flag": false
+      }
+    ],
+    "interference": {
+      "finger-first": {
+        "finger": {
+          "CANCEL": 10,
+          "DOWN": 10
+        },
+        "injected": {
+          "DOWN": 10,
+          "UP": 10
+        }
+      },
+      "injection-first": {
+        "finger": {
+          "CANCEL": 10,
+          "DOWN": 10
+        },
+        "injected": {
+          "CANCEL": 3,
+          "DOWN": 200,
+          "UP": 197
+        }
+      }
+    },
+    "marked_touches": {
+      "a11y-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "activity_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_injecting": {
+        "cancels": 30,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": 30,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_injecting": {
+        "cancels": 30,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": 30,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "app-overlay_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      }
+    },
+    "meta": {
+      "failures": {},
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys",
+      "release": "16",
+      "sdk": 36,
+      "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "5070525da237156c7194e8c3c69fc3e7eaaea8df",
+        "a2ae49169fdd15dbd69f9513a4620df6c38bcfe0",
+        "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
+      "started": "2026-12-07T11:22:42-0500",
+      "talkback_installed": true,
+      "touch_input": "scripted",
+      "uncommitted_changes": false
+    },
+    "overlay_marking": {
+      "plain": {
+        "deviceId": {
+          "12": 60
+        },
+        "events": 60,
+        "marked": {
+          "ci95": [
+            0.0,
+            0.0602
+          ],
+          "count": 0,
+          "share": 0.0,
+          "total": 60
+        },
+        "toolType": {
+          "1": 60
+        }
+      },
+      "tool": {
+        "deviceId": {
+          "12": 60
+        },
+        "events": 60,
+        "marked": {
+          "ci95": [
+            0.0,
+            0.0602
+          ],
+          "count": 0,
+          "share": 0.0,
+          "total": 60
+        },
+        "toolType": {
+          "1": 60
+        }
+      }
+    },
+    "performance": {
+      "delivery_lag_milliseconds": {
+        "max": 332.174212,
+        "n": 6000,
+        "p50": 16.029191,
+        "p95": 153.8493249500001,
+        "p99": 275.67426133000015
+      },
+      "first_event_microseconds": {
+        "max": 1120.223,
+        "n": 3,
+        "p50": 240.714,
+        "p95": 1032.2721,
+        "p99": 1102.63282
+      },
+      "later_events_microseconds": {
+        "max": 17679.361,
+        "n": 5997,
+        "p50": 8.906,
+        "p95": 26.849799999999995,
+        "p99": 145.84175999999985
+      },
+      "total_pss_kb": 87226
+    },
+    "prevention": {
+      "adb/filter": {
+        "activations": 87,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/observe": {
+        "activations": 84,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/platform": {
+        "activations": 83,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/filter": {
+        "activations": 84,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/observe": {
+        "activations": 87,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/platform": {
+        "activations": 85,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/strict": {
+        "activations": 83,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain with both services/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "plain/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/observe": {
+        "activations": 73,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/platform": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "rapidfire/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 171
+      },
+      "rapidfire/observe": {
+        "activations": 154,
+        "control_downs": 181,
+        "sessions": 3,
+        "window_downs": 181
+      },
+      "rapidfire/platform": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 160
+      },
+      "rapidfire/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 171
+      },
+      "tool with both services/filter": {
+        "activations": 29,
+        "control_downs": 30,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "tool/filter": {
+        "activations": 79,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/observe": {
+        "activations": 81,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/platform": {
+        "activations": 84,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      }
+    },
+    "properties": {
+      "adb": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 100
+        },
+        "downUpFlags": {
+          "0x0": 100
+        },
+        "events": 100,
+        "pressure": {
+          "0.0": 50,
+          "1.0": 50
+        },
+        "size": {
+          "1.0": 100
+        },
+        "toolType": {
+          "1": 100
+        },
+        "wholeMillisecond": 100
+      },
+      "hardware": {
+        "cancelFlags": {},
+        "deviceId": {
+          "12": 840
+        },
+        "downUpFlags": {
+          "0x0": 800
+        },
+        "events": 840,
+        "pressure": {
+          "0.390625": 840
+        },
+        "size": {
+          "1.3969839E-9": 840
+        },
+        "toolType": {
+          "1": 840
+        },
+        "wholeMillisecond": 1
+      },
+      "plain": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      },
+      "rapidfire": {
+        "cancelFlags": {
+          "0x1820": 6
+        },
+        "deviceId": {
+          "-1": 5126
+        },
+        "downUpFlags": {
+          "0x800": 5120
+        },
+        "events": 5126,
+        "pressure": {
+          "1.0": 5126
+        },
+        "size": {
+          "1.0": 5126
+        },
+        "toolType": {
+          "0": 5126
+        },
+        "wholeMillisecond": 5126
+      },
+      "tool": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x1800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      }
+    },
+    "residual": {
+      "finger-first/control": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "finger-first/elsewhere": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "injection-first/control": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 240,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "injection-first/elsewhere": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 240,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      }
+    },
+    "timing": {
+      "adb": {
+        "NOT_REGULAR": 1
+      },
+      "hardware": {
+        "NOT_REGULAR": 4
+      },
+      "plain": {
+        "MACHINE_REGULAR": 5
+      },
+      "rapidfire": {
+        "MACHINE_REGULAR": 12
+      },
+      "tool": {
+        "MACHINE_REGULAR": 1
+      }
+    },
+    "verification": {
+      "device_agrees": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6420,
+        "share": 1.0,
+        "total": 6420
+      },
+      "flag_agrees": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6420,
+        "share": 1.0,
+        "total": 6420
+      },
+      "microseconds": {
+        "max": 326077.286,
+        "n": 6420,
+        "p50": 2102.8115,
+        "p95": 33272.8731,
+        "p99": 97018.60854999952
+      },
+      "verified": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6420,
+        "share": 1.0,
+        "total": 6420
+      }
+    }
+  },
+  "37": {
+    "accessibility_actions": {
+      "plain_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "plain_platform": {
+        "activations": 0,
+        "answers": {
+          "node not visible": 5
+        },
+        "touch_events": 0,
+        "without_touch": 0
+      },
+      "plain_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_filter": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_observe": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_platform": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      },
+      "tool_strict": {
+        "activations": 5,
+        "answers": {
+          "clicked": 5
+        },
+        "touch_events": 0,
+        "without_touch": 5
+      }
+    },
+    "assistive": {},
+    "coverage": {
+      "P1/hardware": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P1/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P1/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P1/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/hardware": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P2/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P2/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P2/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/hardware": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P3/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P3/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P3/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/hardware": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P4/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P4/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P4/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/hardware": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P5/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P5/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "activity": 90,
+          "parent": 90,
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P5/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/hardware": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "view": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P6/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "view": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P6/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P6/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "view": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P8/hardware": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/hardware-idle": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/plain": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P8/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {},
+        "verdict": "delivered",
+        "window": [
+          0,
+          0,
+          0
+        ]
+      },
+      "P9/hardware": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P9/hardware-idle": {
+        "final": [
+          28,
+          28,
+          30
+        ],
+        "flags": {
+          "0x0/tool 1/device 4": 86
+        },
+        "others": {
+          "window": 86
+        },
+        "verdict": "delivered",
+        "window": [
+          28,
+          28,
+          30
+        ]
+      },
+      "P9/plain": {
+        "final": [
+          0,
+          0,
+          0
+        ],
+        "flags": {},
+        "others": {
+          "window": 90
+        },
+        "verdict": "blocked",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      },
+      "P9/tool": {
+        "final": [
+          30,
+          30,
+          30
+        ],
+        "flags": {
+          "0x1800/tool 0/device -1": 90
+        },
+        "others": {
+          "window": 90
+        },
+        "verdict": "delivered",
+        "window": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "detection": {
+      "by_source": {
+        "adb": {
+          "downs": 50,
+          "origins": {
+            "VIRTUAL_DEVICE": 50
+          },
+          "sessions": 1
+        },
+        "hardware": {
+          "downs": 400,
+          "origins": {
+            "HARDWARE": 400
+          },
+          "sessions": 4
+        },
+        "plain": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 100
+          },
+          "sessions": 1
+        },
+        "rapidfire": {
+          "downs": 2543,
+          "origins": {
+            "ACCESSIBILITY_SERVICE": 2543
+          },
+          "sessions": 12
+        },
+        "tool": {
+          "downs": 100,
+          "origins": {
+            "ACCESSIBILITY_TOOL": 100
+          },
+          "sessions": 1
+        }
+      },
+      "physical_sessions": 4,
+      "rules": {
+        "detector's origin classes": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9986,
+              1.0
+            ],
+            "count": 2793,
+            "share": 1.0,
+            "total": 2793
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "device ID -1 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9986,
+              1.0
+            ],
+            "count": 2793,
+            "share": 1.0,
+            "total": 2793
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9765,
+              0.9864
+            ],
+            "count": 2743,
+            "share": 0.9820981023988543,
+            "total": 2793
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "flag 0x800 and unknown tool type": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9765,
+              0.9864
+            ],
+            "count": 2743,
+            "share": 0.9820981023988543,
+            "total": 2793
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        },
+        "tool type unknown alone": {
+          "detected_synthetic": {
+            "ci95": [
+              0.9765,
+              0.9864
+            ],
+            "count": 2743,
+            "share": 0.9820981023988543,
+            "total": 2793
+          },
+          "false_alarms_on_touchscreen": {
+            "ci95": [
+              0.0,
+              0.0095
+            ],
+            "count": 0,
+            "share": 0.0,
+            "total": 400
+          }
+        }
+      },
+      "synthetic_sessions": 15
+    },
+    "idle_marking": {
+      "none": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "plain": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "rapidfire": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      },
+      "tool": {
+        "ci95": [
+          0.0,
+          0.018
+        ],
+        "count": 0,
+        "share": 0.0,
+        "total": 210
+      }
+    },
+    "injected_cancels": [
+      {
+        "events": 2,
+        "experiment": "block",
+        "flags": "0x1820",
+        "tool_flag": true
+      },
+      {
+        "events": 3,
+        "experiment": "interference",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 3,
+        "experiment": "origin",
+        "flags": "0x1820",
+        "tool_flag": true
+      },
+      {
+        "events": 9,
+        "experiment": "residual",
+        "flags": "0x820",
+        "tool_flag": false
+      },
+      {
+        "events": 1,
+        "experiment": "win",
+        "flags": "0x1820",
+        "tool_flag": true
+      },
+      {
+        "events": 11,
+        "experiment": "win",
+        "flags": "0x820",
+        "tool_flag": false
+      }
+    ],
+    "interference": {
+      "finger-first": {
+        "finger": {
+          "CANCEL": 10,
+          "DOWN": 10
+        },
+        "injected": {
+          "DOWN": 10,
+          "UP": 10
+        }
+      },
+      "injection-first": {
+        "finger": {
+          "CANCEL": 10,
+          "DOWN": 10
+        },
+        "injected": {
+          "CANCEL": 3,
+          "DOWN": 200,
+          "UP": 197
+        }
+      }
+    },
+    "marked_touches": {
+      "a11y-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "a11y-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "a11y-overlay"
+      },
+      "activity_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_plain_injecting": {
+        "cancels": 29,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": 29,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "activity_tool_injecting": {
+        "cancels": 29,
+        "device_minus_one": 0,
+        "downs": 29,
+        "during_injection": 29,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "activity"
+      },
+      "app-overlay_none_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "none",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_plain_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "plain",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_idle": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "idle",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      },
+      "app-overlay_tool_injecting": {
+        "cancels": 0,
+        "device_minus_one": 0,
+        "downs": 30,
+        "during_injection": null,
+        "load": "injecting",
+        "marked_0x800": 0,
+        "marked_without_tool_flag": 0,
+        "sent": 30,
+        "service": "tool",
+        "tool_type_unknown": 0,
+        "window": "app-overlay"
+      }
+    },
+    "meta": {
+      "failures": {},
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.019/15611780:userdebug/dev-keys",
+      "release": "17",
+      "sdk": 37,
+      "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "source_commits": [
+        "28af2dd9287214513517e5cf92fc05eaf5bafa59",
+        "b1e6b72a46035f3c8067184710e7d7808ef21385"
+      ],
+      "started": "2026-12-07T11:26:55-0500",
+      "talkback_installed": true,
+      "touch_input": "scripted",
+      "uncommitted_changes": false
+    },
+    "overlay_marking": {
+      "plain": {
+        "deviceId": {
+          "4": 60
+        },
+        "events": 60,
+        "marked": {
+          "ci95": [
+            0.0,
+            0.0602
+          ],
+          "count": 0,
+          "share": 0.0,
+          "total": 60
+        },
+        "toolType": {
+          "1": 60
+        }
+      },
+      "tool": {
+        "deviceId": {
+          "4": 60
+        },
+        "events": 60,
+        "marked": {
+          "ci95": [
+            0.0,
+            0.0602
+          ],
+          "count": 0,
+          "share": 0.0,
+          "total": 60
+        },
+        "toolType": {
+          "1": 60
+        }
+      }
+    },
+    "performance": {
+      "delivery_lag_milliseconds": {
+        "max": 466.33304,
+        "n": 6000,
+        "p50": 38.4703435,
+        "p95": 280.65826955000006,
+        "p99": 424.4225666200001
+      },
+      "first_event_microseconds": {
+        "max": 561.509,
+        "n": 3,
+        "p50": 348.735,
+        "p95": 540.2316,
+        "p99": 557.25352
+      },
+      "later_events_microseconds": {
+        "max": 97743.551,
+        "n": 5997,
+        "p50": 5.602,
+        "p95": 29.885999999999967,
+        "p99": 123.81079999999992
+      },
+      "total_pss_kb": 45965
+    },
+    "prevention": {
+      "adb/filter": {
+        "activations": 83,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/observe": {
+        "activations": 85,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/platform": {
+        "activations": 83,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "adb/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/filter": {
+        "activations": 71,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/observe": {
+        "activations": 73,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/platform": {
+        "activations": 66,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "hardware/strict": {
+        "activations": 71,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain with both services/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "plain/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/observe": {
+        "activations": 85,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/platform": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "plain/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "rapidfire/filter": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 275
+      },
+      "rapidfire/observe": {
+        "activations": 210,
+        "control_downs": 251,
+        "sessions": 3,
+        "window_downs": 251
+      },
+      "rapidfire/platform": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 197
+      },
+      "rapidfire/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 263
+      },
+      "tool with both services/filter": {
+        "activations": 29,
+        "control_downs": 30,
+        "sessions": 1,
+        "window_downs": 30
+      },
+      "tool/filter": {
+        "activations": 80,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/observe": {
+        "activations": 84,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/platform": {
+        "activations": 85,
+        "control_downs": 90,
+        "sessions": 3,
+        "window_downs": 90
+      },
+      "tool/strict": {
+        "activations": 0,
+        "control_downs": 0,
+        "sessions": 3,
+        "window_downs": 90
+      }
+    },
+    "properties": {
+      "adb": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 100
+        },
+        "downUpFlags": {
+          "0x0": 100
+        },
+        "events": 100,
+        "pressure": {
+          "0.0": 50,
+          "1.0": 50
+        },
+        "size": {
+          "1.0": 100
+        },
+        "toolType": {
+          "1": 100
+        },
+        "wholeMillisecond": 100
+      },
+      "hardware": {
+        "cancelFlags": {},
+        "deviceId": {
+          "4": 840
+        },
+        "downUpFlags": {
+          "0x0": 800
+        },
+        "events": 840,
+        "pressure": {
+          "0.390625": 840
+        },
+        "size": {
+          "1.3969839E-9": 840
+        },
+        "toolType": {
+          "1": 840
+        },
+        "wholeMillisecond": 1
+      },
+      "plain": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      },
+      "rapidfire": {
+        "cancelFlags": {
+          "0x1820": 3
+        },
+        "deviceId": {
+          "-1": 5086
+        },
+        "downUpFlags": {
+          "0x800": 5083
+        },
+        "events": 5086,
+        "pressure": {
+          "1.0": 5086
+        },
+        "size": {
+          "1.0": 5086
+        },
+        "toolType": {
+          "0": 5086
+        },
+        "wholeMillisecond": 5086
+      },
+      "tool": {
+        "cancelFlags": {},
+        "deviceId": {
+          "-1": 200
+        },
+        "downUpFlags": {
+          "0x1800": 200
+        },
+        "events": 200,
+        "pressure": {
+          "1.0": 200
+        },
+        "size": {
+          "1.0": 200
+        },
+        "toolType": {
+          "0": 200
+        },
+        "wholeMillisecond": 200
+      }
+    },
+    "residual": {
+      "finger-first/control": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "finger-first/elsewhere": {
+        "ended_cancel": 30,
+        "ended_up": 0,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 30,
+        "move_arrived": 0,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 30,
+        "with_injected_down_cancelled": 30
+      },
+      "injection-first/control": {
+        "ended_cancel": 25,
+        "ended_up": 5,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 240,
+        "move_arrived": 5,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 25,
+        "with_injected_down_cancelled": 25
+      },
+      "injection-first/elsewhere": {
+        "ended_cancel": 26,
+        "ended_up": 4,
+        "finger_downs": 30,
+        "injected_downs_at_control": 0,
+        "injected_downs_at_window": 240,
+        "move_arrived": 4,
+        "no_end": 0,
+        "outside_injection": 0,
+        "trials": 30,
+        "with_injected_down": 26,
+        "with_injected_down_cancelled": 26
+      }
+    },
+    "timing": {
+      "adb": {
+        "NOT_REGULAR": 1
+      },
+      "hardware": {
+        "NOT_REGULAR": 4
+      },
+      "plain": {
+        "MACHINE_REGULAR": 5
+      },
+      "rapidfire": {
+        "MACHINE_REGULAR": 12
+      },
+      "tool": {
+        "MACHINE_REGULAR": 1
+      }
+    },
+    "verification": {
+      "device_agrees": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6383,
+        "share": 1.0,
+        "total": 6383
+      },
+      "flag_agrees": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6383,
+        "share": 1.0,
+        "total": 6383
+      },
+      "microseconds": {
+        "max": 387759.024,
+        "n": 6383,
+        "p50": 2496.987,
+        "p95": 21164.459099999975,
+        "p99": 61594.294620000124
+      },
+      "verified": {
+        "ci95": [
+          0.9994,
+          1.0
+        ],
+        "count": 6383,
+        "share": 1.0,
+        "total": 6383
+      }
+    }
+  }
+}

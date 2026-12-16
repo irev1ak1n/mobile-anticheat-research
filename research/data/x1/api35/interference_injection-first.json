@@ -1,0 +1,21 @@
+{
+  "label": "interference_injection-first",
+  "sdk": 35,
+  "release": "15",
+  "model": "sdk_gphone64_x86_64",
+  "build": "sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+  "refreshRate": 60.000003814697266,
+  "mode": "OBSERVE",
+  "gestureServices": [
+    {
+      "id": "dev.inputguard.injector.plain\/dev.inputguard.injector.InjectorService",
+      "tool": false
+    }
+  ],
+  "activations": 89,
+  "timingTaps": 136,
+  "intervalModeShare": 0.8592592592592593,
+  "pressModeShare": 0.9264705882352942,
+  "positionModeShare": 0.9264705882352942,
+  "timingVerdict": "MACHINE_REGULAR"
+}

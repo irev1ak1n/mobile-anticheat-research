@@ -1,0 +1,64 @@
+{
+  "sdk": 36,
+  "release": "16",
+  "fingerprint": "samsung/e3quew/e3q:16/BP4A.251205.006/S928U1UES6DZI2:user/release-keys",
+  "model": "SM-S928U1",
+  "screen": [
+    1080,
+    2340
+  ],
+  "source_commit": "30d302bfeb100e8b13d66cc130a9f4e77ce99a4d",
+  "uncommitted_changes": false,
+  "started": "2026-12-07T15:50:43-0500",
+  "talkback_installed": true,
+  "touch_input": "human",
+  "rapidfire_already_installed": true,
+  "one_ui": "80500",
+  "security_patch": "2026-09-05",
+  "sent": {
+    "coverage": 10,
+    "windows": 10,
+    "residual": 10
+  },
+  "failures": {},
+  "notes": {},
+  "invocations": [
+    {
+      "started": "2026-12-07T14:58:39-0500",
+      "source_commit": "aafb9f753073ccc126fb88392ed916422bd304ea",
+      "uncommitted_changes": false,
+      "experiments": [
+        "baseline",
+        "coverage",
+        "windows",
+        "residual",
+        "assistive"
+      ]
+    },
+    {
+      "started": "2026-12-07T15:43:41-0500",
+      "source_commit": "7e8052f679dfd3c237446ad6711333164a4c6447",
+      "uncommitted_changes": false,
+      "experiments": [
+        "residual"
+      ]
+    },
+    {
+      "started": "2026-12-07T15:50:43-0500",
+      "source_commit": "30d302bfeb100e8b13d66cc130a9f4e77ce99a4d",
+      "uncommitted_changes": false,
+      "experiments": [
+        "residual"
+      ]
+    }
+  ],
+  "sections": [
+    "baseline",
+    "coverage",
+    "windows",
+    "residual",
+    "assistive",
+    "residual",
+    "residual"
+  ]
+}

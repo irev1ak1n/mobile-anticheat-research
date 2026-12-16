@@ -1,46 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RapidFire</string>
+    <string name="brand_subtitle">Input control system</string>
 
     <string name="service_label">RapidFire trigger</string>
     <string name="service_summary">Floating rapid-fire trigger</string>
     <string name="service_description">Draws a floating trigger over other apps and, while you hold it, taps repeatedly at the point you chose. It does not read screen content or collect any data.</string>
-    <string name="service_running">Service: running</string>
-    <string name="service_off">Service: OFF — turn it on below</string>
-    <string name="turn_on_service">Turn on the accessibility service</string>
-    <string name="open_app_info">App info (⋮ → Allow restricted settings, battery: Unrestricted)</string>
-    <string name="trigger_enabled">Trigger enabled</string>
+
+    <string name="tab_control">Control</string>
+    <string name="tab_diagnostics">Diagnostics</string>
+    <string name="tab_about">About</string>
+
+    <string name="system_status">System status</string>
+    <string name="status_running">Running</string>
+    <string name="status_offline">Offline</string>
+    <string name="enable_service">Enable service</string>
+    <string name="service_on_settings">Service on · settings</string>
+    <string name="open_app_info">App info</string>
+    <string name="app_info_hint">⋮ → Allow restricted settings. Battery: Unrestricted.</string>
 
     <string name="disclosure_title">Accessibility permission</string>
     <string name="disclosure_message">RapidFire uses Android\'s accessibility service API for two things only:\n\n• drawing the floating trigger over other apps, and\n• performing taps at the point you choose while you hold the trigger.\n\nIt does not read screen content, collect data or use the network.\n\nOn the next screen open \"Installed apps\" → RapidFire and turn it on. If Android says the setting is restricted, open App info → ⋮ → Allow restricted settings first.</string>
     <string name="disclosure_accept">Agree, open settings</string>
     <string name="disclosure_decline">Not now</string>
 
-    <string name="section_behaviour">Trigger behaviour</string>
-    <string name="mode_hold">Hold to fire</string>
-    <string name="mode_toggle">Tap to start / tap to stop</string>
-    <string name="section_tap_point">Where taps land</string>
-    <string name="tap_point_under_trigger">Under the trigger (place it on the fire button)</string>
-    <string name="tap_point_separate">Separate target point (yellow marker)</string>
+    <string name="section_control">Control</string>
+    <string name="trigger_enabled">Trigger enabled</string>
+    <string name="label_activation">Activation mode</string>
+    <string name="mode_hold">Hold</string>
+    <string name="mode_toggle">Toggle</string>
+    <string name="label_target">Target mode</string>
+    <string name="target_direct">Direct</string>
+    <string name="target_separate">Separate</string>
+    <string name="target_note">Direct: taps land under the trigger, so place it on the fire button. Separate: taps land on the yellow marker.</string>
 
-    <string name="section_appearance">Look</string>
+    <string name="section_timing">Timing</string>
+    <string name="label_profile">Test profile</string>
+    <string name="preset_max">Max</string>
+    <string name="preset_120_hz">120 Hz</string>
+    <string name="preset_60_hz">60 Hz</string>
+    <string name="press_duration">Press duration</string>
+    <string name="interval">Tap interval</string>
+    <string name="taps_per_gesture">Taps per gesture</string>
+    <string name="speed_note">Tap interval runs from one tap\'s start to the next. Press 1 ms is the fastest the system allows, but many games read touches once per frame and miss taps shorter than a frame. If shots are missed, use 120 Hz or 60 Hz. Check the real numbers in Diagnostics.</string>
+
+    <string name="section_appearance">Appearance</string>
     <string name="trigger_radius">Trigger radius</string>
     <string name="opacity">Opacity</string>
 
-    <string name="section_speed">Speed</string>
-    <string name="preset_max">Max</string>
-    <string name="preset_120_hz">Game 120 Hz</string>
-    <string name="preset_60_hz">Game 60 Hz</string>
-    <string name="press_duration">Press duration</string>
-    <string name="interval">Interval (tap start to tap start)</string>
-    <string name="taps_per_gesture">Taps per gesture</string>
-    <string name="speed_note">Press 1 ms is the fastest the system allows, but many games read touches once per frame and miss taps shorter than a frame. If shots are missed, use a game preset. Check the real numbers in Diagnostics.</string>
-
-    <string name="slider_label">%1$s: %2$s</string>
     <string name="value_dp">%d dp</string>
-    <string name="value_percent">%d %%</string>
+    <string name="value_percent">%d%%</string>
     <string name="value_ms">%d ms</string>
-    <string name="value_minimum_ms">minimum (%d ms)</string>
+    <string name="value_minimum_ms">min %d ms</string>
     <string name="value_auto">auto</string>
 
     <string name="section_position">Position</string>
@@ -48,21 +59,44 @@
     <string name="finish_editing">Finish editing</string>
     <string name="position_note">In edit mode, drag the circle onto the game\'s fire button (and the yellow target, if used). Tap DONE on the floating pill when finished. Portrait and landscape positions are saved separately.</string>
 
-    <string name="section_limits">Limits set by Android</string>
-    <string name="limits_note">• Injected taps are a second touch device. Android 15/16 allows only one touch device per window, so while it fires, your own finger inside the game window (joystick, aim) can get cancelled. Touches on the overlay or on other windows are not affected.\n• Up to Android 15, every movement of a real finger cancels injected taps that have not been sent yet; the engine re-sends within 2 ms and switches to one tap per gesture when that happens.\n• Android 13 and early 14 builds cancel your held finger on the first injected tap; there, use tap-to-start / tap-to-stop.\n• Some games ignore injected taps entirely, and many games\' rules forbid auto-fire tools.</string>
-
     <string name="pill_on">ON</string>
     <string name="pill_off">OFF</string>
     <string name="pill_edit">EDIT</string>
     <string name="pill_done">DONE</string>
 
-    <string name="section_diagnostics">Diagnostics</string>
-    <string name="open_diagnostics">Open diagnostics</string>
     <string name="diagnostics_label">RapidFire diagnostics</string>
     <string name="diagnostics_service_off">Accessibility service is OFF.\n\n%s</string>
+    <string name="input_monitor">Input monitor</string>
+    <string name="monitor_ready">Ready</string>
+    <string name="monitor_service_off">Service off</string>
+    <string name="test_pad">Test pad</string>
+    <string name="pad_hint">Hold here to test input</string>
+    <string name="pad_received_taps">Taps received: %d</string>
+    <string name="session_measurements">Session measurements</string>
+    <string name="press_events">Press events</string>
+    <string name="event_count">Event count</string>
+    <string name="duration">Duration</string>
+    <string name="no_interval">— ms</string>
+    <string name="value_interval_ms">%.1f ms</string>
+    <string name="session_report">Session report</string>
     <string name="reset">Reset</string>
-    <string name="copy_report">Copy report</string>
-    <string name="copied">Copied</string>
-    <string name="pad_hint">Test pad: put the tap point here and hold</string>
-    <string name="pad_received_taps">Taps received last session: %d</string>
+    <string name="export_report">Export report</string>
+    <string name="copied">Report copied</string>
+
+    <string name="section_version">Version</string>
+    <string name="about_tagline">Android input automation and testing utility.</string>
+    <string name="section_documentation">Documentation</string>
+    <string name="user_guide">User guide</string>
+    <string name="technical_details">Technical details</string>
+    <string name="user_guide_text">1. Tap ENABLE SERVICE and turn RapidFire on in Accessibility settings.\n\n2. Tap EDIT POSITIONS, drag the circle onto the game\'s fire button, then tap DONE on the floating pill.\n\n3. Choose HOLD (fire while you hold the circle) or TOGGLE (tap to start, tap to stop).\n\n4. If shots are missed, try the 120 HZ or 60 HZ profile. Open DIAGNOSTICS to see the real tap timings.</string>
+    <string name="technical_details_text">Taps are injected through the accessibility service, at the press duration and tap interval you set. Taps per gesture AUTO lets the engine pick how many taps go into one gesture.\n\nPositions are saved in pixels, separately for portrait and landscape, and are moved back on screen if the screen size changes.\n\nDiagnostics measures when the taps really arrive on its test pad.\n\nRapidFire does not read screen content, collect data or use the network.</string>
+    <string name="close">Close</string>
+    <string name="section_limits">Android limitations</string>
+    <string name="limits_note">Injected taps are a second touch device. Android 15/16 allows only one touch device per window, so while it fires, your own finger inside the game window (joystick, aim) can get cancelled. Touches on the overlay or on other windows are not affected.\nUp to Android 15, every movement of a real finger cancels injected taps that have not been sent yet; the engine re-sends within 2 ms and switches to one tap per gesture when that happens.\nAndroid 13 and early 14 builds cancel your held finger on the first injected tap; there, use tap-to-start / tap-to-stop.\nSome games ignore injected taps entirely, and many games\' rules forbid auto-fire tools.</string>
+    <string name="section_system">System information</string>
+    <string name="app_version">App version</string>
+    <string name="target_sdk">Target SDK</string>
+    <string name="min_sdk">Min SDK</string>
+    <string name="architecture">Architecture</string>
+    <string name="version_format">V%1$s (%2$d)</string>
 </resources>

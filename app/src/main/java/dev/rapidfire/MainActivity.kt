@@ -1,57 +1,50 @@
 package dev.rapidfire
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
-import android.view.View
-import android.view.ViewGroup
-import android.widget.Button
+import android.view.Gravity
 import android.widget.LinearLayout
-import android.widget.RadioButton
-import android.widget.RadioGroup
-import android.widget.ScrollView
-import android.widget.SeekBar
-import android.widget.Switch
-import android.widget.TextView
-import dev.rapidfire.diagnostics.DiagnosticsActivity
 import dev.rapidfire.settings.FireMode
 import dev.rapidfire.settings.TriggerSettings
-import dev.rapidfire.ui.applySystemBarPadding
+import dev.rapidfire.ui.ActionButton
+import dev.rapidfire.ui.Fonts
+import dev.rapidfire.ui.LabeledSlider
+import dev.rapidfire.ui.Palette
+import dev.rapidfire.ui.SegmentedControl
+import dev.rapidfire.ui.StateToggle
+import dev.rapidfire.ui.StatusIndicator
+import dev.rapidfire.ui.Symbol
+import dev.rapidfire.ui.Tab
+import dev.rapidfire.ui.TabActivity
+import dev.rapidfire.ui.dp
+import dev.rapidfire.ui.fieldLabel
+import dev.rapidfire.ui.hint
+import dev.rapidfire.ui.linearParams
+import dev.rapidfire.ui.sectionHeader
+import dev.rapidfire.ui.styledText
 import kotlin.reflect.KMutableProperty0
 
-class MainActivity : Activity() {
+class MainActivity : TabActivity(Tab.CONTROL) {
 
-    private lateinit var content: LinearLayout
-    private lateinit var statusText: TextView
-    private lateinit var enabledSwitch: Switch
-    private lateinit var editButton: Button
-    private val controlUpdaters = mutableListOf<() -> Unit>()
+    private lateinit var statusIndicator: StatusIndicator
+    private lateinit var enableButton: ActionButton
+    private lateinit var editButton: ActionButton
+    private lateinit var triggerToggle: StateToggle
+    private lateinit var activationControl: SegmentedControl
+    private lateinit var targetControl: SegmentedControl
+    private lateinit var profileControl: SegmentedControl
+    private val sliders = mutableListOf<LabeledSlider>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        TriggerSettings.load(this)
-        content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            val padding = dp(16)
-            setPadding(padding, padding, padding, padding)
-        }
-        val scrollView = ScrollView(this).apply {
-            clipToPadding = false
-            applySystemBarPadding()
-            addView(content)
-        }
-        setContentView(scrollView)
-
-        addServiceSection()
-        addBehaviourSection()
+        addServiceBlock()
+        addControlSection()
+        addTimingSection()
         addAppearanceSection()
-        addSpeedSection()
         addPositionSection()
-        addDiagnosticsSection()
-        addLimitsSection()
     }
 
     override fun onResume() {
@@ -65,52 +58,83 @@ class MainActivity : Activity() {
         FireService.onStateChanged = null
     }
 
-    private fun addServiceSection() {
-        statusText = createText(textSize = 15f)
-        enabledSwitch = Switch(this).apply {
-            setText(R.string.trigger_enabled)
-            textSize = 17f
-            setOnCheckedChangeListener { _, isChecked -> setTriggerEnabled(isChecked) }
+    private fun addServiceBlock() {
+        statusIndicator = StatusIndicator(this, offlineColor = Palette.muted)
+        val statusRow = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(
+                styledText(getString(R.string.system_status), size = 11f, typeface = Fonts.sansBold, spacing = 0.04f, caps = true),
+                linearParams(width = 0, weight = 1f),
+            )
+            addView(statusIndicator)
         }
-        val spacer = View(this).apply { layoutParams = ViewGroup.LayoutParams(1, dp(8)) }
-
-        content.addView(createText(R.string.app_name, textSize = 26f))
-        content.addView(statusText)
-        content.addView(createButton(R.string.turn_on_service, ::showAccessibilityDisclosure))
-        content.addView(createButton(R.string.open_app_info, ::openAppInfo))
-        content.addView(spacer)
-        content.addView(enabledSwitch)
-    }
-
-    private fun addBehaviourSection() {
-        addHeader(R.string.section_behaviour)
-        addRadioGroup(
-            listOf(R.string.mode_hold, R.string.mode_toggle),
-            selectedIndex = { TriggerSettings.fireMode.ordinal },
-            onSelected = { TriggerSettings.fireMode = FireMode.entries[it] },
-        )
-        addHeader(R.string.section_tap_point)
-        addRadioGroup(
-            listOf(R.string.tap_point_under_trigger, R.string.tap_point_separate),
-            selectedIndex = { if (TriggerSettings.useSeparateTarget) 1 else 0 },
-            onSelected = { TriggerSettings.useSeparateTarget = it == 1 },
-        )
-    }
-
-    private fun addAppearanceSection() {
-        addHeader(R.string.section_appearance)
-        addSlider(R.string.trigger_radius, 16..120, TriggerSettings::radiusDp) { getString(R.string.value_dp, it) }
-        addSlider(R.string.opacity, 5..100, TriggerSettings::opacityPercent) { getString(R.string.value_percent, it) }
-    }
-
-    private fun addSpeedSection() {
-        val presets = LinearLayout(this).apply {
-            addView(createButton(R.string.preset_max) { applyPreset(pressMs = 1, intervalMs = 0) })
-            addView(createButton(R.string.preset_120_hz) { applyPreset(pressMs = 8, intervalMs = 17) })
-            addView(createButton(R.string.preset_60_hz) { applyPreset(pressMs = 17, intervalMs = 34) })
+        enableButton = ActionButton(this, filled = true, symbol = Symbol.ARROW).apply {
+            setOnClickListener { showAccessibilityDisclosure() }
         }
-        addHeader(R.string.section_speed)
-        content.addView(presets)
+        val appInfoButton = ActionButton(this, filled = false, symbol = Symbol.ARROW).apply {
+            label = getString(R.string.open_app_info)
+            setOnClickListener { openAppInfo() }
+        }
+        body.addView(statusRow, linearParams().apply { topMargin = dp(14) })
+        body.addView(enableButton, linearParams().apply { topMargin = dp(10) })
+        body.addView(appInfoButton, linearParams().apply { topMargin = dp(8) })
+        body.addView(hint(getString(R.string.app_info_hint)))
+    }
+
+    private fun addControlSection() {
+        body.addView(sectionHeader(getString(R.string.section_control), "01"))
+
+        triggerToggle = StateToggle(this, getString(R.string.trigger_enabled), ::setTriggerEnabled)
+        val toggleRow = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(
+                styledText(getString(R.string.trigger_enabled), size = 13f, typeface = Fonts.sansBold),
+                linearParams(width = 0, weight = 1f),
+            )
+            addView(triggerToggle)
+        }
+        body.addView(toggleRow, linearParams().apply { topMargin = dp(12) })
+
+        activationControl = SegmentedControl(
+            this,
+            listOf(getString(R.string.mode_hold), getString(R.string.mode_toggle)),
+            accent = false,
+        ) { index ->
+            if (index != TriggerSettings.fireMode.ordinal) {
+                TriggerSettings.fireMode = FireMode.entries[index]
+                applySettings()
+            }
+        }
+        targetControl = SegmentedControl(
+            this,
+            listOf(getString(R.string.target_direct), getString(R.string.target_separate)),
+            accent = false,
+        ) { index ->
+            val separate = index == 1
+            if (separate != TriggerSettings.useSeparateTarget) {
+                TriggerSettings.useSeparateTarget = separate
+                applySettings()
+            }
+        }
+        body.addView(fieldLabel(getString(R.string.label_activation)))
+        body.addView(activationControl)
+        body.addView(fieldLabel(getString(R.string.label_target)))
+        body.addView(targetControl)
+        body.addView(hint(getString(R.string.target_note)))
+    }
+
+    private fun addTimingSection() {
+        body.addView(sectionHeader(getString(R.string.section_timing), "02"))
+        profileControl = SegmentedControl(this, PRESETS.map { getString(it.label) }, accent = true) { index ->
+            val preset = PRESETS[index]
+            TriggerSettings.pressMs = preset.pressMs
+            TriggerSettings.intervalMs = preset.intervalMs
+            applySettings()
+            refreshControls()
+        }
+        body.addView(fieldLabel(getString(R.string.label_profile)))
+        body.addView(profileControl)
+
         addSlider(R.string.press_duration, 1..100, TriggerSettings::pressMs) { getString(R.string.value_ms, it) }
         addSlider(R.string.interval, 0..500, TriggerSettings::intervalMs) {
             if (it <= TriggerSettings.pressMs) {
@@ -122,37 +146,42 @@ class MainActivity : Activity() {
         addSlider(R.string.taps_per_gesture, 0..20, TriggerSettings::tapsPerGesture) {
             if (it == TriggerSettings.AUTO_BATCH) getString(R.string.value_auto) else it.toString()
         }
-        addNote(R.string.speed_note)
+        body.addView(hint(getString(R.string.speed_note)))
+    }
+
+    private fun addAppearanceSection() {
+        body.addView(sectionHeader(getString(R.string.section_appearance), "03"))
+        addSlider(R.string.trigger_radius, 16..120, TriggerSettings::radiusDp) { getString(R.string.value_dp, it) }
+        addSlider(R.string.opacity, 5..100, TriggerSettings::opacityPercent) { getString(R.string.value_percent, it) }
     }
 
     private fun addPositionSection() {
-        editButton = createButton(R.string.edit_positions) {
-            FireService.instance?.let { it.setEditing(!it.isEditing) }
+        body.addView(sectionHeader(getString(R.string.section_position), "04"))
+        editButton = ActionButton(this, filled = false, symbol = Symbol.MOVE).apply {
+            setOnClickListener { FireService.instance?.let { it.setEditing(!it.isEditing) } }
         }
-        addHeader(R.string.section_position)
-        content.addView(editButton)
-        addNote(R.string.position_note)
-    }
-
-    private fun addDiagnosticsSection() {
-        addHeader(R.string.section_diagnostics)
-        content.addView(
-            createButton(R.string.open_diagnostics) { startActivity(Intent(this, DiagnosticsActivity::class.java)) },
-        )
-    }
-
-    private fun addLimitsSection() {
-        addHeader(R.string.section_limits)
-        addNote(R.string.limits_note)
+        body.addView(editButton, linearParams().apply { topMargin = dp(12) })
+        body.addView(hint(getString(R.string.position_note)))
     }
 
     private fun refresh() {
         val service = FireService.instance
-        statusText.setText(if (service != null) R.string.service_running else R.string.service_off)
-        enabledSwitch.isChecked = TriggerSettings.enabled
+        statusIndicator.update(service != null)
+        enableButton.filled = service == null
+        enableButton.label = getString(if (service != null) R.string.service_on_settings else R.string.enable_service)
         editButton.isEnabled = service != null
-        editButton.setText(if (service?.isEditing == true) R.string.finish_editing else R.string.edit_positions)
-        controlUpdaters.forEach { it() }
+        editButton.label = getString(if (service?.isEditing == true) R.string.finish_editing else R.string.edit_positions)
+        refreshControls()
+    }
+
+    private fun refreshControls() {
+        triggerToggle.checked = TriggerSettings.enabled
+        activationControl.selectedIndex = TriggerSettings.fireMode.ordinal
+        targetControl.selectedIndex = if (TriggerSettings.useSeparateTarget) 1 else 0
+        profileControl.selectedIndex = PRESETS.indexOfFirst {
+            it.pressMs == TriggerSettings.pressMs && it.intervalMs == TriggerSettings.intervalMs
+        }
+        sliders.forEach { it.update() }
     }
 
     private fun setTriggerEnabled(enabled: Boolean) {
@@ -166,16 +195,26 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun applyPreset(pressMs: Int, intervalMs: Int) {
-        TriggerSettings.pressMs = pressMs
-        TriggerSettings.intervalMs = intervalMs
-        applySettings()
-        refresh()
-    }
-
     private fun applySettings() {
         TriggerSettings.save()
         FireService.instance?.applySettings()
+    }
+
+    private fun addSlider(label: Int, range: IntRange, setting: KMutableProperty0<Int>, format: (Int) -> String) {
+        val slider = LabeledSlider(
+            this,
+            getString(label),
+            range,
+            setting,
+            format,
+            onChanged = ::refreshControls,
+            onFinished = {
+                applySettings()
+                refreshControls()
+            },
+        )
+        sliders += slider
+        body.addView(slider)
     }
 
     private fun openAppInfo() {
@@ -193,73 +232,13 @@ class MainActivity : Activity() {
             .show()
     }
 
-    private fun addHeader(text: Int) {
-        content.addView(createText(text, textSize = 18f).apply { setPadding(0, dp(20), 0, dp(4)) })
+    private class Preset(val label: Int, val pressMs: Int, val intervalMs: Int)
+
+    private companion object {
+        val PRESETS = listOf(
+            Preset(R.string.preset_max, pressMs = 1, intervalMs = 0),
+            Preset(R.string.preset_120_hz, pressMs = 8, intervalMs = 17),
+            Preset(R.string.preset_60_hz, pressMs = 17, intervalMs = 34),
+        )
     }
-
-    private fun addNote(text: Int) {
-        content.addView(createText(text, textSize = 13f).apply { alpha = 0.75f })
-    }
-
-    private fun addRadioGroup(options: List<Int>, selectedIndex: () -> Int, onSelected: (Int) -> Unit) {
-        val group = RadioGroup(this)
-        val buttonIds = options.map { option ->
-            val button = RadioButton(this).apply {
-                id = View.generateViewId()
-                setText(option)
-            }
-            group.addView(button)
-            button.id
-        }
-        group.setOnCheckedChangeListener { _, checkedId ->
-            val index = buttonIds.indexOf(checkedId)
-            if (index >= 0 && index != selectedIndex()) {
-                onSelected(index)
-                applySettings()
-            }
-        }
-        controlUpdaters += { group.check(buttonIds[selectedIndex()]) }
-        content.addView(group)
-    }
-
-    private fun addSlider(label: Int, range: IntRange, setting: KMutableProperty0<Int>, format: (Int) -> String) {
-        val labelView = createText(textSize = 15f)
-        val seekBar = SeekBar(this).apply { max = range.last - range.first }
-        fun updateLabel() {
-            labelView.text = getString(R.string.slider_label, getString(label), format(setting.get()))
-        }
-        seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
-                if (!fromUser) return
-                setting.set(progress + range.first)
-                updateLabel()
-            }
-
-            override fun onStartTrackingTouch(seekBar: SeekBar) = Unit
-
-            override fun onStopTrackingTouch(seekBar: SeekBar) {
-                applySettings()
-                refresh()
-            }
-        })
-        controlUpdaters += {
-            seekBar.progress = setting.get() - range.first
-            updateLabel()
-        }
-        content.addView(labelView)
-        content.addView(seekBar)
-    }
-
-    private fun createText(text: Int? = null, textSize: Float) = TextView(this).apply {
-        text?.let { setText(it) }
-        this.textSize = textSize
-    }
-
-    private fun createButton(label: Int, onClick: () -> Unit) = Button(this).apply {
-        setText(label)
-        isAllCaps = false
-        setOnClickListener { onClick() }
-    }
-
-    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 }

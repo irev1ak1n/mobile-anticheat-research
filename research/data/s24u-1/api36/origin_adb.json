@@ -1,0 +1,16 @@
+{
+  "label": "origin_adb",
+  "sdk": 36,
+  "release": "16",
+  "model": "SM-S928U1",
+  "build": "BP4A.251205.006.S928U1UES6DZI2",
+  "refreshRate": 120.00000762939453,
+  "mode": "OBSERVE",
+  "gestureServices": [],
+  "activations": 30,
+  "timingTaps": 30,
+  "intervalModeShare": 0.1724137931034483,
+  "pressModeShare": 1,
+  "positionModeShare": 1,
+  "timingVerdict": "NOT_REGULAR"
+}

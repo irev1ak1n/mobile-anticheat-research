@@ -1,0 +1,21 @@
+{
+  "label": "block_rapidfire_observe_3",
+  "sdk": 36,
+  "release": "16",
+  "model": "sdk_gphone64_x86_64",
+  "build": "sdk_gphone64_x86_64-userdebug 16 BE2A.250530.026.F3 13894323 dev-keys",
+  "refreshRate": 60.000003814697266,
+  "mode": "OBSERVE",
+  "gestureServices": [
+    {
+      "id": "dev.rapidfire\/.FireService",
+      "tool": false
+    }
+  ],
+  "activations": 53,
+  "timingTaps": 65,
+  "intervalModeShare": 0.953125,
+  "pressModeShare": 1,
+  "positionModeShare": 1,
+  "timingVerdict": "MACHINE_REGULAR"
+}

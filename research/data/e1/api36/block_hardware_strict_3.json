@@ -1,0 +1,16 @@
+{
+  "label": "block_hardware_strict_3",
+  "sdk": 36,
+  "release": "16",
+  "model": "sdk_gphone64_x86_64",
+  "build": "sdk_gphone64_x86_64-userdebug 16 BE2A.250530.026.F3 13894323 dev-keys",
+  "refreshRate": 60.000003814697266,
+  "mode": "BLOCK_ALL_SYNTHETIC",
+  "gestureServices": [],
+  "activations": 28,
+  "timingTaps": 30,
+  "intervalModeShare": 0.06896551724137931,
+  "pressModeShare": 0.1,
+  "positionModeShare": 0.03333333333333333,
+  "timingVerdict": "NOT_REGULAR"
+}

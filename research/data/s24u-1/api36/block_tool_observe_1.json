@@ -1,0 +1,21 @@
+{
+  "label": "block_tool_observe_1",
+  "sdk": 36,
+  "release": "16",
+  "model": "SM-S928U1",
+  "build": "BP4A.251205.006.S928U1UES6DZI2",
+  "refreshRate": 120.00000762939453,
+  "mode": "OBSERVE",
+  "gestureServices": [
+    {
+      "id": "dev.touchorigin.injector.tool\/dev.touchorigin.injector.InjectorService",
+      "tool": true
+    }
+  ],
+  "activations": 30,
+  "timingTaps": 30,
+  "intervalModeShare": 0.9655172413793104,
+  "pressModeShare": 1,
+  "positionModeShare": 1,
+  "timingVerdict": "MACHINE_REGULAR"
+}

@@ -1,0 +1,330 @@
+{
+ "34": {
+  "activity/activity/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/activity/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 122,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "activity/overlay/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "activity/overlay/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 120,
+   "injection_target": "overlay"
+  },
+  "overlay/activity/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/activity/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 121,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "overlay/overlay/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "overlay/overlay/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 120,
+   "injection_target": "overlay"
+  }
+ },
+ "35": {
+  "activity/activity/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/activity/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 123,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "activity/overlay/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "activity/overlay/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 120,
+   "injection_target": "overlay"
+  },
+  "overlay/activity/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/activity/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 125,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "overlay/overlay/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "overlay/overlay/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 121,
+   "injection_target": "overlay"
+  }
+ },
+ "36": {
+  "activity/activity/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/activity/injection-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 240,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "activity/overlay/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "activity/overlay/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 240,
+   "injection_target": "overlay"
+  },
+  "overlay/activity/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/activity/injection-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 240,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "overlay/overlay/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "overlay/overlay/injection-first": {
+   "cancelled": 26,
+   "completed": 4,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 240,
+   "injection_target": "overlay"
+  }
+ },
+ "37": {
+  "activity/activity/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/activity/injection-first": {
+   "cancelled": 29,
+   "completed": 0,
+   "gestures": 29,
+   "injected_downs_activity": 240,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "activity/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "activity/overlay/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "activity/overlay/injection-first": {
+   "cancelled": 0,
+   "completed": 14,
+   "gestures": 14,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 240,
+   "injection_target": "overlay"
+  },
+  "overlay/activity/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 30,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/activity/injection-first": {
+   "cancelled": 0,
+   "completed": 29,
+   "gestures": 29,
+   "injected_downs_activity": 240,
+   "injected_downs_overlay": 0,
+   "injection_target": "activity"
+  },
+  "overlay/none/finger-first": {
+   "cancelled": 0,
+   "completed": 30,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 0,
+   "injection_target": "none"
+  },
+  "overlay/overlay/finger-first": {
+   "cancelled": 30,
+   "completed": 0,
+   "gestures": 30,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 30,
+   "injection_target": "overlay"
+  },
+  "overlay/overlay/injection-first": {
+   "cancelled": 27,
+   "completed": 1,
+   "gestures": 28,
+   "injected_downs_activity": 0,
+   "injected_downs_overlay": 240,
+   "injection_target": "overlay"
+  }
+ }
+}

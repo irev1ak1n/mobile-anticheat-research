@@ -1,0 +1,124 @@
+{
+  "sdk": 36,
+  "release": "16",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys",
+  "model": "sdk_gphone64_x86_64",
+  "screen": [
+    1080,
+    2340
+  ],
+  "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+  "uncommitted_changes": false,
+  "started": "2026-12-07T11:22:42-0500",
+  "talkback_installed": true,
+  "touch_device": [
+    "/dev/input/event2",
+    32767,
+    32767
+  ],
+  "touch_input": "scripted",
+  "failures": {},
+  "notes": {
+    "interrupted_run": "The computer slept from 01:47 to 07:17 during the first invocation, which was then killed before writing this file. Its entry below was added afterwards. Only the experiments that had finished are listed; the others were run again.",
+    "accessibility_actions": {
+      "plain_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_platform": [
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible"
+      ],
+      "plain_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_platform": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ]
+    }
+  },
+  "invocations": [
+    {
+      "started": "2026-12-07T01:29:00-0500",
+      "source_commit": "5070525da237156c7194e8c3c69fc3e7eaaea8df",
+      "uncommitted_changes": false,
+      "experiments": [
+        "origins",
+        "tool_and_plain_together"
+      ],
+      "reconstructed": true
+    },
+    {
+      "started": "2026-12-07T07:27:54-0500",
+      "source_commit": "a2ae49169fdd15dbd69f9513a4620df6c38bcfe0",
+      "uncommitted_changes": false,
+      "experiments": [
+        "prevention",
+        "accessibility_actions",
+        "overlay_marking",
+        "interference",
+        "coverage",
+        "windows",
+        "residual"
+      ]
+    },
+    {
+      "started": "2026-12-07T09:53:18-0500",
+      "source_commit": "64e8e30457b7e65dc566d32588cc80eaa7079d72",
+      "uncommitted_changes": false,
+      "experiments": [
+        "performance"
+      ]
+    },
+    {
+      "started": "2026-12-07T11:22:42-0500",
+      "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "uncommitted_changes": false,
+      "experiments": [
+        "performance"
+      ]
+    }
+  ]
+}

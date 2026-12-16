@@ -1,0 +1,107 @@
+{
+  "sdk": 37,
+  "release": "17",
+  "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:17/CE2A.260420.019/15611780:userdebug/dev-keys",
+  "model": "sdk_gphone64_x86_64",
+  "screen": [
+    1080,
+    2340
+  ],
+  "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+  "uncommitted_changes": false,
+  "started": "2026-12-07T11:26:55-0500",
+  "talkback_installed": true,
+  "touch_device": [
+    "/dev/input/event2",
+    32767,
+    32767
+  ],
+  "touch_input": "scripted",
+  "failures": {},
+  "notes": {
+    "accessibility_actions": {
+      "plain_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_platform": [
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible",
+        "node not visible"
+      ],
+      "plain_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "plain_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_observe": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_platform": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_filter": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ],
+      "tool_strict": [
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked",
+        "clicked"
+      ]
+    }
+  },
+  "invocations": [
+    {
+      "started": "2026-12-07T08:31:39-0500",
+      "source_commit": "28af2dd9287214513517e5cf92fc05eaf5bafa59",
+      "uncommitted_changes": false,
+      "experiments": [
+        "origins",
+        "prevention",
+        "tool_and_plain_together",
+        "accessibility_actions",
+        "overlay_marking",
+        "interference",
+        "coverage",
+        "windows",
+        "residual"
+      ]
+    },
+    {
+      "started": "2026-12-07T11:26:55-0500",
+      "source_commit": "b1e6b72a46035f3c8067184710e7d7808ef21385",
+      "uncommitted_changes": false,
+      "experiments": [
+        "performance"
+      ]
+    }
+  ]
+}
