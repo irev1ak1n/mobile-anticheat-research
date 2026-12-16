@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import dev.rapidfire.MainActivity
@@ -57,18 +58,45 @@ abstract class TabActivity(private val tab: Tab) : Activity() {
             addView(TabBar(this@TabActivity, tab, ::openTab))
         }
         setContentView(root)
+
+        overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.tab_fade_in, R.anim.tab_hold)
+        overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, R.anim.tab_hold, R.anim.tab_fade_out)
+        slideBodyIn(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        slideBodyIn(intent)
     }
 
     private fun openTab(target: Tab) {
         if (target == tab) return
-        val intent = Intent(this, target.screen)
+        val intent = Intent(this, target.screen).putExtra(EXTRA_FROM_TAB, tab.ordinal)
         if (target == Tab.CONTROL) intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         startActivity(intent)
-        overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, 0, 0)
-        if (tab != Tab.CONTROL) {
-            finish()
-            overrideActivityTransition(OVERRIDE_TRANSITION_CLOSE, 0, 0)
-        }
+        overrideActivityTransition(OVERRIDE_TRANSITION_OPEN, R.anim.tab_fade_in, R.anim.tab_hold)
+        if (tab != Tab.CONTROL) finish()
+    }
+
+    // The header and tab bar stay in place; only the content slides in from the side of the tab.
+    private fun slideBodyIn(source: Intent) {
+        val from = source.getIntExtra(EXTRA_FROM_TAB, -1)
+        if (from < 0) return
+        source.removeExtra(EXTRA_FROM_TAB)
+
+        val direction = if (tab.ordinal > from) 1f else -1f
+        body.translationX = direction * dp(36)
+        body.alpha = 0f
+        body.animate()
+            .translationX(0f)
+            .alpha(1f)
+            .setDuration(280)
+            .setInterpolator(DecelerateInterpolator(1.6f))
+            .start()
+    }
+
+    private companion object {
+        const val EXTRA_FROM_TAB = "from_tab"
     }
 }
 
